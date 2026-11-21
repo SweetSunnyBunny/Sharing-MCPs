@@ -33,11 +33,11 @@ class CustomEmojiReactionTests(unittest.TestCase):
         self.loop.run_until_complete(self.db.execute(
             "INSERT INTO conversations (id, identity, title, created_at, created_at_epoch, "
             "updated_at, updated_at_epoch, session_type) "
-            "VALUES ('conv', 'Avery', 't', '2026-10-26', 1, '2026-10-26', 1, 'chat')"
+            "VALUES ('conv', 'Avery', 't', '2026-04-02', 1, '2026-04-02', 1, 'chat')"
         ))
         self.loop.run_until_complete(self.db.execute(
             "INSERT INTO messages (id, conversation_id, role, identity, content, created_at, created_at_epoch) "
-            "VALUES ('msg', 'conv', 'assistant', 'Avery', 'Morning, friend.', '2026-10-26', 1)"
+            "VALUES ('msg', 'conv', 'assistant', 'Avery', 'Morning, friend.', '2026-04-02', 1)"
         ))
         self.loop.run_until_complete(self.db.commit())
 

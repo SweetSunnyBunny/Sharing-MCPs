@@ -30,7 +30,7 @@ class SplitChatMessageTests(unittest.TestCase):
 
     def test_code_block_reopened_with_indentation(self):
         lines = [f"            line_{i} = {i}" for i in range(150)]
-        text = "Here's the fix:\n\n```python\n" + "\n".join(lines) + "\n```\n\nThat's it."
+        text = "Updated version below:\n\n```python\n" + "\n".join(lines) + "\n```\n\nAll done."
         pieces = split_chat_message(text, 1900)
         self.assertGreater(len(pieces), 1)
         for piece in pieces:
@@ -45,15 +45,15 @@ class SplitChatMessageTests(unittest.TestCase):
             self.assertIn(l, joined)
 
     def test_a_deeply_indented_block_across_the_cut(self):
-        # Shape of the reply that broke: prose, then a deeply indented block
-        # that crossed the cut at an "else:" line.
-        prose = "This version runs cleanly on the sample data. " * 25
+        # Prose, then a deeply indented block long enough that the cut falls
+        # inside it, with an "else:" line near the end.
+        prose = "Each row is now checked before it gets saved. " * 25
         code = "\n".join(
-            ["```python", "        if direction == \"left\":"]
-            + [f"                    print(\"step {i}\")" for i in range(30)]
-            + ["                else:", "                    print(\"Try again!\")", "```"]
+            ["```python", "        if total < the_limit:"]
+            + [f"                    save_row(\"r{i:02d}\")" for i in range(30)]
+            + ["                else:", "                    print(\"Too large\")", "```"]
         )
-        text = prose + "\n\n" + code + "\n\nWatch the indentation."
+        text = prose + "\n\n" + code + "\n\nRun it once more to confirm."
         pieces = split_chat_message(text, 1900)
         joined = "\n".join(pieces)
         self.assertIn("                else:", joined)

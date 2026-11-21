@@ -797,12 +797,12 @@ async def song_line_set(identity: str, song: str, line: int | str, start: str | 
                         end: str | float = "", note: str = "") -> dict:
     """PLACE A LINE BY EAR: give one lyric line the start and end the owner hears, in one call.
 
-    Words we reach for: the owner says the line starts at 3:03, the word is held till 3:03, move this
+    Words we reach for: the owner says the line starts at 2:47, the word is held till 2:51, move this
     line, fix the timing of a line, the line is late, set when a lyric starts, place a line by ear,
     retime one line, nudge the lyric.
     line: its number from song_lines(song), or a few of its words. Words that are in more than
       one line are refused with every match and its number; it never guesses.
-    start / end: "3:03", "3:03.5" or seconds. Leave one blank to keep it.
+    start / end: "2:47", "2:47.5" or seconds. Leave one blank to keep it.
     note: what the owner said, kept with the change (song.tuned.md beside the timing).
     Refuses an end before its start, a time past the song's end, and an overlap with the line
     before or after (it names that line and by how much: move it first). Only times change,

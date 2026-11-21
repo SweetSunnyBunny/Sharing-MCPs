@@ -136,7 +136,7 @@ function prettyModelId(id) {
 }
 
 // Drop an owner's name from a title when the surface already says whose it is:
-// "Avery - October 24, 2026" under Avery's header -> "October 24, 2026";
+// "Avery - March 3, 2026" under Avery's header -> "March 3, 2026";
 // "Juniper Check-in" on Juniper's card -> "Check-in"; "Rowan's Notes" -> "Notes";
 // "Weekly Review: Rowan" -> "Weekly Review". Render-only: the stored title
 // never changes. Same grammar as

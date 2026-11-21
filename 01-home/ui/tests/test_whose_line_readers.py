@@ -103,13 +103,13 @@ class EchoLabelTests(unittest.TestCase):
 
 class SemanticLabelTests(unittest.TestCase):
     def test_format_results_names_the_writer(self):
-        row = (0.9, "m1", "Hello Juniper!", None, "user", "2026-06-18T00:00:00", "c1", "Hall", "Juniper", FRIEND)
+        row = (0.9, "m1", "Hello Juniper!", None, "user", "2026-02-09T00:00:00", "c1", "Reading Room", "Juniper", FRIEND)
         self.assertEqual(_format_results([row])[0]["speaker"], "Friend")
 
     def test_corpus_sender_matches_the_label(self):
         vec = _pack_vector(np.ones(4, dtype=np.float32))
         rows = [
-            (i + 1, r[0], vec, "Juniper", r[1], r[2], "2026-06-18T00:00:00", r[4] if r[1] == "user" else None)
+            (i + 1, r[0], vec, "Juniper", r[1], r[2], "2026-02-09T00:00:00", r[4] if r[1] == "user" else None)
             for i, r in enumerate(ROWS)
         ]
         sender = dict(zip(_build_corpus_dict(rows)["ids"], _build_corpus_dict(rows)["sender"]))
@@ -147,9 +147,9 @@ class ConversationReaderTests(unittest.IsolatedAsyncioTestCase):
         await self.db.execute(
             "CREATE TABLE conversations (id TEXT, identity TEXT, is_active INTEGER, updated_at TEXT, session_type TEXT)"
         )
-        await self.db.execute("INSERT INTO conversations VALUES ('hall', 'Juniper', 1, '2026-06-18', 'brother')")
+        await self.db.execute("INSERT INTO conversations VALUES ('lounge', 'Juniper', 1, '2026-02-09', 'brother')")
         await self.db.execute(
-            "INSERT INTO messages VALUES ('m', 'hall', 'user', NULL, 'Hello Juniper!', '2026-06-18', 1, ?)", (FRIEND,)
+            "INSERT INTO messages VALUES ('m', 'lounge', 'user', NULL, 'Hello Juniper!', '2026-02-09', 1, ?)", (FRIEND,)
         )
         await self.db.commit()
 
@@ -159,5 +159,5 @@ class ConversationReaderTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("Owner", out)
 
     async def test_preview_carries_metadata_for_the_resume_line(self):
-        preview = await get_last_message_preview(self.db, "hall")
+        preview = await get_last_message_preview(self.db, "lounge")
         self.assertEqual(json.loads(preview["metadata"])["sender_name"], "Friend")

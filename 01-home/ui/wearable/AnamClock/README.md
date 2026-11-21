@@ -151,8 +151,8 @@ the newest message instead of replaying old ones.
 
 ## Quiet hours
 
-The watch does not vibrate from 22:00 until 07:00 on weekdays and until 10:00
-on Saturday and Sunday mornings. Messages still arrive and still show on the
+The watch does not vibrate from 22:00 until 08:00 the next morning. Weekday and
+weekend mornings each have their own end hour, and both start at 08:00. Messages still arrive and still show on the
 band during quiet hours; only the vibration is held back. To change the hours,
 edit the three `QUIET_` numbers at the top of `app/index.js` and rebuild.
 

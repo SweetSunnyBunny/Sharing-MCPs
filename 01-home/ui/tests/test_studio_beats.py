@@ -16,8 +16,8 @@ HILL = """0:00 - 0:12 wide shot of a hill road at dawn, a cart rolling down towa
 0:13 - 0:25 the cart stops beside the fountain in the square
 0:26 - 0:37 close on one wheel of the cart, a single spoke painted red.
 1:00 - 1:14 Tomas leaning on the cart and singing “Down the hill…roll-it-easy, down the hill we go.” Then a slow push in
-3:30 - 3:52 he unhitches the pony
-3:52 -4:10 the square empties and the frame fades to white
+3:18 - 3:41 he unhitches the pony
+3:41 -4:02 the last lamp in the square goes out
 """
 
 KITE = """- 0:00 - 0:18 grey clouds sliding across an empty field.
@@ -29,11 +29,11 @@ Refrain
 - 0:52 - 0:57 the grandmother shading her eyes
 - 1:50 - 1:54 the kite dipping low once more (like the shot at 0:36)
 
-Refrain once more!
+Final refrain
 
 - 2:30 - 2:35 - the string snapping
-- 03:05 - 03:11 - rain begins on the field
-- 03:40 - 03:58 - Close on the kite caught high in a tree
+- 02:58 - 03:06 - the field goes dark under rain
+- 03:31 - 03:49 - Close on the kite caught high in a tree
 """
 
 SALT = """0:00 - 0:14 Slow pan along a shelf of glass jars catching the light as a hand sets one down.
@@ -45,15 +45,15 @@ Bridge
 1:10 - 1:18 cut between the two singers on either side of the window. "[Voice one] Salt on the sill and a lamp left on, [Voice two] we count the boats until the dark is gone."
 """
 
-BRIDGE = """0:00 - 0:08 humming intro- a woman crossing a footbridge with a basket of pears, humming
-0:08 - 0:21 pears tumbling onto the grass - she kneels to gather them
+BRIDGE = """0:00 - 0:09 slow strings- a man wheeling a bicycle over a footbridge, pears in the basket
+0:09 - 0:23 pears rolling onto the grass - he kneels to pick them up
 
 REFRAIN
-0:44 - 0:50  pull back to show the whole bridge
+0:46 - 0:52  pull back to show the whole bridge
 
 LAST REFRAIN
 
-2:05 - 2:16 close up of a dragonfly on the rail
+2:07 - 2:18 close up of a dragonfly on the rail
 """
 
 TABLE = """# Beat map: Hill Road
@@ -89,7 +89,7 @@ def videos(tmp_path):
     pack.mkdir()
     with patch.object(hands, "SONG_FOLDERS", v), patch.object(hands, "MUSIC_HOME", music), \
             patch.object(hands, "PACK_SONGS", pack), patch.object(hands, "PACK_LYRICS_DIR", tmp_path / "Shelf"), \
-            patch.object(hands, "SONGS", tmp_path / "songs"), patch.object(hands, "_seconds", lambda p: 250.0), \
+            patch.object(hands, "SONGS", tmp_path / "songs"), patch.object(hands, "_seconds", lambda p: 242.0), \
             patch.object(hands, "_read_roots", lambda: [tmp_path]), patch.object(door, "STUDIO", tmp_path / "studio"):
         yield tmp_path
 
@@ -115,30 +115,30 @@ def test_every_line_form_is_read_with_the_words_exactly_as_written():
         read = beats.parse_beat_map(text)
         assert len(read["beats"]) == count and read["unread"] == [], text[:30]
     look = beats.read_beats(HILL)["beats"]
-    assert look[-1]["start"] == "3:52" and look[-1]["end"] == "4:10"
+    assert look[-1]["start"] == "3:41" and look[-1]["end"] == "4:02"
     assert look[3]["words"] == ("Tomas leaning on the cart and singing “Down the hill…roll-it-easy, down the hill "
                                 "we go.” Then a slow push in")
     nine = beats.read_beats(KITE)["beats"]
-    assert nine[7]["start"] == "3:05" and nine[7]["words"] == "rain begins on the field"       # "- 03:05 - 03:11 - "
+    assert nine[7]["start"] == "2:58" and nine[7]["words"] == "the field goes dark under rain"  # "- 02:58 - 03:06 - "
     assert nine[2]["words"] == 'the kite has a painted face that slowly mouths "Higher, higher still."'
     assert nine[5]["words"] == "the kite dipping low once more (like the shot at 0:36)"
-    assert [b.get("heading", "") for b in nine] == ["", "", "", "", "Refrain", "Refrain", "Refrain once more!",
-                                                    "Refrain once more!", "Refrain once more!"]
+    assert [b.get("heading", "") for b in nine] == ["", "", "", "", "Refrain", "Refrain", "Final refrain",
+                                                    "Final refrain", "Final refrain"]
     walk = beats.read_beats(BRIDGE)["beats"]
-    assert walk[0]["words"] == "humming intro- a woman crossing a footbridge with a basket of pears, humming"
+    assert walk[0]["words"] == "slow strings- a man wheeling a bicycle over a footbridge, pears in the basket"
     assert walk[2]["heading"] == "REFRAIN" and walk[3]["heading"] == "LAST REFRAIN"
     duet = beats.read_beats(SALT)["beats"]
     assert duet[2]["words"].endswith('[Voice two] we count the boats until the dark is gone."')
 
 
 def test_overlaps_are_reported_not_fixed_and_gaps_are_found():
-    read = beats.read_beats(KITE, total=245.0)
+    read = beats.read_beats(KITE, total=236.0)
     assert read["overlaps"] == [{"beats": [3, 4], "from": "0:40", "to": "0:44", "seconds": 4.0}]
     assert read["beats"][2]["end"] == "0:44" and read["beats"][3]["start"] == "0:40"     # both left as written
     gaps = {(g["from"], g["to"]) for g in read["gaps"]}
-    assert ("0:31", "0:36") in gaps and ("0:57", "1:50") in gaps and ("3:58", "4:05") in gaps
+    assert ("0:31", "0:36") in gaps and ("0:57", "1:50") in gaps and ("3:49", "3:56") in gaps
     assert ("0:18", "0:19") not in gaps          # the whole-second way of writing "the next one"
-    assert beats.read_beats(HILL)["overlaps"] == []           # 3:30-3:52 then 3:52-4:10 only touch
+    assert beats.read_beats(HILL)["overlaps"] == []           # 3:18-3:41 then 3:41-4:02 only touch
 
 
 def test_the_table_is_read_with_every_promise_of_the_template():
@@ -198,7 +198,7 @@ def test_the_map_is_found_by_content_never_the_lyrics_story_beats_or_template(vi
 
 def test_beat_map_read_reads_the_folder_and_never_writes_to_it(videos):
     frames = ("00_reference_sheet.png", "01_0-00_hill_road.png", "02_0-13_fountain.png", "05_1-00_CHORUS_sings.png",
-              "19_3-52_fade_to_white.png", "27_4-20_after_the_end.png")
+              "19_3-41_lamp_out.png", "27_4-12_after_the_end.png")
     folder = _folder(videos, "Hill_Road", {"beat_map.md": HILL, "lyrics.md": "[Verse]\nwords\n[Chorus]\nmore\n"},
                      frames)
     (folder / "Hill Road.mp3").write_bytes(b"song" * 40)
@@ -210,14 +210,14 @@ def test_beat_map_read_reads_the_folder_and_never_writes_to_it(videos):
     before = _snapshot(folder)
     got = beats.beat_map_read("claude", "hill road")
     assert _snapshot(folder) == before
-    assert got["count"] == 6 and got["beat_map"].endswith("beat_map.md") and got["song_seconds"] == 250.0
+    assert got["count"] == 6 and got["beat_map"].endswith("beat_map.md") and got["song_seconds"] == 242.0
     b = {x["n"]: x for x in got["beats"]}
     assert b[1]["key_frames"] == ["01_0-00_hill_road.png"] and b[2]["key_frames"] == ["02_0-13_fountain.png"]
-    assert b[4]["key_frames"] == ["05_1-00_CHORUS_sings.png"] and b[6]["key_frames"] == ["19_3-52_fade_to_white.png"]
+    assert b[4]["key_frames"] == ["05_1-00_CHORUS_sings.png"] and b[6]["key_frames"] == ["19_3-41_lamp_out.png"]
     assert b[1]["in_song"] == ["Verse 1"] and b[4]["in_song"] == ["Chorus"]
-    assert got["without_key_frame"] == [3, 5] and got["key_frames_outside"] == ["27_4-20_after_the_end.png"]
-    assert {"from": "1:14", "to": "3:30", "seconds": 136.0} in got["gaps"]
-    assert not any(g.get("at") for g in got["gaps"])            # 4:10 is the song's end (250 s)
+    assert got["without_key_frame"] == [3, 5] and got["key_frames_outside"] == ["27_4-12_after_the_end.png"]
+    assert {"from": "1:14", "to": "3:18", "seconds": 124.0} in got["gaps"]
+    assert not any(g.get("at") for g in got["gaps"])            # 4:02 is the song's end (242 s)
     assert "6 beats in beat_map.md" in got["says"]
     # quoted words in a beat map are notes: nothing in the reply asks for words on screen
     blob = json.dumps({k: v for k, v in got.items() if k != "note"}).lower()
@@ -246,13 +246,13 @@ def test_shot_map_takes_the_beats_as_its_blocks_and_refuses_while_two_overlap(vi
     from services import studio_picture as pic
     folder = _folder(videos, "Foot_Bridge", {"Foot_bridge.md": BRIDGE})
     (folder / "Foot Bridge.mp3").write_bytes(b"leaf" * 40)
-    spans = beats.beat_spans("claude", "foot bridge", 250.0)
-    assert [(s["start"], s["end"]) for s in spans] == [(0.0, 8.0), (8.0, 21.0), (44.0, 50.0), (125.0, 136.0)]
-    assert spans[0]["name"].startswith("1. humming intro- a woman")
+    spans = beats.beat_spans("claude", "foot bridge", 242.0)
+    assert [(s["start"], s["end"]) for s in spans] == [(0.0, 9.0), (9.0, 23.0), (46.0, 52.0), (127.0, 138.0)]
+    assert spans[0]["name"].startswith("1. slow strings- a man")
     kite = _folder(videos, "Tin_Kite", {"Tin_Kite.md": KITE})
     (kite / "Tin Kite.mp3").write_bytes(b"kite" * 40)
     with pytest.raises(hands.StudioRefused, match="beats 3 and 4 share 0:40 to 0:44"):
-        beats.beat_spans("claude", "tin kite", 250.0)
+        beats.beat_spans("claude", "tin kite", 242.0)
     with pytest.raises(hands.StudioRefused, match="shots should be"):
         pic.shot_map("claude", "foot bridge", shots="my beats")
 

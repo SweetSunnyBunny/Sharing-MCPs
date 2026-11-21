@@ -34,11 +34,11 @@ import { vibration } from "haptics";
 //
 // To change them, edit these three numbers (24-hour clock, whole hours) and
 // rebuild. Quiet hours run from QUIET_START_HOUR until the end hour the next
-// morning. Weekends (Saturday and Sunday mornings) use the later end hour.
+// morning. Saturday and Sunday mornings use the weekend end hour, so it can be later.
 // To turn quiet hours off, set QUIET_START_HOUR to 24 and both end hours to 0.
 const QUIET_START_HOUR = 22;       // quiet from 22:00
-const QUIET_END_HOUR_WEEKDAY = 7;  // until 07:00 Monday to Friday
-const QUIET_END_HOUR_WEEKEND = 10; // until 10:00 Saturday and Sunday
+const QUIET_END_HOUR_WEEKDAY = 8;  // until 08:00 Monday to Friday
+const QUIET_END_HOUR_WEEKEND = 8;  // until 08:00 Saturday and Sunday
 
 const timeLabel = document.getElementById("timeLabel");
 const dateLabel = document.getElementById("dateLabel");

@@ -29,7 +29,7 @@
     {
       "path": "EXTERNAL_INPUTS.md",
       "kind": "reviewed-generic-overlay",
-      "sha256": "175fce13af5b3f5c3866164fc987b04c132fd220dd8d022aca12835d9f1890c9"
+      "sha256": "8a8fdd2bf2dc39ed6c594469e4e3252a33ae3eef83e6d876e4576a26468f12fb"
     },
     {
       "path": "README.md",
@@ -49,7 +49,7 @@
     {
       "path": "api/activity.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "d3b7da635cbdaad2958af1e07eff0a96964f1867a5819fecccd5c97efdfacc0f"
+      "sha256": "57487c9a4bd29588df10534422b649fa7e21263f9f0cc989297fbf73cb4de593"
     },
     {
       "path": "api/audio.py",
@@ -79,7 +79,7 @@
     {
       "path": "api/call_llm.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "88d4b5bef38bb3629e163d563ac52dfb5f61a2c0270c37f6de9698b4fa09c76e"
+      "sha256": "c786d452c1f5bce3bc7d1f19a852d8b5fbc5fd340b70465e90155fe7538febc0"
     },
     {
       "path": "api/canvases.py",
@@ -114,7 +114,7 @@
     {
       "path": "api/crosstalk.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "3300790817abae19c334d25b0fc29b8ccf3f6235a68e3ccf76d206a4eeaf994f"
+      "sha256": "6f8762d90ed1e06c16d67dfb0d11ca29e29764203cc00248b269f94f84e92342"
     },
     {
       "path": "api/documents.py",
@@ -144,7 +144,7 @@
     {
       "path": "api/hub.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "f6c90a27b120a4cc288a347d4d93999435bd8b9f6490c5796ad72cf67a2eed39"
+      "sha256": "5468fab996d7b8a5a8eb03f170c55e7d1a7302f3ec00f014eede85b20bfd99e9"
     },
     {
       "path": "api/identity.py",
@@ -199,7 +199,7 @@
     {
       "path": "api/room.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "96a45680d8e24e0501790c75d4b545228c3a3744c6f42c18cf4c478f1b249e45"
+      "sha256": "724ef8c9fe7bfd26c474a6f64b7c343b2180a5f690ec47627aba78cba0afb34a"
     },
     {
       "path": "api/sanctuary.py",
@@ -314,7 +314,7 @@
     {
       "path": "mcp-servers.json",
       "kind": "reviewed-generic-overlay",
-      "sha256": "710b1831d2bde0137c1d6f6610d759cc36b36629c69e608e0aa3ab23ca5905c6"
+      "sha256": "35b00783e33d697f67138458e57b6f386df1c744cfdb7752c388e0ce6c3e57bf"
     },
     {
       "path": "prompts/atlas.md",
@@ -409,7 +409,7 @@
     {
       "path": "scripts/anam_context_mcp.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "522a2d5925a952da0d180792af7da545d92d25dc954aa2f2b3408e8d12acb967"
+      "sha256": "05ccc9419a3b37bc980121ae69e1fc9a88415daba38bcedde9d062a2ee2e1ffb"
     },
     {
       "path": "scripts/anam_doctor.py",
@@ -979,7 +979,7 @@
     {
       "path": "services/inactivity_escalation.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "eda90466de826b8d1de7edacec5cdcaadffd9a20281b7657f23d2e1cb73b1011"
+      "sha256": "6f44616aca8383a84350d8f6c3220176f47159b33784d5b4928c8f85ac8146b8"
     },
     {
       "path": "services/inbound_voice.py",
@@ -1104,7 +1104,7 @@
     {
       "path": "services/personal_state.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "5c2993d02694cc062c81affaffbe78e31e6ae59be2bcc63ae9be2efce8d6be48"
+      "sha256": "ca9bb11220fe494492d4dadf5c5df401f675e95e879c752d52a5176bbe59b30c"
     },
     {
       "path": "services/picture_shelf.py",
@@ -1314,7 +1314,7 @@
     {
       "path": "services/studio_hands.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "faf576328e11d82bad656649d6470c238c89e6e5574f4525b1f8dd7af8c730e7"
+      "sha256": "673842cca0f22ae289ba0c5d30735111639653b55825c25b56000e156cf98910"
     },
     {
       "path": "services/studio_ledger.py",
@@ -1499,7 +1499,7 @@
     {
       "path": "services/world_feed_scene_observer.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "160cfa7fe97e2443adffcd0bd62e2836b77349f623a4117aba2289d8f77e510f"
+      "sha256": "0730bea55444dd52f03a08931117701071bb2606d2dd901ebab519b6ab4db97e"
     },
     {
       "path": "services/world_feed_story_bridge.py",
@@ -1679,7 +1679,7 @@
     {
       "path": "static/css/hub.css",
       "kind": "reviewed-generic-overlay",
-      "sha256": "e4cd5c001f4397b28b707b0a8ba349f40067a8b757dd8865baca0f49e191a56e"
+      "sha256": "66eb3e9dab877c6fcc93ccb0ec6380b4d0503f76c97754142c7f3306c72e0614"
     },
     {
       "path": "static/css/main.css",
@@ -1769,7 +1769,7 @@
     {
       "path": "static/index.html",
       "kind": "reviewed-generic-overlay",
-      "sha256": "ac8a9d08ebc2dff79c51a21c53a8daeef50f50dbfa2fae734ff02de34c7080c9"
+      "sha256": "b49aafe00ef9b007d94b1eafa0682c408981cb02c3d3cc5970d0252b1921e41a"
     },
     {
       "path": "static/js/app.js",
@@ -1789,7 +1789,7 @@
     {
       "path": "static/js/chat.js",
       "kind": "reviewed-generic-overlay",
-      "sha256": "8192228494b00d2a8e6ab2e2da0fb6ab35124ef5e64bec485e565bc41067880f"
+      "sha256": "2b503206088e03a82d83e43ffc1a3f8089129e0196aa769c34946d27e2497060"
     },
     {
       "path": "static/js/coloring.js",
@@ -1824,7 +1824,7 @@
     {
       "path": "static/js/hub.js",
       "kind": "reviewed-generic-overlay",
-      "sha256": "c47557724e89e45be5d1f01c4cef15ac3a8579ac856a3d7651f3ce9a4ac9d6d7"
+      "sha256": "9457e2364da13bbccefcc05f21723d191b5c4563ce5666c74f5e1bec7e6ca084"
     },
     {
       "path": "static/js/markdown.js",
@@ -1844,12 +1844,12 @@
     {
       "path": "static/js/settings.js",
       "kind": "reviewed-generic-overlay",
-      "sha256": "625c3a54e61e3490ba335e1bb1cbf975cbd1ac37addb3f4eabac51fb742309b0"
+      "sha256": "e9294251108d6a2174d60d2d4e43ebb6bf31f8f35d81a3a403dfa5f0d91aa0d8"
     },
     {
       "path": "static/js/sidebar.js",
       "kind": "reviewed-generic-overlay",
-      "sha256": "97c58ad9474434d020e782f50c032f42db57649b68d19588635ce98219c3ebcc"
+      "sha256": "6686edb88ba9e19f8a24d7722d441f98671d6eb23303f7c71269973bc1ff1c25"
     },
     {
       "path": "static/js/sticker-room.js",
@@ -1869,7 +1869,7 @@
     {
       "path": "static/js/utils.js",
       "kind": "reviewed-generic-overlay",
-      "sha256": "3fccca4b30bee38c67d74ce4229a81ee78cd72fc6ddaf1ec22db51dad2980dea"
+      "sha256": "3286ade8ab41fbe4f8fbc7d8a850b06afbec6eb507e9ef4f4fdd4f5a65c97ffb"
     },
     {
       "path": "static/js/vendor/d3-dispatch.min.js",
@@ -2009,7 +2009,7 @@
     {
       "path": "tests/fixtures/discover_eval.json",
       "kind": "reviewed-generic-overlay",
-      "sha256": "f3d60658338f6fa938d401c4011a0076497c866c7276fd63fca30ea25541913d"
+      "sha256": "00a29c02c87b6600766e9864d909452c1e1a51b0f261c4314fc8213ec22dc73d"
     },
     {
       "path": "tests/fixtures/gateway-worker/mcp-worker.js",
@@ -2344,7 +2344,7 @@
     {
       "path": "tests/test_council_tidies.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "6f28b3cc47c4cb78f3f82077698f3dce58368693d72b67bc7379a35858cb216b"
+      "sha256": "defcdc402bc1242ac6939a2c9f963145da29bbddcd1d601664f698d787c4b2d5"
     },
     {
       "path": "tests/test_cross_conversation_memory.py",
@@ -2354,7 +2354,7 @@
     {
       "path": "tests/test_custom_emoji_reactions.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "731a6813f5985c336cfedfec50345a3ccb54166b3beed91693fa0bf7da014343"
+      "sha256": "f4c9af33d8ad56973e01dd66e9016ffd80ecf87f05a3739acfca592cc0ab808d"
     },
     {
       "path": "tests/test_daily_thread_doors.py",
@@ -2414,7 +2414,7 @@
     {
       "path": "tests/test_discord_split.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "337d0f5e23a6864802a59e84ca7d40e56f96fa351af846cddbe87c85fd009a57"
+      "sha256": "fdd21962e16f139a3e01d43499839f6f113d8a137d9d4501ce141431ef21fc35"
     },
     {
       "path": "tests/test_discover_drawer_rule.py",
@@ -2434,7 +2434,7 @@
     {
       "path": "tests/test_empty_greeting.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "01a0b9f9b6b2268557ce1ae5ab0499edc1dd999b4cb9d7dc0b212493f31d9116"
+      "sha256": "e40313a4555ae945492022d0bb890b605d70292ab3297d5637d609f48f0ca470"
     },
     {
       "path": "tests/test_film_door.py",
@@ -2489,7 +2489,7 @@
     {
       "path": "tests/test_hermes_skill_runtime.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "fe31b6ae79b8ffb78ebafa9ccda67638f7f5543edf1967166400d2b810752597"
+      "sha256": "335be9ed343979507a49c2b60d6926ec3479534b57d9b5116935df6ba19c2802"
     },
     {
       "path": "tests/test_hook_timeouts.py",
@@ -2674,7 +2674,7 @@
     {
       "path": "tests/test_model_line.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "29d9f31d179cc6a6b96784240e123b6b74f758583b01717ac8e06fc9ca166d3c"
+      "sha256": "7b0bbea55ed475cdef86b8c84b948a16701d5508e68789df73bad982850a5f4c"
     },
     {
       "path": "tests/test_nightly_consolidation_schedule.py",
@@ -2914,7 +2914,7 @@
     {
       "path": "tests/test_scribe_incremental_carry.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "08bbe6482996a9a35ede9efaa713add4c1128cecff1d15f9fe0e5f98d46e4e09"
+      "sha256": "aaa0319b5faec88ea09fd5e35655abbfe6499adbcb2aa1823893bf52fba6d96b"
     },
     {
       "path": "tests/test_scribe_providers.py",
@@ -3049,7 +3049,7 @@
     {
       "path": "tests/test_studio_beats.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "6e8256b485a77f36868f0c8a571a7fe9a631155c0949ad50193fb2f93c629c09"
+      "sha256": "c4d149f91465e19bb15a7bacc01c3a4d01fe2ee2b576346e6d6f99132b4fbc78"
     },
     {
       "path": "tests/test_studio_clawd.py",
@@ -3079,7 +3079,7 @@
     {
       "path": "tests/test_studio_hands.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "9de394cd9661d1ba3b678fb043c4990976ae64f4c5e36d6e203c7bcc89bab4f1"
+      "sha256": "1fa9a4716c26219eedf44e6f3caf4bedb020de1f6b857efe5e4d78752cd07542"
     },
     {
       "path": "tests/test_studio_ledger.py",
@@ -3274,7 +3274,7 @@
     {
       "path": "tests/test_whose_line_readers.py",
       "kind": "reviewed-generic-overlay",
-      "sha256": "62574175a2a8dadb0e21151fb22ca449996399ce7324f1fccdd7508cb41508b4"
+      "sha256": "d5e0c1dc99dabd6447bcb0458a173a6dbab85ba59fbfec9d4f85d324ffddda2d"
     },
     {
       "path": "tests/test_world_feed_photo_setup.py",
@@ -3444,12 +3444,12 @@
     {
       "path": "wearable/AnamClock/README.md",
       "kind": "reviewed-generic-overlay",
-      "sha256": "779a273409c1db47573ee0b3f3d8a691f8d1b4eb6ecf07a19096281bd55e29a5"
+      "sha256": "c8f0fcf9bf26aea4c929fcf02abc6e393473e59ba9be8ca0ff511e99c8e1079a"
     },
     {
       "path": "wearable/AnamClock/app/index.js",
       "kind": "reviewed-generic-overlay",
-      "sha256": "f2241168cdc0577274d1fabd4ad5a4ec92d36c040a23fbd194c08b896eaea308"
+      "sha256": "c7bb0b5c1e223a2cf4ee0b56ee3f68ec600abce63cd9c2db4feac1da2ed868bf"
     },
     {
       "path": "wearable/AnamClock/companion/index.js",

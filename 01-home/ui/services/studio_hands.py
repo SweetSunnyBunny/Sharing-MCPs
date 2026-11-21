@@ -1081,7 +1081,7 @@ def _unsheeted_sentence(ranges: list[dict], notes: list[str] | None = None) -> s
 
 
 # ── lines placed by ear (song_line_set) and the notes kept beside them ─────
-# Times can be given by ear ("'Hello' is held till 3:03, the next line starts at 3:03").
+# Times can be given by ear ("'Morning' is held till 2:51, the next line comes in at 2:52").
 # song_line_set writes them into song.lines.json with "placed_by": "ear", so every check
 # can tell a person's placement from the aligner's. Each such line also keeps the aligner's first
 # values once, in "aligner": {start, end}, so the one .bak can stay the newest step back without
@@ -1332,18 +1332,18 @@ _CLOCK_TEXT = re.compile(r"(?:(\d+):)?(\d{1,2}):(\d{1,2}(?:\.\d+)?)|(\d+(?:\.\d+
 
 
 def parse_clock(value, what: str = "time") -> float | None:
-    """'3:03', '3:03.5', '03:03', '1:02:03' or seconds ('183', 183.5) -> seconds. Blank -> None."""
+    """'2:47', '2:47.5', '02:47', '1:02:03' or seconds ('167', 167.5) -> seconds. Blank -> None."""
     if value is None or (isinstance(value, str) and not value.strip()):
         return None
     if isinstance(value, bool):
-        raise StudioRefused(f"{what} should be a time like 3:03 or 3:03.5, or seconds.")
+        raise StudioRefused(f"{what} should be a time like 2:47 or 2:47.5, or seconds.")
     if isinstance(value, (int, float)):
         seconds = float(value)
     else:
         raw = " ".join(str(value).replace(" ", " ").split()).strip().rstrip("s").strip()
         m = _CLOCK_TEXT.fullmatch(raw)
         if not m:
-            raise StudioRefused(f"{what} should be a time like 3:03 or 3:03.5, or seconds, not '{value}'.")
+            raise StudioRefused(f"{what} should be a time like 2:47 or 2:47.5, or seconds, not '{value}'.")
         if m.group(4) is not None:
             seconds = float(m.group(4))
         else:
@@ -1356,7 +1356,7 @@ def parse_clock(value, what: str = "time") -> float | None:
 
 
 def clock_tenths(t) -> str:
-    """183.04 -> '3:03.0' (to a tenth: how times are given by ear)."""
+    """167.04 -> '2:47.0' (to a tenth: how times are given by ear)."""
     t = max(0.0, round(float(t), 1))
     return f"{int(t // 60)}:{t % 60:04.1f}"
 
@@ -1458,7 +1458,7 @@ def song_lines(identity: str, song: str, around: str = "") -> dict:
                if unsheeted else ""))
     out = {"ok": True, "song": title, "audio": str(audio), "cache": str(cache), "count": len(lines),
            "showing": len(shown), "lines": shown, "unsheeted": unsheeted, "says": says,
-           "next_step": "song_line_set(song, line=<number or a few words>, start='3:03', end='3:08.5') "
+           "next_step": "song_line_set(song, line=<number or a few words>, start='2:47', end='2:52.5') "
                         "places one line by ear. Only times change, never the words."}
     notes = tuned_notes(cache, check.get("unsheeted", []) or [])
     if notes:
@@ -1497,7 +1497,7 @@ def song_line_set(identity: str, song: str, line, start="", end="", note: str = 
     new_start = parse_clock(start, "start")
     new_end = parse_clock(end, "end")
     if new_start is None and new_end is None:
-        raise StudioRefused("Give start= or end= (or both), like start='3:03' end='3:08.5'. Nothing was changed.")
+        raise StudioRefused("Give start= or end= (or both), like start='2:47' end='2:52.5'. Nothing was changed.")
     if "start" not in old and (new_start is None or new_end is None):
         raise StudioRefused(f"Line {i + 1} has no time yet, so give both start and end. Nothing was changed.")
     s = new_start if new_start is not None else float(old["start"])
@@ -1895,8 +1895,8 @@ def lines_for_props(lines: list[dict], total: float) -> list[dict]:
         # (both templates fade out for 0.35 s after `end` and fade in 0.22 s before `start`).
         clear = nxt - LINE_GAP_S if i + 1 < len(rows) else nxt
         end = min(float(r.get("end", r["start"] + 2.0)) + HOLD_AFTER_LINE_S, max(clear, r["start"] + 0.5))
-        # An aligner with no real word to find stretches one across the gap ("(rain)" held
-        # for eight seconds). Nobody holds a word that long: cap a line by its word count.
+        # An aligner with no real word to find stretches one across the gap ("(humming)" stretched
+        # across a long guitar break). Nobody holds a word that long: cap a line by its word count.
         # A line placed by ear is shown for the span a person heard it sung, never capped.
         if not by_ear(r):
             per_word = FLAGGED_LINE_S_PER_WORD if id(r) in stretched else 1.6

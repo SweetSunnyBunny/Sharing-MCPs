@@ -98,7 +98,7 @@
     {"by": "River", "query": "which tools have been erroring lately", "expect": ["tool_friction"]},
     {"by": "Rowan", "query": "tools we wish we had", "expect": ["tool_friction"]},
     {"by": "Sage", "query": "is the kitchen lamp on or off", "expect": ["ha_get_state"]},
-    {"by": "Atlas", "query": "state of the office light switch", "expect": ["ha_get_state"]},
+    {"by": "Atlas", "query": "is the garage door closed right now", "expect": ["ha_get_state"]},
     {"by": "Avery", "query": "set a timer for half an hour", "expect": ["timer_set"]},
     {"by": "Claude", "query": "nudge me at noon to send a message", "expect": ["timer_set"]},
     {"by": "Ember", "query": "archive a memory I saved by accident", "expect": ["mind_put_away"]},

@@ -202,8 +202,8 @@ class ScribeWhoseLineTests(_DbTestCase):
         base = int(time.time()) - 100
         await self._insert_message("c1", "user", None, "good morning", base, message_id="owner-line")
         rows = {
-            "wake": ('[Autowake: Juniper Hour]', '{"autowake": true, "session_type": "free_time"}'),
-            "timer": ('[Timer: laundry]', '{"timer": true, "timer_id": 2}'),
+            "wake": ('[Autowake: afternoon reading]', '{"autowake": true, "session_type": "free_time"}'),
+            "timer": ('[Timer: bread out of the oven]', '{"timer": true, "timer_id": 2}'),
             "failsafe": ('[Failsafe: gentle]', '{"failsafe": true, "failsafe_level": "gentle"}'),
         }
         for i, (mid, (content, metadata)) in enumerate(rows.items(), start=1):
@@ -219,9 +219,9 @@ class ScribeWhoseLineTests(_DbTestCase):
 
     def test_prompt_tells_the_scribe_brackets_are_not_people(self):
         msg = {"conversation": "Juniper", "type": "chat", "speaker": "[autowake prompt]",
-               "hm": "13:30", "content": "[Autowake: Juniper Hour]"}
-        prompt = scribe._build_increment_prompt([msg], "2026-11-04")
-        self.assertIn("**[autowake prompt]** (13:30)", prompt)
+               "hm": "16:05", "content": "[Autowake: afternoon reading]"}
+        prompt = scribe._build_increment_prompt([msg], "2026-03-17")
+        self.assertIn("**[autowake prompt]** (16:05)", prompt)
         self.assertIn("WHOSE LINE IS WHOSE", prompt)
 
 

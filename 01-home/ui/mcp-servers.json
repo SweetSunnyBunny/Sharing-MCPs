@@ -11,7 +11,7 @@
         "WT_HOME_LON": "",
         "WT_HOME_LABEL": "Home"
       },
-      "_note": "Local weather, time, moon, news and link-reading tools (wt_*). \"python\" here is the Python on your PATH, and it needs the app's packages (fastmcp, httpx): if that Python lacks them, set command to the absolute path of the app's .venv Python (for example C:/path/to/ui/.venv/Scripts/python.exe). Use an absolute path to scripts/anam_world_mcp.py if the server is not started from the app folder. Fill WT_HOME_LAT / WT_HOME_LON for home weather."
+      "_note": "Local weather, time, moon, news and link-reading tools (wt_*). A bare \"python\" (or python3) here means the Python that runs the app itself, so the server gets the app's packages (fastmcp, httpx) with no extra setup. Any other command is run as written. Use an absolute path to scripts/anam_world_mcp.py if the server is not started from the app folder. Fill WT_HOME_LAT / WT_HOME_LON for home weather."
     }
   },
   "claudeAiConnectors": {

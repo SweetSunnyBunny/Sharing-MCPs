@@ -144,7 +144,7 @@ def _compute_overlap_score(query_tokens: set[str], *parts: str) -> float:
     overlap = len(query_tokens & hay_tokens)
     # One incidental shared word is useful for a short lookup ("meds?") but
     # far too weak for a full conversational sentence. Without this floor,
-    # "go through your incoming data" would retrieve an unrelated memory
+    # "walk through the settings page" would retrieve an unrelated memory
     # solely because that memory also contained the word "through".
     if not overlap or (len(query_tokens) >= 4 and overlap < 2):
         return 0.0

@@ -1369,10 +1369,10 @@ EAR_LINES = [_row("Lanterns swinging on the pier", 1.5, 3.4), _row("Carry me acr
 
 
 def test_clock_times_are_read_the_ways_people_say_them():
-    assert hands.parse_clock("3:03") == 183.0 and hands.parse_clock("3:03.5") == 183.5
-    assert hands.parse_clock("03:03") == 183.0 and hands.parse_clock("183") == 183.0
-    assert hands.parse_clock(183.5) == 183.5 and hands.parse_clock("1:02:03") == 3723.0
-    assert hands.parse_clock("") is None and hands.clock_tenths(183.04) == "3:03.0"
+    assert hands.parse_clock("2:47") == 167.0 and hands.parse_clock("2:47.5") == 167.5
+    assert hands.parse_clock("02:47") == 167.0 and hands.parse_clock("167") == 167.0
+    assert hands.parse_clock(167.5) == 167.5 and hands.parse_clock("1:02:03") == 3723.0
+    assert hands.parse_clock("") is None and hands.clock_tenths(167.04) == "2:47.0"
     for bad in ("soon", "3:75", "-4"):
         with pytest.raises(hands.StudioRefused):
             hands.parse_clock(bad)

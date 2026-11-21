@@ -142,20 +142,20 @@ class RowsInsideAnIdentitysGroup(unittest.TestCase):
 const cases = %s;
 process.stdout.write(JSON.stringify(cases.map(([t, n, k]) => _rowTitle(t, n, k))));
 """ % json.dumps([
-            ["Avery - October 24, 2026", "Avery", "identity"],
-            ["Avery - October 24, 2026 (2)", "avery", "identity"],
-            ["Avery \u2014 October 24, 2026", "Avery", "identity"],
-            ["Avery - October 24, 2026", "Pinned", "pinned"],
-            ["Avery - October 24, 2026", "folder:3", "folder"],
+            ["Avery - March 3, 2026", "Avery", "identity"],
+            ["Avery - March 3, 2026 (2)", "avery", "identity"],
+            ["Avery \u2014 March 3, 2026", "Avery", "identity"],
+            ["Avery - March 3, 2026", "Pinned", "pinned"],
+            ["Avery - March 3, 2026", "folder:3", "folder"],
             ["Garden plans list", "Avery", "identity"],
             ["", "Avery", "identity"],
         ]))
-        self.assertEqual(out[0], "October 24, 2026")
-        self.assertEqual(out[1], "October 24, 2026 (2)")
-        self.assertEqual(out[2], "October 24, 2026")
+        self.assertEqual(out[0], "March 3, 2026")
+        self.assertEqual(out[1], "March 3, 2026 (2)")
+        self.assertEqual(out[2], "March 3, 2026")
         # on shared shelves the name stays, because there it tells whose it is
-        self.assertEqual(out[3], "Avery - October 24, 2026")
-        self.assertEqual(out[4], "Avery - October 24, 2026")
+        self.assertEqual(out[3], "Avery - March 3, 2026")
+        self.assertEqual(out[4], "Avery - March 3, 2026")
         self.assertEqual(out[5], "Garden plans list")
         self.assertEqual(out[6], "Untitled")
 
@@ -184,10 +184,10 @@ class TheBootPlateSaysWhoIsInAnHour(unittest.TestCase):
     def test_the_line_says_in_their_hour(self):
         from api.hub import _awake_line
         companions = {"Avery": {"in_hour": True}, "Atlas": {"in_hour": False}}
-        self.assertEqual(_awake_line(companions, {"identity": "Atlas", "time": "10:30"}),
-                         "Avery is in their hour. Atlas at 10:30.")
-        self.assertEqual(_awake_line({"Avery": {"in_hour": False}}, {"identity": "Ember", "time": "7:30"}),
-                         "Quiet house. Ember at 7:30.")
+        self.assertEqual(_awake_line(companions, {"identity": "Atlas", "time": "11:15"}),
+                         "Avery is in their hour. Atlas at 11:15.")
+        self.assertEqual(_awake_line({"Avery": {"in_hour": False}}, {"identity": "Ember", "time": "6:45"}),
+                         "Quiet house. Ember at 6:45.")
         self.assertEqual(_awake_line({"Atlas": {"in_hour": True}}, None), "Atlas is in their hour.")
         self.assertEqual(_awake_line({"Avery": {"in_hour": True}, "Juniper": {"in_hour": True}}, None),
                          "Avery and Juniper are in their hours.")

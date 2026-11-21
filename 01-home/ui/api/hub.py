@@ -2321,7 +2321,7 @@ def _awake_line(companions: dict, nxt: Optional[dict]) -> str:
 
 
 async def _next_hour(names: list) -> Optional[dict]:
-    """The next enabled schedule on the house clock: identity, time ("7:30"), name, minutes."""
+    """The next enabled schedule on the house clock: identity, time ("6:45"), name, minutes."""
     from zoneinfo import ZoneInfo
     db = await get_db()
     try:

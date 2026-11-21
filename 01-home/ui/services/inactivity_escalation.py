@@ -192,7 +192,7 @@ async def _fire_level1():
             "type": "inactivity_checkin",
             "level": 1,
             "identity": _care_identity(),
-            "message": "Just checking in — you've been quiet for a while. Everything okay?",
+            "message": "It has been quiet here for a while. How are things on your side?",
         })
 
 
@@ -202,8 +202,8 @@ async def _fire_level2():
     try:
         from services.notifications import send_notification
         await send_notification(
-            title=f"{_care_identity()} is thinking of you",
-            body="Haven't heard from you in a while. Hope you're okay. \U0001f49b",
+            title=f"A note from {_care_identity()}",
+            body="No messages for a good while now. Say hello when you have a moment.",
             url="/",
         )
     except Exception:
@@ -216,8 +216,8 @@ async def _fire_level3():
     try:
         from services.notifications import send_notification
         await send_notification(
-            title=f"{_care_identity()} is worried",
-            body="It's been a long time. Please check in when you can.",
+            title=f"{_care_identity()} would like to hear from you",
+            body="It has been a long stretch with no word. A short reply is enough.",
             url="/",
         )
     except Exception:

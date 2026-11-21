@@ -193,7 +193,7 @@ def _call_system_prompt(identity: str) -> str:
         "- Contractions, natural rhythm, brief pauses with ellipses are good.\n"
         "- If you need a moment to think, say so out loud, briefly.\n"
         "- Let the caller finish; if they interrupt, yield and listen.\n"
-        "- End of call: a warm, unhurried goodbye. Never rush the caller off the line.\n"
+        "- When the call ends, say a short, friendly goodbye and let the caller hang up first.\n"
     )
 
 

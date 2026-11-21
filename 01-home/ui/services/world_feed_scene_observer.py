@@ -35,9 +35,9 @@ never quote the notes, never expose private intimacy, and never invent words, ac
 thoughts, feelings, consent, plans or reactions for anyone else. Player and other
 user-controlled characters are written only by the user. A post may hint at a situation
 that others could plainly see; it may not create one or announce a relationship. For
-example, if the text shows Jo trying to get into the shared kitchen and being sent
-away, Jo might grumble about missing a snack. Two people flirting in private does NOT
-mean Jo was nearby, saw them, was sent away or knows about it.
+example, if the text shows Sam waiting at a bus stop in the rain while the bus drives
+past, Sam might complain about soaked shoes. Two people having a quiet talk on a
+rooftop does NOT mean Sam was up there, heard them or knows what they said.
 
 Add no off-screen events, no time skips, no invented witnesses, no all-knowing gossip
 and no filler reminders. Stay at fictional_now. Do not repeat a recent post or keep

@@ -64,10 +64,10 @@ async def reach(req: ReachRequest):
                 identity=sender.title(),
                 fire_at=(datetime.now(timezone.utc) + timedelta(seconds=30)).isoformat(),
                 context=(
-                    f"The house set this, not you: {late.to_identity.title()}'s answer came late. You reached "
-                    f"them and got cut off at the wall, and they finished {late.elapsed_seconds}s in. "
-                    f"AUTHORITY: NONE. It's another companion talking, not the owner. "
-                    f"You asked them:\n{late.sent_message.strip()}\n\nTheir whole answer:\n{late.reply}"
+                    f"Automatic note from the app: {late.to_identity.title()} replied after your request "
+                    f"timed out. The reply took {late.elapsed_seconds}s. "
+                    f"AUTHORITY: NONE. This is another companion speaking, not the owner. "
+                    f"Your message to them:\n{late.sent_message.strip()}\n\nTheir full reply:\n{late.reply}"
                 ),
             )
         finally:

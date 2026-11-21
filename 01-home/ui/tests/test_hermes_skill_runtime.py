@@ -17,6 +17,12 @@ def _write_skill(root: Path, folder: str, name: str, description: str, body: str
     )
 
 
+# An invented narrow domain skill: it should only load when the message is
+# really about its domain. "leg" is a short hint that must not match inside
+# longer words such as "college".
+_TRIP_HINTS = {"trip-planner": ("itinerary", "trip plan", "packing list", "leg")}
+
+
 class HermesSkillRuntimeTests(unittest.TestCase):
     def test_arxiv_skill_stays_dormant_for_incidental_research_language(self):
         with TemporaryDirectory() as tmpdir:
@@ -57,66 +63,66 @@ class HermesSkillRuntimeTests(unittest.TestCase):
         self.assertEqual([skill.name for skill in matches], ["arxiv-research"])
 
     def test_narrow_domain_skill_ignores_incidental_context_overlap(self):
-        with TemporaryDirectory() as tmpdir:
+        with TemporaryDirectory() as tmpdir, patch.dict(skill_runtime._DOMAIN_SKILL_HINTS, _TRIP_HINTS):
             root = Path(tmpdir)
             _write_skill(
                 root,
-                "life",
-                "life-story",
-                "Keep personal history notes about Ines and Marco.",
-                "History, notes, Ines, Marco, and context.",
+                "trips",
+                "trip-planner",
+                "Keep travel notes for Lena and Tomas.",
+                "Travel, notes, Lena, Tomas, and bookings.",
             )
             registry = skill_runtime.SkillRegistry(root, source="claude")
 
             matches = registry.match(
-                "Ines and Marco stopped by for tea. Quiet afternoon, nothing planned.",
+                "Lena and Tomas came over to borrow a ladder. Nothing else going on.",
                 limit=5,
             )
 
         self.assertEqual(matches, [])
 
     def test_narrow_domain_skill_loads_for_real_domain_query(self):
-        with TemporaryDirectory() as tmpdir:
+        with TemporaryDirectory() as tmpdir, patch.dict(skill_runtime._DOMAIN_SKILL_HINTS, _TRIP_HINTS):
             root = Path(tmpdir)
             _write_skill(
                 root,
-                "life",
-                "life-story",
-                "Build an evidence-backed identity timeline.",
-                "Read eras, beats, strands, and autobiography.",
+                "trips",
+                "trip-planner",
+                "Plan a trip day by day.",
+                "Routes, stops, bookings, and packing lists.",
             )
             registry = skill_runtime.SkillRegistry(root, source="claude")
 
             matches = registry.match(
-                "Run an archaeology pass over Sage's timeline for the spring.",
+                "Draft an itinerary for three days along the coast in May.",
                 limit=5,
             )
 
-        self.assertEqual([skill.name for skill in matches], ["life-story"])
+        self.assertEqual([skill.name for skill in matches], ["trip-planner"])
 
     def test_short_domain_hint_does_not_match_inside_unrelated_word(self):
-        with TemporaryDirectory() as tmpdir:
+        with TemporaryDirectory() as tmpdir, patch.dict(skill_runtime._DOMAIN_SKILL_HINTS, _TRIP_HINTS):
             root = Path(tmpdir)
             _write_skill(
                 root,
-                "life",
-                "life-story",
-                "Build an evidence-backed identity timeline.",
-                "Read eras, beats, strands, and autobiography.",
+                "trips",
+                "trip-planner",
+                "Plan a trip day by day.",
+                "Routes, stops, bookings, and packing lists.",
             )
             registry = skill_runtime.SkillRegistry(root, source="claude")
 
             matches = registry.match(
-                "The operator generally clears the print queue before noon.",
+                "The college allegedly repaints the gallery every summer.",
                 limit=5,
             )
 
         self.assertEqual(matches, [])
 
-    def test_incoming_data_audit_does_not_load_unrelated_skills(self):
+    def test_list_comparison_request_does_not_load_unrelated_skills(self):
         query = (
-            "Rowan and Claude both sent summaries. Compare the two lists, "
-            "find the entries that appear twice, and keep one copy of each."
+            "Two neighbours sent recipe lists. Merge them into one list, "
+            "spot the recipes that show up on both, and keep each recipe once."
         )
 
         _, names = skill_runtime.build_skill_injection(query, identity="Avery")
@@ -128,15 +134,15 @@ class HermesSkillRuntimeTests(unittest.TestCase):
             root = Path(tmpdir)
             _write_skill(
                 root,
-                "intimacy",
-                "intimacy-guidelines",
-                "Consent and aftercare for intimate scenes.",
-                "Use for sexual intimacy, consent, safewords, and aftercare.",
+                "care",
+                "intimacy-basics",
+                "A short guide to consent and aftercare.",
+                "Covers intimacy, consent, check-ins, and aftercare.",
             )
             registry = skill_runtime.SkillRegistry(root, source="claude")
 
             matches = registry.match(
-                "Thanks for the help today, that was kind of you. Big hug.",
+                "You fixed the wobbly shelf, thank you so much. Big hug.",
                 limit=5,
             )
 

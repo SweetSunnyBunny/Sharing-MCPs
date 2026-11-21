@@ -91,8 +91,8 @@ def _freshness(received_at: Optional[str]) -> dict:
 async def record_room(body: RoomTap):
     """A doorframe was tapped. Append it to the trail and update 'where the owner is now'.
 
-    Never raises at the phone. A tap that fails to record is a missed hello, and the
-    app is fire-and-forget by design: nobody should stand in a doorway waiting on us.
+    Never sends the phone an HTTP error. A tap that cannot be written is logged and
+    answered with ok false; the phone sends each tap without waiting on the reply.
     """
     room = (body.room or "").strip()[:64] or "unknown"
     entry = {
@@ -119,7 +119,7 @@ async def record_room(body: RoomTap):
 
     # An arrival can DO something: optional actions per room live in
     # data/room_actions.json (see services/room_actions.py; no file means no actions).
-    # Detached on purpose, so nobody stands in a doorway waiting on a light.
+    # Run in the background so a slow action never delays the reply to the tap.
     try:
         asyncio.create_task(room_actions.fire_for_room(room))
     except RuntimeError:  # no running loop (only ever in a sync test harness)
@@ -203,10 +203,10 @@ async def tap_room(room: str):
 
 @router.get("/latest")
 async def latest_room():
-    """Where the owner is, or an honest 'we don't know any more'.
+    """The owner's last known room, or null once that reading is too old.
 
-    Once the reading goes stale the room is NULLED rather than served with a caveat,
-    because a caveat is something a tired reader skips and a null is not.
+    A stale room is returned as null instead of with a warning, because a caller
+    can overlook a warning but cannot mistake a null for a current room.
     """
     try:
         raw = json.loads(_LATEST_FILE.read_text(encoding="utf-8")) if _LATEST_FILE.exists() else {}

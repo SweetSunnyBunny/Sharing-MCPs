@@ -781,7 +781,7 @@ const Sidebar = {
         container.appendChild(section);
     },
 
-    // Inside a companion's own group a row would begin "Avery - October 24, 2026"
+    // Inside a companion's own group a row would begin "Avery - March 3, 2026"
     // under a header that already says Avery. Show the date (and the "(2)") and
     // give the preview the room. The name stays on rows that sit on shared shelves
     // (Pinned, folders), where it tells the owner whose it is.

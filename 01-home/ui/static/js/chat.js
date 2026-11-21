@@ -4830,15 +4830,15 @@ const Chat = {
         const h = now.getHours();
         // The local calendar day, not UTC's: the sentence must not change in the evening.
         const pick = (a, b) => (now.getDate() % 2 === 0 ? a : b);
-        // One grammar at every hour: "with" makes company. The one line with
-        // a verb ("Can't sleep? ... is up too") earns it.
-        if (h < 5)  return pick(`Small hours with ${company}?`, `Can't sleep? ${company} is up too.`);
-        if (h < 8)  return pick(`Early morning with ${company}?`, `First light with ${company}?`);
-        if (h < 12) return pick(`Morning with ${company}?`, `A morning with ${company}?`);
-        if (h < 14) return pick(`Midday with ${company}?`, `Lunch with ${company}?`);
-        if (h < 17) return pick(`Afternoon with ${company}?`, `A slow afternoon with ${company}?`);
-        if (h < 21) return pick(`Evening with ${company}?`, `A quiet evening with ${company}?`);
-        return pick(`Late night with ${company}?`, `A late night with ${company}?`);
+        // Each sentence names the time of day and the companion. The companion's
+        // name never starts a sentence, so "the pack" reads naturally too.
+        if (h < 5)  return pick(`Still awake? ${company} is here too.`, `A quiet night with ${company}.`);
+        if (h < 8)  return pick(`An early start with ${company}?`, `Good early morning from ${company}.`);
+        if (h < 12) return pick(`Good morning from ${company}.`, `A fresh morning with ${company}?`);
+        if (h < 14) return pick(`A midday break with ${company}?`, `Lunchtime, and ${company} is around.`);
+        if (h < 17) return pick(`A calm afternoon with ${company}?`, `Afternoon plans with ${company}?`);
+        if (h < 21) return pick(`Good evening from ${company}.`, `Winding down with ${company}?`);
+        return pick(`A late hour with ${company}?`, `Settling in for the night with ${company}?`);
     },
 
     showEmptyState() {
@@ -5198,7 +5198,7 @@ const Chat = {
         if (this.container.querySelector('.message-row')) return;
         // The plate's caption starts EMPTY (so an old line never shows and then
         // swaps) and fills with one
-        // fact when /api/hub/awake lands: "Avery is awake now. Atlas at 10:30."
+        // fact when /api/hub/awake lands: "Avery is in their hour. Atlas at 11:15."
         // It sits in the lower third under the centre star; pack-sky.js draws
         // the sky and lights the stars from the same endpoint.
         this.container.innerHTML = '<div class="chat-loading" aria-live="polite"></div>';

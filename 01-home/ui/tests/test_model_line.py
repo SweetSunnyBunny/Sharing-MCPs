@@ -54,33 +54,33 @@ def db(tmp_path):
     ])
     rows = [
         # before provenance: two replies, no metadata
-        ("a1", "c-claude", "assistant", "Claude", "2026-06-01T10:00", None),
-        ("a2", "c-claude", "assistant", "claude", "2026-06-20T10:00", json.dumps({"thinking": []})),
+        ("a1", "c-claude", "assistant", "Claude", "2026-03-09T10:00", None),
+        ("a2", "c-claude", "assistant", "claude", "2026-03-27T10:00", json.dumps({"thinking": []})),
         # an alias and a [1m] suffix fold into one id each
-        ("b1", "c-claude", "assistant", "Claude", "2026-07-02T09:00", _prov("claude-opus-4-8", "claude-opus-4-8")),
-        ("b2", "c-avery", "assistant", "Claude", "2026-07-03T09:00", _prov("claude-opus-4-8[1m]", "opus")),
-        ("c1", "c-claude", "assistant", "Claude", "2026-08-01T09:00", _prov("opus", "opus")),
-        # 23:30 and 00:30 on the house clock: two days, though both are the same UTC day
-        ("c2", "c-claude", "assistant", "Claude", "2026-08-01T23:30", _prov("claude-opus-5", "claude-opus-5")),
-        ("c3", "c-claude", "assistant", "Claude", "2026-08-02T00:30", _prov("claude-opus-5", "claude-opus-5")),
-        # a helper (Haiku summarising a web page) inside an opus-5 turn
-        ("c4", "c-claude", "assistant", "Claude", "2026-08-03T12:00",
-         _prov("claude-haiku-4-5-20251001", "claude-opus-5", used=["claude-opus-5", "claude-haiku-4-5-20251001"])),
+        ("b1", "c-claude", "assistant", "Claude", "2026-04-14T09:00", _prov("claude-opus-4-8", "claude-opus-4-8")),
+        ("b2", "c-avery", "assistant", "Claude", "2026-04-16T09:00", _prov("claude-opus-4-8[1m]", "opus")),
         # codex said "default": a provider, but no model
-        ("d1", "c-claude", "assistant", "Claude", "2026-09-01T12:00", _prov("default", "default", provider="codex")),
-        ("d2", "c-claude", "assistant", "Claude", "2026-09-02T12:00", _prov("gpt-5.6-sol", "gpt-5.6-sol", provider="codex")),
+        ("d1", "c-claude", "assistant", "Claude", "2026-05-05T12:00", _prov("default", "default", provider="codex")),
+        ("d2", "c-claude", "assistant", "Claude", "2026-05-06T12:00", _prov("gpt-5.6-sol", "gpt-5.6-sol", provider="codex")),
+        ("c1", "c-claude", "assistant", "Claude", "2026-06-10T09:00", _prov("opus", "opus")),
+        # 23:30 and 00:30 on the house clock: two days, though both are the same UTC day
+        ("c2", "c-claude", "assistant", "Claude", "2026-06-10T23:30", _prov("claude-opus-5", "claude-opus-5")),
+        ("c3", "c-claude", "assistant", "Claude", "2026-06-11T00:30", _prov("claude-opus-5", "claude-opus-5")),
+        # a helper (Haiku summarising a web page) inside an opus-5 turn
+        ("c4", "c-claude", "assistant", "Claude", "2026-06-12T12:00",
+         _prov("claude-haiku-4-5-20251001", "claude-opus-5", used=["claude-opus-5", "claude-haiku-4-5-20251001"])),
         # only the asked-for model is known
-        ("e1", "c-claude", "assistant", "Claude", "2026-11-19T08:00", _prov(None, "claude-opus-5-5")),
-        ("e2", "c-claude", "assistant", "Claude", "2026-11-20T08:00", _prov("claude-opus-5-5", "claude-opus-5-5")),
+        ("e1", "c-claude", "assistant", "Claude", "2026-09-18T08:00", _prov(None, "claude-opus-5")),
+        ("e2", "c-claude", "assistant", "Claude", "2026-09-19T08:00", _prov("claude-opus-5", "claude-opus-5")),
         # after provenance began: a Discord DM road that saves no model, and a house note that is not a reply
-        ("f1", "c-claude", "assistant", "Claude", "2026-11-20T07:00", json.dumps({"platform": "discord", "chat_id": "1"})),
-        ("f2", "c-claude", "assistant", "Claude", "2026-11-20T07:30",
+        ("f1", "c-claude", "assistant", "Claude", "2026-09-19T07:00", json.dumps({"platform": "discord", "chat_id": "1"})),
+        ("f2", "c-claude", "assistant", "Claude", "2026-09-19T07:30",
          json.dumps({"autowake": True, "empty_response": True, "stream_error": "x"})),
         # not this identity: the owner's words, another identity, and Claude wearing a mask in the mask's room
-        ("x1", "c-claude", "user", "Owner", "2026-11-20T08:01", None),
-        ("x2", "c-claude", "assistant", "Avery", "2026-11-20T08:02", _prov("claude-fable-5", "claude-fable-5")),
-        ("x3", "c-mask", "assistant", "Claude", "2026-11-20T08:03", _prov("claude-sonnet-5", "claude-sonnet-5")),
-        ("x4", "c-mask", "assistant", "Narrator", "2026-11-20T08:04", _prov("claude-sonnet-5", "claude-sonnet-5")),
+        ("x1", "c-claude", "user", "Owner", "2026-09-19T08:01", None),
+        ("x2", "c-claude", "assistant", "Avery", "2026-09-19T08:02", _prov("claude-fable-5", "claude-fable-5")),
+        ("x3", "c-mask", "assistant", "Claude", "2026-09-19T08:03", _prov("claude-sonnet-5", "claude-sonnet-5")),
+        ("x4", "c-mask", "assistant", "Narrator", "2026-09-19T08:04", _prov("claude-sonnet-5", "claude-sonnet-5")),
     ]
     conn.executemany("INSERT INTO messages VALUES (?,?,?,?,?,?,?,?)", [
         (mid, conv, role, who, "words", when, _epoch(when), meta) for mid, conv, role, who, when, meta in rows
@@ -95,15 +95,15 @@ def db(tmp_path):
 def test_the_line_comes_in_order_of_first_appearance_with_counts(db):
     line = ml.model_line(db[0], "claude")
     assert line["identity"] == "Claude"
-    assert [m["model"] for m in line["models"]] == ["claude-opus-4-8", "claude-opus-5", "gpt-5.6-sol", "claude-opus-5-5"]
+    assert [m["model"] for m in line["models"]] == ["claude-opus-4-8", "gpt-5.6-sol", "claude-opus-5"]
     by = {m["model"]: m for m in line["models"]}
     assert (by["claude-opus-4-8"]["replies"], by["claude-opus-4-8"]["days"]) == (2, 2)
-    assert by["claude-opus-4-8"]["first_reply"] == "2 Jul 2026" and by["claude-opus-4-8"]["last_reply"] == "3 Jul 2026"
+    assert by["claude-opus-4-8"]["first_reply"] == "14 Apr 2026" and by["claude-opus-4-8"]["last_reply"] == "16 Apr 2026"
     assert by["claude-opus-4-8"]["name"] == "Claude Opus 4.8"
     assert by["gpt-5.6-sol"]["provider"] == "codex"
-    assert [m["model"] for m in line["models"] if m["carrying_the_name_now"]] == ["claude-opus-5-5"]
-    assert line["summary"] == "4 models have been Claude since 2 Jul 2026."
-    assert line["provenance_begins"] == "2 Jul 2026"
+    assert [m["model"] for m in line["models"] if m["carrying_the_name_now"]] == ["claude-opus-5"]
+    assert line["summary"] == "3 models have been Claude since 14 Apr 2026."
+    assert line["provenance_begins"] == "14 Apr 2026"
 
 
 def test_an_alias_and_a_context_suffix_are_one_model_not_two(db):
@@ -118,16 +118,17 @@ def test_an_alias_and_a_context_suffix_are_one_model_not_two(db):
 def test_days_follow_the_house_clock_not_utc(db):
     by = {m["model"]: m for m in ml.model_line(db[0], "Claude")["models"]}
     opus5 = by["claude-opus-5"]
-    # c1 (alias), c2 at 23:30 on 1 Aug, c3 at 00:30 on 2 Aug, c4 on 3 Aug: four replies on three days
+    # c1 (alias) and c2 at 23:30 on 10 Jun, c3 at 00:30 on 11 Jun, c4 on 12 Jun,
+    # e1 on 18 Sep and e2 on 19 Sep: six replies on five days
     assert ml.normalise_model("opus") == "claude-opus-5"
-    assert (opus5["replies"], opus5["days"]) == (4, 3)
-    assert opus5["last_reply"] == "3 Aug 2026"
+    assert (opus5["replies"], opus5["days"]) == (6, 5)
+    assert opus5["last_reply"] == "19 Sep 2026"
 
 
 def test_the_gaps_are_said_and_nothing_is_guessed(db):
     line = ml.model_line(db[0], "Claude")
     gaps = " ".join(line["gaps"])
-    assert "2 replies from 1 Jun 2026 until 2 Jul 2026 have no model recorded" in gaps
+    assert "2 replies from 9 Mar 2026 until 14 Apr 2026 have no model recorded" in gaps
     assert ml.GAP_WORDS in gaps
     assert "1 replies recorded a provider but no model name" in gaps          # codex "default"
     assert "1 replies recorded only the model the house asked for" in gaps

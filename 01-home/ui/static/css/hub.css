@@ -2202,7 +2202,7 @@ body.night-mode .constellation-mode-btn.active {
     cursor: pointer;
     touch-action: none; /* the sky is a map: pinch-zoom + drag-pan live here */
 }
-/* Honesty corner — '420 of 12,384 memories · built 4m ago' + quiet buttons */
+/* Honesty corner: '500 of 10,000 memories · built 5m ago' + quiet buttons */
 .constellation-corner {
     position: absolute;
     left: 12px;

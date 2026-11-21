@@ -2941,7 +2941,7 @@ const Hub = {
         this._constellationSyncLoop();
     },
 
-    // Honesty corner — '420 of 12,384 memories · built 4m ago' (memories) or
+    // Honesty corner: '500 of 10,000 memories · built 5m ago' (memories) or
     // 'N souls · M bonds · built Xm ago' (+ partial-walk warning) for bonds
     _constellationCorner() {
         const text = document.getElementById('constellation-corner-text');

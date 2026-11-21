@@ -222,9 +222,9 @@ const Settings = {
     },
 
     // The card's title in one grammar, read off the DB name without changing it. The companion's
-    // name goes when the meta line already says it ("Avery Focus Time" -> "Focus Time",
-    // "Check-in: Juniper" -> "Check-in", "Claude's Quiet Hour" -> "Quiet Hour"); a
-    // trailing clock that only repeats the card's own goes ("Evening Review 09:15");
+    // name goes when the meta line already says it ("Rowan Garden Walk" -> "Garden Walk",
+    // "Reminder: Sage" -> "Reminder", "Ember's Reading Break" -> "Reading Break"); a
+    // trailing clock that only repeats the card's own goes ("Lunch Stretch 12:40");
     // underscores become spaces; a lowercase word gets its capital, and words that already
     // carry capitals are left exactly as they were typed. If nothing is left, the raw name stays.
     // (utils.js stripOwnerName uses the same grammar; this is the place to call it from.)
@@ -242,8 +242,8 @@ const Settings = {
         const tidy = x => x.replace(/\s{2,}/g, ' ').replace(/^[\s:\-–—·]+|[\s:\-–—·]+$/g, '').trim();
         t = tidy(t);
         if (!t) return String(s.name || '');
-        // When the companion's name was the only other word ("Atlas Hour", "Avery Focus"), a
-        // lone "Hour" says nothing. Keep the phrase whole; only a repeated clock still goes.
+        // When the companion's name was the only other word ("River Break", "Sage Walk"), a
+        // lone "Break" says nothing. Keep the phrase whole; only a repeated clock still goes.
         if (who && !/\s/.test(t)) {
             const whole = tidy(String(s.name || '').replace(/_/g, ' ').replace(new RegExp(`\\s*\\b${hh}:${mm}\\s*$`), ''));
             if (whole && whole !== t) t = whole;

@@ -66,5 +66,5 @@ def get_recent_external_activity(identity: str, hours: int = 24) -> str | None:
     if len(lines) == 1:
         return None  # Only header, no entries
 
-    lines.append("  (The owner was with you elsewhere, in a different window, not away)")
+    lines.append("  (These sessions ran outside this app; the owner was talking with you there, not absent)")
     return "\n".join(lines)

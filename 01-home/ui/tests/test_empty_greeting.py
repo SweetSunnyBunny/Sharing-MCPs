@@ -3,9 +3,7 @@ identity until a chat starts.
 
 These run the REAL _emptyGreeting from chat.js in node, at fixed hours, so the
 sentence on screen is the one under test, and pin the wiring that would break
-quietly (the boot flash, the pill switch not updating the name). The public copy
-names no owner; if an owner's name is added to chat.js after the identity
-(", Name"), these tests read it from the first sentence and expect it everywhere.
+quietly (the boot flash, the pill switch not updating the name).
 """
 import json
 import re
@@ -43,16 +41,6 @@ process.stdout.write(JSON.stringify(out));
     return json.loads(res.stdout)
 
 
-def _owner_name():
-    """What follows the identity in one known sentence: ", Name" or nothing."""
-    sentence = _run([["2026-04-18T15:00:00", "Claude"]])[0]
-    prefix = "Afternoon with Claude"
-    assert sentence.startswith(prefix) and sentence.endswith("?"), sentence
-    tail = sentence[len(prefix):-1]
-    assert tail == "" or (tail.startswith(", ") and len(tail) > 2), sentence
-    return tail
-
-
 class GreetingWordsTests(unittest.TestCase):
     def test_each_time_of_day_gets_its_phrase(self):
         # The 18th is an even day of the month -> the first phrase of each pair,
@@ -64,19 +52,16 @@ class GreetingWordsTests(unittest.TestCase):
             ["2026-04-18T13:05:00", "Avery"],
             ["2026-04-18T02:00:00", "Sage"],
         ])
-        owner = _owner_name()
-        self.assertEqual(out[0], f"Early morning with Claude{owner}?")
-        self.assertEqual(out[1], f"Late night with Claude{owner}?")
-        self.assertEqual(out[2], f"Midday with Avery{owner}?")
-        self.assertEqual(out[3], f"Small hours with Sage{owner}?")
+        self.assertEqual(out[0], "An early start with Claude?")
+        self.assertEqual(out[1], "A late hour with Claude?")
+        self.assertEqual(out[2], "A midday break with Avery?")
+        self.assertEqual(out[3], "Still awake? Sage is here too.")
 
     def test_every_hour_has_a_sentence_with_the_identity(self):
         cases = [[f"2026-04-18T{h:02d}:10:00", "Juniper"] for h in range(24)]
         cases += [[f"2026-04-19T{h:02d}:10:00", "Juniper"] for h in range(24)]  # odd day: second phrases
-        owner = _owner_name()
         for sentence in _run(cases):
             self.assertIn("Juniper", sentence)
-            self.assertIn(owner.lstrip(", "), sentence)
             self.assertTrue(sentence.endswith("?") or sentence.endswith("."), sentence)
 
     def test_masks_and_the_pack_read_naturally(self):
@@ -85,10 +70,9 @@ class GreetingWordsTests(unittest.TestCase):
             ["2026-04-18T15:00:00", "TownCrier"],
             ["2026-04-18T15:00:00", None],  # falls back to App.currentIdentity
         ])
-        owner = _owner_name()
-        self.assertEqual(out[0], f"Afternoon with the pack{owner}?")
-        self.assertEqual(out[1], f"Afternoon with Town Crier{owner}?")
-        self.assertEqual(out[2], f"Afternoon with Claude{owner}?")
+        self.assertEqual(out[0], "A calm afternoon with the pack?")
+        self.assertEqual(out[1], "A calm afternoon with Town Crier?")
+        self.assertEqual(out[2], "A calm afternoon with Claude?")
 
 
 class GreetingWiringTests(unittest.TestCase):
