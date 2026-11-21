@@ -71,6 +71,7 @@ this image service.
 | Commons connector | A separately hosted Commons world server | [hearth-commons](../02-mind/hearth-commons/README.md) contains the MCP connector; it does not contain a world-server implementation |
 | Alexa / smart home | Your Alexa skill and optional Home Assistant or music host | [alexa-skill](../05-reach/alexa-skill/README.md) supplies Worker and interaction-model templates |
 | Voices / image generation | Your provider accounts, API keys, and chosen voices/models | Speech/image packages document their providers; no personal voice recordings or reference images are supplied |
+| Lyric and music videos | FFmpeg, Node.js 22+, a separate media Python environment, your songs and lyrics | [studio-mcp](../04-create/studio-mcp/README.md) includes the server, an invented example song and figure, and optional add-on setup guides; no models, songs or animation kits are supplied |
 | OAuth tools | Your registered OAuth app, consent, and locally generated tokens | Google packages provide code and authorization helpers; token files are generated privately |
 
 Accounts, installed applications and models are supplied by each installer.

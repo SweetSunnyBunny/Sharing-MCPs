@@ -1,0 +1,32 @@
+{
+  "_read_me": "Copy this file to STUDIO_HOME/studio.config.json and change what you need. Every setting is optional. Relative paths are read from STUDIO_HOME. Keys that start with _ are notes and are ignored.",
+
+  "music_dirs": ["music", "D:/YOUR-MUSIC-FOLDER"],
+  "song_folders_dirs": ["song-folders"],
+  "output_dir": "videos",
+  "landing": "finished",
+  "finished_folder_name": "finished_music_videos",
+  "figures_dir": "figures",
+  "extra_read_dirs": [],
+
+  "media_python": "C:/companion-studio/.venv-media/Scripts/python.exe",
+  "separator_model_dir": "models/audio-separator",
+  "beat_checkpoint": "final0",
+
+  "ffmpeg": "ffmpeg",
+  "ffprobe": "ffprobe",
+  "hyperframes": "npx --yes hyperframes@0.8.78",
+  "node_dir": "",
+  "hyperframes_browser": "",
+  "font_file": "",
+
+  "_optional_add_ons": "Leave these blank unless you set up the add-ons in addons/.",
+  "depthflow_python": "",
+  "depthflow_weights": "",
+  "clawd_kit": "",
+  "clawd_playwright": "",
+  "clawd_chromium": "",
+
+  "_hook": "A command run when any job ends, with the job.json path added at the end. Blank = nothing runs.",
+  "on_job_done": ""
+}

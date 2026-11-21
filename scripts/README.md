@@ -14,7 +14,7 @@ packaging a clean distribution.
 py -3.11 scripts\verify_setups.py
 ```
 
-Success prints a verified file count and 36 setup folders. A changed file, added
+Success prints a verified file count and 39 setup folders. A changed file, added
 `.env`, cache or database makes it fail deliberately. Do not delete configuration
 from a working installation to satisfy this distribution check.
 
@@ -92,6 +92,16 @@ the exporter refuses to overlay the older file. Reconcile current code and
 public adaptations, test, then update the baseline. Private profiles stay outside
 this distribution. Run "python scripts/test_local_adapters.py" for offline
 adapter contracts; these checks send no app or device requests.
+
+## README pictures
+
+`make_readme_pictures.py` draws the candlelit pictures in the top-level
+`assets/` folder (banners, the fairy-light divider, toolbox labels and signs).
+Run `py -3.11 scripts\make_readme_pictures.py` from the main folder to redraw
+them after changing a colour or a word near the top of the script, or add
+`--banner NAME "Title" "line one" "line two"` for a new piece's banner. Look at
+the pictures, then add or re-hash them in `SETUP_MANIFEST.json` and run
+`verify_setups.py`. [assets/README.md](../assets/README.md) explains how pages use them.
 
 ## Toolbox layout (2026-10-20)
 

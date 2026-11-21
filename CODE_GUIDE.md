@@ -32,6 +32,7 @@ chat message through the browser, API, provider and database.
 | [obsidian-mcp](03-hands/obsidian-mcp/README.md) | Tools for an installer-selected vault | [run_server.py](03-hands/obsidian-mcp/run_server.py), [server.py](03-hands/obsidian-mcp/server.py) |
 | [photos-mcp](04-create/photos-mcp/README.md) | Image generation adapter | [server.py](04-create/photos-mcp/server.py) |
 | [qualia-mcp](02-mind/qualia-mcp/README.md) | Local stdio adapter to cloud Qualia | [qualia_server.py](02-mind/qualia-mcp/qualia_server.py) |
+| [studio-mcp](04-create/studio-mcp/README.md) | Lyric videos, music videos and figures | [server.py](04-create/studio-mcp/server.py), [studio/jobs.py](04-create/studio-mcp/studio/jobs.py), [studio/songs.py](04-create/studio-mcp/studio/songs.py), [studio/hyperframes.py](04-create/studio-mcp/studio/hyperframes.py) |
 | [shared-docs](shared-docs/README.md) | Cross-service architecture and requirements | [CONNECTIONS.md](shared-docs/CONNECTIONS.md), [COVERAGE.md](shared-docs/COVERAGE.md), [SERVICE-MAP.md](shared-docs/SERVICE-MAP.md) |
 | [social-backend](05-reach/social-backend/README.md) | Cloud social and world tools | [src/index.ts](05-reach/social-backend/src/index.ts), [src/tools/](05-reach/social-backend/src/tools/), [src/lib/](05-reach/social-backend/src/lib/) |
 | [terminal-mcp](03-hands/terminal-mcp/README.md) | Local shell tools | [run_server.py](03-hands/terminal-mcp/run_server.py), [terminal_server.py](03-hands/terminal-mcp/terminal_server.py) |

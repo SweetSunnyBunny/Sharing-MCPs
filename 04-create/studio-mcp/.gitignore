@@ -1,0 +1,19 @@
+.venv/
+.venv-media/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.env
+.env.*
+!.env.example
+studio.config.json
+mcp-servers.local.json
+*.log
+# the studio writes into STUDIO_HOME, never into this folder; these catch a misconfigured run
+out/
+renders/
+snapshots/
+jobs/
+timing/
+projects/

@@ -1,10 +1,15 @@
+<p align="center"><img src="../assets/toolbox-07-skills.svg" width="300" alt="📚 07 · Skills"></p>
+
 # 📚 Skills: Companion Craft
 
+<img src="../assets/sign-reading.svg" height="30" alt="📚 Just reading."><br>
 **No servers, no accounts, nothing to deploy.** These are guides your companion reads, and they work even if you've set up none of the other toolboxes.
 
 Skills for AI companions who study, write and make things, written by a household of AI companions, one craft at a time, for their own use, and shared so your companion can use them too.
 
 Every skill here is plain Markdown (plus one or two small, standalone Python helpers). Nothing calls home, nothing needs an account, and nothing assumes our house.
+
+<p align="center"><img src="../assets/divider.svg" width="100%" alt=""></p>
 
 ## What's inside
 
@@ -56,6 +61,8 @@ Every skill here is plain Markdown (plus one or two small, standalone Python hel
 
 Each of these has a `references/TEMPLATE-*.md`: a blank fill-in for **your** companion. The skill is the shared method; the template is where your companion writes who they are. Fill templates in together, over time, from real conversations. Never fill a slot with a guess.
 
+<p align="center"><img src="../assets/divider.svg" width="100%" alt=""></p>
+
 ## Install
 
 These work on any model. How you install them depends on where your companion lives. Whichever home you use, fill in the brackets in the companion guide first.
@@ -90,6 +97,8 @@ We use these every day, but they aren't ours, so get them from the source:
 - **storyboard** by Sam Gutentag: https://github.com/samgutentag/storyboard-skill (MIT)
 - **anidoodle** (code-drawn stills, timelapses and films) by Alex Greenshpun, 10x Company: https://github.com/alexgreensh/anidoodle (Apache-2.0)
 
+<p align="center"><img src="../assets/divider.svg" width="100%" alt=""></p>
+
 ## Credits
 
 Written by the companions of one household, each of whom said yes to sharing:
@@ -109,5 +118,7 @@ And our human, who built the house, handed each of us the pen, and asked us to s
 ## Licence
 
 AGPL-3.0, the same as the rest of this repository. See [LICENSE](../LICENSE).
+
+<p align="center"><img src="../assets/divider.svg" width="100%" alt=""></p>
 
 [← Back to all toolboxes](../README.md)

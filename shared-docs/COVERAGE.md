@@ -17,6 +17,7 @@ configured-account connectivity are separate claims.
 | Speech and multi-voice dialogue | elevenlabs-mcp | Your account and voices |
 | Files, shell, desktop, Krita and Obsidian | machine-agent and standalone tools | Your apps and files |
 | Audio/video analysis | audio-visualizer | FFmpeg, dependencies, media and optional Groq key |
+| Lyric videos, music videos and dancing figures | studio-mcp | FFmpeg, Node.js, a media Python environment, your songs and the lyrics you wrote; optional DepthFlow and animation-kit add-ons |
 | Home Assistant | home-assistant-mcp | Your server and token |
 | Wrist replies, queue and vitals | watch-mcp | Anam, notification client and optional sensor feed |
 | Timers, orbs, audio and daily wins | anam-touch-mcp | Anam and selected optional services |

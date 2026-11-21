@@ -1,6 +1,6 @@
 # Start here: get one thing working first
 
-This is a box of separate applications, not one application with 32 required
+This is a box of separate applications, not one application with 37 required
 parts. You do not need to install everything. The instructions below use
 Windows and PowerShell. Some services also run on other systems; each package
 explains its requirements.
@@ -9,11 +9,13 @@ You can build your own companion setup from these packages. Some optional
 features from the larger installation still need code that is not in this
 download; check the [coverage map](shared-docs/COVERAGE.md) before choosing them.
 
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
+
 ## 1. Extract the download
 
 1. Right-click the clean ZIP and choose **Extract All**.
-2. Open the extracted `Sharing-MCPs` folder. You should see six toolbox folders
-   (`01-home`, `02-mind`, `03-hands`, `04-create`, `05-reach`, `06-world`) and this
+2. Open the extracted `Sharing-MCPs` folder. You should see seven toolbox folders
+   (`01-home`, `02-mind`, `03-hands`, `04-create`, `05-reach`, `06-world`, `07-skills`) and this
    file beside them. Anam is in `01-home\ui`; Qualia and Limbic are in `02-mind`.
 3. Keep the folders together. Some optional tools find each other by looking in
    the folder next door.
@@ -31,7 +33,7 @@ download; check the [coverage map](shared-docs/COVERAGE.md) before choosing them
 | Give companions cloud memory | [02-mind/mind-backend/README.md](02-mind/mind-backend/README.md) | Your own Cloudflare account and resources |
 | Add emotional drive state | [02-mind/limbic/README.md](02-mind/limbic/README.md) | Your own Cloudflare account; matching identity IDs |
 | Connect current Qualia to a client that only supports local tools | [02-mind/qualia-mcp/README.md](02-mind/qualia-mcp/README.md) | A deployed `mind-backend` service |
-| Use one particular tool | Find its folder in the [package list](README.md#package-list) | Only that folder's listed requirements |
+| Use one particular tool | Find its folder in the [toolbox list](README.md#-how-this-box-is-organised) | Only that folder's listed requirements |
 
 For the full companion setup, get a basic chat working first. Then add Qualia,
 then Limbic, then any other tools you want. Complete a package's success check
@@ -113,7 +115,7 @@ computers must not be able to reach a development server with login disabled.
 The [review record](SETUP_REVIEW.md) separates checks performed on this snapshot
 from integrations that need your own live accounts. The scripts in `scripts/`
 are for checking and packaging the clean download; they are not an installer for
-all 32 packages.
+all 37 packages.
 
 ## A shared browser world
 

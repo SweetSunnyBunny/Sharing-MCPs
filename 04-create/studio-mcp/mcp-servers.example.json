@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "C:/MCP-Starter/Sharing-MCPs/04-create/studio-mcp/.venv/Scripts/python.exe",
+      "args": ["-X", "utf8", "C:/MCP-Starter/Sharing-MCPs/04-create/studio-mcp/server.py"],
+      "env": {
+        "STUDIO_HOME": "C:/companion-studio"
+      }
+    }
+  }
+}
