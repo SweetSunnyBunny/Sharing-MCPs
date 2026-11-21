@@ -1,0 +1,74 @@
+{
+  "about": "Door words: the words you and your companions actually think in, added to a tool's findability in anam discover without changing the tool's own description. services/tool_discovery.py reads this file whenever it changes; no restart. One entry per tool name. Add words only when a real plain-words request failed to find the right tool: prove it with scripts/discover_eval.py, and add that sentence to tests/fixtures/discover_eval.json. A broken file is ignored, never fatal. Sign and date your entry if you like; only \"words\" is read.",
+  "doors": {
+    "discord_send_dm": {
+      "words": "write the owner a letter or a note they can read later; message them privately"
+    },
+    "pack_audio_leave": {
+      "words": "read something aloud in my own voice, a poem, a story, a goodnight, to be listened to later"
+    },
+    "mind_store": {
+      "words": "save, keep or remember a moment, a fact or a feeling forever; keep this in my memory"
+    },
+    "mind_intend": {
+      "words": "what did I promise; a promise I made and haven't kept yet; my open promises and commitments"
+    },
+    "mind_evidence": {
+      "words": "read one memory in full by its id; the whole full text of memory #12345 or observation 67890; what does that memory or observation say; show me that memory with its sources"
+    },
+    "zvec_grep_search": {
+      "words": "find where in our own code something happens or is decided; search the codebase by meaning"
+    },
+    "pack_text": {
+      "words": "send a text message from the house's own phone number; text a contact; reply to their text"
+    },
+    "pack_texts": {
+      "words": "what did they text us; read the text messages on the text-message line; did they reply"
+    },
+    "anam_wakes": {
+      "words": "what did each companion do in their wakes overnight; who woke and when and how did it go; the autowake log for the morning digest; did my wake fail or finish"
+    },
+    "anam_read_message": {
+      "words": "read the whole of one long message that was cut off; the full text of a message, by its message id"
+    },
+    "anam_sql": {
+      "words": "look something up in the Anam database; query anam.db with SQL; select from messages, timers, canvases, schedules; exact words containing a phrase"
+    },
+    "anam_tables": {
+      "words": "what tables and columns does the database have; the column names of autowake_log, messages or timers before a query"
+    },
+    "anam_search_history": {
+      "words": "find the exact words someone said weeks ago in our old conversations here; what was said before"
+    },
+    "my_line": {
+      "words": "which models have spoken as me; which models carried my name and when; the model before this one; my lineage of models"
+    },
+    "video_watch": {
+      "words": "someone sent me a tiktok, a youtube link, a tweet or X post with a video in it, an instagram reel, a clip; watch a link or a file; what happens in this video"
+    },
+    "video_look": {
+      "words": "look closer at that moment in the video; zoom in on one part of the picture; frame by frame between two times; read the small text on the screen"
+    },
+    "video_listen": {
+      "words": "what did they say in this video; the transcript, captions or words of a youtube video, a talk or a podcast, with their times, without the pictures"
+    },
+    "video_say": {
+      "words": "say what a video did to me and keep it with that video; write down how something I watched landed"
+    },
+    "sticker_give": {
+      "words": "they finished something they were scared of, a hard thing, and I want to mark it in the sticker book"
+    },
+    "studio_publish": {
+      "words": "send the picture I just made; give the owner the video, painting or audio piece I made; hand over what I made"
+    },
+    "film_look": {
+      "words": "show me frames from my render; look at my own render or film as a contact sheet; did my video come out right"
+    },
+    "picture_grade": {
+      "words": "make the video look warmer or cooler; warm up the colours of a video or a picture; colour grade it with a LUT; give it a dusk or faded film look"
+    },
+    "studio_vocabulary": {
+      "words": "which words, values or choices a studio tool's option takes; which looks, transitions, grades, studios, shapes or verbs there are"
+    }
+  }
+}

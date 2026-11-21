@@ -1,0 +1,114 @@
+/* ANAM GUIDE: FACE PANEL LOOKS
+   What: the floating face window (static/js/face-panel.js). A small warm window with dark around it,
+         soft pink edge, draggable by its top bar; shrinks to just the bar.
+   Edit here when: changing the window's size, corner, colors or the no-face message. */
+
+.face-panel {
+    position: fixed;
+    top: 72px;
+    right: 16px;
+    width: 280px;
+    z-index: 900;
+    display: none;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid #F2B8C6;
+    background: radial-gradient(ellipse at 50% 38%, #3a2a22 0%, #1a1311 55%, #0d0a09 100%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(242, 184, 198, 0.15);
+    touch-action: none;
+}
+.face-panel.open { display: flex; }
+
+.face-panel-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px 6px 12px;
+    background: rgba(242, 184, 198, 0.16);
+    color: #F7D9E1;
+    cursor: grab;
+    user-select: none;
+    font-size: 0.85rem;
+}
+.face-panel-bar:active { cursor: grabbing; }
+.face-panel-name { flex: 1; font-weight: 600; letter-spacing: 0.02em; }
+.face-panel-btn {
+    border: none;
+    background: transparent;
+    color: #F7D9E1;
+    font-size: 1.05rem;
+    line-height: 1;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.face-panel-btn:hover { background: rgba(242, 184, 198, 0.25); }
+
+.face-panel-stage { aspect-ratio: 5 / 6; width: 100%; }
+.face-panel-stage mesh-avatar { width: 100%; height: 100%; aspect-ratio: auto; }
+.face-panel.minimized .face-panel-stage { display: none; }
+
+.face-panel-empty {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px;
+    text-align: center;
+    color: #F7D9E1;
+    font-size: 0.9rem;
+}
+.face-panel-empty small { opacity: 0.7; }
+
+.face-panel-toggle.active { filter: drop-shadow(0 0 6px #F2B8C6); }
+
+@media (max-width: 700px) {
+    .face-panel { width: 42vw; top: 60px; right: 8px; border-radius: 14px; }
+    .face-panel-bar { font-size: 0.75rem; padding: 4px 6px 4px 10px; }
+}
+
+/* Face taps: tap the face and a small mark floats up from where it landed. */
+.face-panel-stage { cursor: pointer; }
+.face-panel-tap {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    pointer-events: none;
+    animation: face-tap-float 1.4s ease-out forwards;
+    filter: drop-shadow(0 0 6px rgba(242, 184, 198, 0.9));
+}
+@keyframes face-tap-float {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+    18%  { opacity: 1; transform: translate(-50%, -60%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -190%) scale(0.9); }
+}
+.face-panel-tappill {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    border: 1px solid #F2B8C6;
+    background: rgba(26, 19, 17, 0.85);
+    color: #F7D9E1;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+.face-panel-tappill[hidden] { display: none; }
+.face-panel.minimized .face-panel-tappill { display: none; }
+
+/* During a voice call the companion's face comes forward, big and centred over the call screen. */
+.face-panel.in-call {
+    top: 46% !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -50%);
+    width: min(78vw, 420px);
+}
+.face-panel.in-call.minimized .face-panel-stage { display: block; }
+.face-panel.in-call .face-panel-bar { cursor: default; }

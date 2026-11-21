@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+memory.db
+memory.db-shm
+memory.db-wal
+*.jsonl
+*.log
+images/
+obsidian-vault/
+
+# Optional imported records and generated caches remain local.
+data/
+imports/
+*_cache.json

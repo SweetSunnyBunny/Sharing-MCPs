@@ -1,0 +1,66 @@
+{
+  "_about": "Example servers to copy into the mcpServers section of mcp-servers.json (or of ~/.claude.json). The Anam server connects to each one once, and every companion session reaches all of them through the single `anam` gateway tool: anam(operation=\"discover\", query=\"plain words\") finds a tool, anam(operation=\"invoke\", tool=\"<name>\", arguments={...}) runs it. You do not add the gateway yourself; services/cli_mcp_config.py gives it to every Claude Code and Codex session. Replace every YOUR-... value with your own. Keys and tokens belong in these files or in .env, never in a prompt.",
+  "mcpServers": {
+    "my-local-tool": {
+      "_note": "A stdio server: Anam starts it as a child process. Use absolute paths.",
+      "command": "C:/path/to/python.exe",
+      "args": [
+        "C:/path/to/my_tool_server.py"
+      ],
+      "env": {
+        "MY_TOOL_SETTING": "value"
+      }
+    },
+    "my-remote-tool": {
+      "_note": "An HTTP server: Anam connects to the URL. Headers carry its key.",
+      "type": "http",
+      "url": "https://YOUR-SERVER.example/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR-API-KEY"
+      }
+    },
+    "qualia-backend": {
+      "type": "http",
+      "url": "https://YOUR-QUALIA-WORKER.YOUR-ACCOUNT.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR-MIND-API-KEY"
+      }
+    },
+    "limbic-backend": {
+      "type": "http",
+      "url": "https://YOUR-LIMBIC-WORKER.YOUR-ACCOUNT.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR-LIMBIC-API-KEY"
+      }
+    },
+    "hearth-hub": {
+      "type": "http",
+      "url": "https://YOUR-HEARTH-WORKER.YOUR-ACCOUNT.workers.dev/mcp/YOUR-HEARTH-SECRET"
+    },
+    "photos": {
+      "command": "C:/MCP-Starter/Sharing-MCPs/04-create/photos-mcp/.venv/Scripts/python.exe",
+      "args": [
+        "C:/MCP-Starter/Sharing-MCPs/04-create/photos-mcp/server.py"
+      ],
+      "env": {
+        "OPENAI_API_KEY": "REPLACE_WITH_YOUR_OWN_API_KEY",
+        "OPENAI_IMAGE_MODEL": "gpt-image-2.5-flare",
+        "PHOTOS_CHAT_DIR": "C:/MCP-Starter/Sharing-MCPs/01-home/ui/data/images"
+      }
+    }
+  },
+  "claudeAiConnectors": {
+    "_note": "Optional. Connectors on your claude.ai account that the gateway may reach with your Claude login: server name on the left, claude.ai display name on the right.",
+    "gmail": "Gmail",
+    "google-calendar": "Google Calendar"
+  },
+  "toolTaxonomyExample": {
+    "_note": "To give a new server a drawer in the toolbox, add an entry like this under toolTaxonomy in mcp-servers.json and name its category in a toolMenu path.",
+    "my-tools": {
+      "inside": "what a companion can do with it, in plain words",
+      "description": "One sentence for the toolbox listing.",
+      "servers": ["my-local-tool"],
+      "keywords": ["words", "people", "say", "when", "they", "want", "it"]
+    }
+  }
+}

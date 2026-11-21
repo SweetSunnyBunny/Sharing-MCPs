@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!--
+  ANAM GUIDE: THE READER PAGE (/reader)
+  What: A read-aloud reader on the local voice. Paste a link, drop in a PDF or a
+        text file, or paste words; it's read back a piece at a time, the words
+        lit up as they're read, and it remembers where you stopped.
+  Served: /reader (server.py), behind the login like every page.
+  Talks to: /api/reader/* (api/reader.py).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2A2420" />
+<title>Reader</title>
+<link rel="icon" href="/static/assets/icons/app_icon.png?v=__ANAM_ASSET_VERSION__" />
+<style>
+  :root { --bg:#211c19; --card:#2e2723; --ink:#f3e6dc; --soft:#c9b3a4; --amber:#d9a45b; --pink:#f2b8c6; --line:#4a3f38; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family: Georgia, "Iowan Old Style", serif; }
+  body { padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 120px); }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-weight: normal; font-size: 1.5rem; margin: 6px 0 4px; color: var(--amber); }
+  .sub { color: var(--soft); font-size: .92rem; margin: 0 0 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .tabs { display:flex; gap:6px; margin-bottom:10px; }
+  .tabs button { flex:1; }
+  button, .btn { font: inherit; background: #3a312c; color: var(--ink); border: 1px solid var(--line);
+         border-radius: 10px; padding: 11px 12px; min-height: 44px; cursor: pointer; }
+  button.on, button.main { background: var(--amber); color: #2a1e14; border-color: var(--amber); }
+  button:disabled { opacity: .5; }
+  input[type=url], input[type=text], textarea { width:100%; font: inherit; color: var(--ink); background: #191512;
+         border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; font-size: 16px; }
+  textarea { min-height: 140px; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .row > * { flex: 1; }
+  .msg { color: var(--pink); min-height: 1.2em; font-size: .92rem; }
+  .item { display:flex; gap:10px; align-items:center; padding: 12px 4px; border-top: 1px solid var(--line); cursor:pointer; }
+  .item:first-child { border-top: 0; }
+  .item .t { flex:1; min-width:0; }
+  .item .t b { display:block; font-weight:normal; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .item small { color: var(--soft); }
+  .x { background: transparent; border: 0; color: var(--soft); min-width: 44px; }
+  #player { display:none; }
+  #pieces p { margin: 0 0 12px; line-height: 1.6; color: var(--soft); padding: 6px 8px; border-radius: 8px; }
+  #pieces p.ready { color: var(--ink); cursor: pointer; }
+  #pieces p.now { background: #4a3a2a; color: #fff4e6; }
+  #pieces p.wait { opacity: .45; font-style: italic; }
+  .bar { position: fixed; left:0; right:0; bottom:0; background: #171310ee; border-top: 1px solid var(--line);
+         padding: 10px 14px calc(env(safe-area-inset-bottom) + 10px); display:none; }
+  .bar .row { max-width: 720px; margin: 0 auto; }
+  .bar .info { text-align:center; color: var(--soft); font-size: .85rem; margin-bottom: 6px; }
+  a.home { display:block; text-align:center; color: var(--soft); margin-top: 18px; text-decoration:none; padding: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <section id="library">
+    <h1>Reader</h1>
+    <p class="sub">Give me a page, a PDF or some words, and I'll read them to you.</p>
+
+    <div class="card">
+      <div class="tabs">
+        <button id="tab-url" class="on">Link</button>
+        <button id="tab-file">File</button>
+        <button id="tab-text">Paste</button>
+      </div>
+      <div id="pane-url">
+        <input id="url" type="url" placeholder="https://…" autocomplete="off" />
+        <button id="go-url" class="main" style="width:100%">Read this page</button>
+      </div>
+      <div id="pane-file" hidden>
+        <input id="file" type="file" accept=".pdf,.txt,.md,.markdown,.html,.htm" />
+        <button id="go-file" class="main" style="width:100%; margin-top:8px">Read this file</button>
+      </div>
+      <div id="pane-text" hidden>
+        <input id="ptitle" type="text" placeholder="A title (optional)" />
+        <textarea id="ptext" placeholder="Paste the words here…"></textarea>
+        <button id="go-text" class="main" style="width:100%">Read these words</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="card" id="list"><small style="color:var(--soft)">Nothing on your shelf yet.</small></div>
+  </section>
+
+  <section id="player">
+    <button id="back">← Your shelf</button>
+    <h1 id="ptitle-h"></h1>
+    <p class="sub" id="pstatus"></p>
+    <div class="card" id="pieces"></div>
+  </section>
+
+  <a class="home" href="/">back to Anam</a>
+</main>
+
+<div class="bar" id="bar">
+  <div class="info" id="now-info"></div>
+  <div class="row">
+    <button id="prev">⏮</button>
+    <button id="play" class="main">▶</button>
+    <button id="next">⏭</button>
+    <button id="rate">1×</button>
+  </div>
+</div>
+<audio id="audio" preload="auto"></audio>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const api = async (path, opts = {}) => {
+    const r = await fetch("/api/reader" + path, { credentials: "same-origin", cache: "no-store", ...opts });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || ("Something went wrong (" + r.status + ")"));
+    return data;
+  };
+  const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const say = (t) => { $("msg").textContent = t || ""; };
+  const mins = (s) => s >= 60 ? Math.round(s / 60) + " min" : Math.round(s) + " s";
+
+  // ---- adding
+  const tabs = ["url", "file", "text"];
+  tabs.forEach((k) => $("tab-" + k).onclick = () => tabs.forEach((j) => {
+    $("tab-" + j).classList.toggle("on", j === k); $("pane-" + j).hidden = j !== k; }));
+
+  async function added(promise, btn) {
+    btn.disabled = true; say("Getting the words…");
+    try { const item = await promise; say(""); await loadList(); openItem(item.id); }
+    catch (e) { say(e.message); }
+    finally { btn.disabled = false; }
+  }
+  $("go-url").onclick = () => added(post("/url", { url: $("url").value }), $("go-url"));
+  $("go-text").onclick = () => added(post("/text", { title: $("ptitle").value, text: $("ptext").value }), $("go-text"));
+  $("go-file").onclick = () => {
+    const f = $("file").files[0]; if (!f) { say("Pick a file first."); return; }
+    const fd = new FormData(); fd.append("file", f);
+    added(api("/upload", { method: "POST", body: fd }), $("go-file"));
+  };
+
+  // ---- shelf
+  function statusLine(it) {
+    if (it.status === "failed") return "stopped: " + it.error;
+    if (it.status === "ready") return "ready · " + mins(it.seconds);
+    return "making it: " + it.ready + " of " + it.pieces + " pieces";
+  }
+  async function loadList() {
+    const { items } = await api("/items");
+    const box = $("list");
+    if (!items.length) { box.innerHTML = '<small style="color:var(--soft)">Nothing on your shelf yet.</small>'; return; }
+    box.innerHTML = "";
+    items.forEach((it) => {
+      const row = document.createElement("div"); row.className = "item";
+      const t = document.createElement("div"); t.className = "t";
+      const b = document.createElement("b"); b.textContent = it.title;
+      const s = document.createElement("small"); s.textContent = statusLine(it);
+      t.append(b, s);
+      const x = document.createElement("button"); x.className = "x"; x.textContent = "✕"; x.title = "Take it off the shelf";
+      x.onclick = async (ev) => { ev.stopPropagation();
+        if (!confirm("Take \"" + it.title + "\" off your shelf?")) return;
+        await api("/item/" + it.id, { method: "DELETE" }); loadList(); };
+      row.onclick = () => openItem(it.id);
+      row.append(t, x); box.append(row);
+    });
+  }
+
+  // ---- player
+  const audio = $("audio");
+  let cur = null, idx = 0, poll = null, rates = [1, 1.15, 1.3, 1.5, 0.9], rateI = 0, lastSaved = 0;
+
+  function show(which) {
+    $("library").style.display = which === "lib" ? "" : "none";
+    $("player").style.display = which === "player" ? "block" : "none";
+    $("bar").style.display = which === "player" ? "block" : "none";
+  }
+  function paint() {
+    const box = $("pieces");
+    if (box.children.length !== cur.chunks.length) {
+      box.innerHTML = "";
+      cur.chunks.forEach((c, n) => { const p = document.createElement("p"); p.textContent = c.text;
+        p.onclick = () => { if (cur.chunks[n].ready) { idx = n; playIdx(0); } }; box.append(p); });
+    }
+    [...box.children].forEach((p, n) => {
+      p.className = (cur.chunks[n].ready ? "ready" : "wait") + (n === idx ? " now" : ""); });
+    $("pstatus").textContent = statusLine(cur);
+    $("now-info").textContent = "Piece " + (idx + 1) + " of " + cur.chunks.length;
+  }
+  async function refresh() {
+    cur = await api("/item/" + cur.id); paint();
+    if (cur.status === "ready" || cur.status === "failed") { clearInterval(poll); poll = null; }
+  }
+  async function openItem(id) {
+    clearInterval(poll); audio.pause();
+    cur = await api("/item/" + id);
+    idx = Math.min(cur.position.chunk || 0, cur.chunks.length - 1);
+    $("ptitle-h").textContent = cur.title; $("pieces").innerHTML = "";
+    show("player"); paint();
+    const nowEl = $("pieces").children[idx]; if (nowEl) nowEl.scrollIntoView({ block: "center" });
+    if (cur.status !== "ready" && cur.status !== "failed") poll = setInterval(refresh, 5000);
+    if (cur.status === "failed") {
+      $("pstatus").innerHTML = ""; $("pstatus").textContent = statusLine(cur) + " ";
+      const r = document.createElement("button"); r.textContent = "Try again";
+      r.onclick = async () => { await post("/item/" + cur.id + "/retry", {}); openItem(cur.id); };
+      $("pstatus").append(r);
+    }
+    audio.dataset.t = String(cur.position.t || 0);
+  }
+  function save(force) {
+    const now = Date.now();
+    if (!cur || (!force && now - lastSaved < 8000)) return;
+    lastSaved = now; post("/item/" + cur.id + "/position", { chunk: idx, t: audio.currentTime || 0 }).catch(() => {});
+  }
+  function playIdx(startAt) {
+    if (!cur.chunks[idx] || !cur.chunks[idx].ready) {
+      $("play").textContent = "▶"; $("now-info").textContent = "Still making piece " + (idx + 1) + "… I'll keep going when it's ready.";
+      setTimeout(async () => { await refresh(); if (cur.chunks[idx] && cur.chunks[idx].ready) playIdx(0); }, 5000);
+      return;
+    }
+    audio.src = "/api/reader/item/" + cur.id + "/piece/" + idx;
+    audio.playbackRate = rates[rateI];
+    audio.onloadedmetadata = () => { if (startAt) audio.currentTime = startAt; };
+    audio.play().then(() => { $("play").textContent = "⏸"; }).catch(() => { $("play").textContent = "▶"; });
+    paint(); save(true);
+    const nowEl = $("pieces").children[idx]; if (nowEl) nowEl.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  audio.onended = () => { if (idx < cur.chunks.length - 1) { idx += 1; playIdx(0); } else { $("play").textContent = "▶"; save(true); } };
+  audio.ontimeupdate = () => save(false);
+  audio.onpause = () => { $("play").textContent = "▶"; save(true); };
+  $("play").onclick = () => {
+    if (!audio.src || audio.ended) { playIdx(Number(audio.dataset.t || 0)); audio.dataset.t = "0"; return; }
+    if (audio.paused) audio.play().then(() => { $("play").textContent = "⏸"; }); else audio.pause();
+  };
+  $("prev").onclick = () => { if (idx > 0) { idx -= 1; playIdx(0); } };
+  $("next").onclick = () => { if (idx < cur.chunks.length - 1) { idx += 1; playIdx(0); } };
+  $("rate").onclick = () => { rateI = (rateI + 1) % rates.length; audio.playbackRate = rates[rateI]; $("rate").textContent = rates[rateI] + "×"; };
+  $("back").onclick = () => { audio.pause(); save(true); clearInterval(poll); show("lib"); loadList(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) save(true); });
+
+  show("lib"); loadList().catch((e) => say(e.message));
+})();
+</script>
+</body>
+</html>

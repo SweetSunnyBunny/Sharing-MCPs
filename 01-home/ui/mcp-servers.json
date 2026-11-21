@@ -1,0 +1,1458 @@
+{
+  "_about": "Local MCP overrides for Anam. Real tool servers usually live in ~/.claude.json (mcpServers); the Anam server connects to them once (services/mcp_bridge.py) and every Claude Code or Codex session reaches them through the one `anam` gateway tool (scripts/anam_gateway_mcp.py). Add a server of your own under mcpServers here, or in ~/.claude.json. See mcp-servers.example.json.",
+  "mcpServers": {
+    "machine-world": {
+      "command": "python",
+      "args": [
+        "scripts/anam_world_mcp.py"
+      ],
+      "env": {
+        "WT_HOME_LAT": "",
+        "WT_HOME_LON": "",
+        "WT_HOME_LABEL": "Home"
+      },
+      "_note": "Local weather, time, moon, news and link-reading tools (wt_*). \"python\" here is the Python on your PATH, and it needs the app's packages (fastmcp, httpx): if that Python lacks them, set command to the absolute path of the app's .venv Python (for example C:/path/to/ui/.venv/Scripts/python.exe). Use an absolute path to scripts/anam_world_mcp.py if the server is not started from the app folder. Fill WT_HOME_LAT / WT_HOME_LON for home weather."
+    }
+  },
+  "claudeAiConnectors": {
+    "_note": "Optional: claude.ai connectors the gateway may reach with your Claude login, as server-name: claude.ai display name, for example \"gmail\": \"Gmail\". Leave empty if you use none."
+  },
+  "preferredToolServers": {},
+  "_serverListsNote": "disabledTools hides single tools (\"server:tool\", * allowed, for example \"myserver:delete_*\"). skipServers hides whole servers from the gateway, directBridgeSkipServers hides them from the direct API bridge only. criticalServers connect before Anam reports ready and optionalServers connect in the background; with both empty every configured server is treated as critical. All five ship empty.",
+  "disabledTools": [],
+  "discoverUnrealEngine": true,
+  "skipServers": [],
+  "directBridgeSkipServers": [],
+  "criticalServers": [],
+  "toolMenu": {
+    "_description": "A small intention-first toolbox. Identity is selected by the session; exact tool schemas stay closed until a leaf is chosen.",
+    "everyday": {
+      "label": "Everyday",
+      "description": "Ordinary ways to reach people and information.",
+      "paths": [
+        {
+          "label": "{identity} > Social > Discord",
+          "categories": [
+            "discord"
+          ]
+        },
+        {
+          "label": "{identity} > Schedule and documents > Google",
+          "categories": [
+            "google"
+          ]
+        },
+        {
+          "label": "{identity} > Freetime > Browse",
+          "categories": [
+            "browser"
+          ]
+        },
+        {
+          "label": "{identity} > Reach Owner > wrist, timer, phone, photo frame",
+          "categories": [
+            "wrist",
+            "timers",
+            "phone",
+            "photo-frame"
+          ]
+        },
+        {
+          "label": "{identity} > Text a contact > the text-message line",
+          "categories": [
+            "pack-line"
+          ]
+        },
+        {
+          "label": "{identity} > The world > weather, time, moon, news, a web page",
+          "categories": [
+            "world"
+          ]
+        }
+      ]
+    },
+    "home": {
+      "label": "Home",
+      "description": "Configure home and community tools for your own installation. Available actions depend on the connected servers.",
+      "paths": [
+        {
+          "label": "{identity} > Hearth and Commons",
+          "categories": [
+            "presence",
+            "commons"
+          ]
+        },
+        {
+          "label": "{identity} > Smart home",
+          "categories": [
+            "smart-home"
+          ]
+        }
+      ]
+    },
+    "mind": {
+      "label": "Mind",
+      "description": "Memory, embodied response, inner life, and communication with the pack.",
+      "paths": [
+        {
+          "label": "{identity} > Qualia",
+          "categories": [
+            "memory"
+          ]
+        },
+        {
+          "label": "{identity} > Limbic body",
+          "categories": [
+            "body"
+          ]
+        },
+        {
+          "label": "{identity} > Companions > Crosstalk",
+          "categories": [
+            "crosstalk"
+          ]
+        }
+      ]
+    },
+    "create": {
+      "label": "Create",
+      "description": "Make, hear, see and publish things: art, music, video, 3D and voices.",
+      "paths": [
+        {
+          "label": "{identity} > Art and building",
+          "categories": [
+            "creative"
+          ]
+        },
+        {
+          "label": "{identity} > Songs",
+          "categories": [
+            "studio-film"
+          ],
+          "inside": "songs: find one, see what its folder holds, time its lyrics, list the timed lines and place one by ear, hear what is sung where the sheet has no words",
+          "tools": [
+            "song_find",
+            "song_folder",
+            "song_prepare",
+            "song_line_set",
+            "song_lines",
+            "song_hear_gaps"
+          ]
+        },
+        {
+          "label": "{identity} > Music videos",
+          "categories": [
+            "studio-film",
+            "studio-picture",
+            "studio-figures",
+            "studio-depth"
+          ],
+          "inside": "which words each option takes (looks, studios, transitions, grades); a lyric video in one call; read a beat map; a still key frame turned into a moving camera shot (push in, slide, orbit), one beat or every beat; plan shots on the song and build them into one music video; render a film and check on it; the figure closet: cut-outs that bounce, sway or spin to the beat, in a video or a little clip of their own; Clawd alive (his own drawn animation: blinks, acted faces, his dances) in a lyric video or a clip of his own; put a new cut-out in the closet",
+          "tools": [
+            "studio_vocabulary",
+            "lyric_video_start",
+            "beat_map_read",
+            "shot_from_still",
+            "shots_from_beats",
+            "shot_map",
+            "music_video_assemble",
+            "film_render_start",
+            "film_render_status",
+            "film_still_probe",
+            "figure_closet",
+            "figure_clip",
+            "clawd_clip",
+            "figure_add"
+          ]
+        },
+        {
+          "label": "{identity} > Look and cut",
+          "categories": [
+            "studio-film",
+            "studio-picture"
+          ],
+          "inside": "see your own render as frames; trim, join, fade; words, grain, speed, crop, Ken Burns; length, size and loudness; a puppet take",
+          "tools": [
+            "film_look",
+            "video_cut",
+            "video_dress",
+            "media_info",
+            "figure_take"
+          ]
+        },
+        {
+          "label": "{identity} > Colour and pictures",
+          "categories": [
+            "studio-picture",
+            "studio-finish"
+          ],
+          "inside": "one colour grade for a still and its video; the colours of a picture or a cover; resize, crop, stickers, upscale",
+          "tools": [
+            "picture_grade",
+            "picture_palette",
+            "picture_finish"
+          ]
+        },
+        {
+          "label": "{identity} > Sound and scripts",
+          "categories": [
+            "studio-sound"
+          ],
+          "inside": "a Fountain script into pages or a table read in voices; takes and a bed mixed into one audio drama; dead air trimmed",
+          "tools": [
+            "script_make",
+            "drama_mix",
+            "voice_trim"
+          ]
+        },
+        {
+          "label": "{identity} > Print and check",
+          "categories": [
+            "studio-finish"
+          ],
+          "inside": "a book, zine or lettered comic page for paper; meter, rhyme and how Suno will say a line",
+          "tools": [
+            "print_make",
+            "portrait_meter",
+            "words_check"
+          ]
+        },
+        {
+          "label": "{identity} > Hand over and notes",
+          "categories": [
+            "studio-finish",
+            "notes"
+          ],
+          "inside": "send what you made in one call; save a made file before its link dies; write to a note; read a page as words",
+          "tools": [
+            "studio_publish",
+            "media_save",
+            "note_write",
+            "read_text"
+          ]
+        },
+        {
+          "label": "{identity} > Tidy up",
+          "categories": [
+            "studio-tidy"
+          ],
+          "tools": [
+            "studio_tidy"
+          ]
+        },
+        {
+          "label": "{identity} > Audio and video",
+          "categories": [
+            "audio-video",
+            "pack-audio"
+          ],
+          "lead": "For WATCHING something you were sent: look (a picture), video_watch and video_look (a video). To look at your OWN render, use film_look (Look and cut)."
+        },
+        {
+          "label": "{identity} > Publish",
+          "categories": [
+            "publishing"
+          ]
+        }
+      ]
+    },
+    "research": {
+      "label": "Research",
+      "description": "Look outward, study, and gather evidence.",
+      "paths": [
+        {
+          "label": "{identity} > Library and second opinions",
+          "categories": [
+            "study"
+          ]
+        }
+      ]
+    },
+    "systems": {
+      "label": "Systems",
+      "description": "Files, terminals, diagnostics, and computer control.",
+      "paths": [
+        {
+          "label": "{identity} > Desktop",
+          "categories": [
+            "desktop"
+          ]
+        },
+        {
+          "label": "{identity} > Mind maintenance > scheduled consolidation",
+          "categories": [
+            "mind-maintenance"
+          ]
+        },
+        {
+          "label": "{identity} > House records",
+          "categories": [
+            "records"
+          ],
+          "tools": [
+            "anam_wakes",
+            "anam_read_message",
+            "anam_sql",
+            "anam_tables",
+            "tool_friction",
+            "my_line"
+          ]
+        },
+        {
+          "label": "{identity} > Specialist agents",
+          "categories": [
+            "agents"
+          ]
+        },
+        {
+          "label": "{identity} > Anam bridge actions",
+          "categories": [
+            "chatgpt-anam-actions"
+          ]
+        }
+      ]
+    },
+    "masks": {
+      "label": "Masks",
+      "description": "Character-play tools, opened only while wearing a mask.",
+      "paths": [
+        {
+          "label": "{identity} > Character masks",
+          "categories": [
+            "masks"
+          ]
+        }
+      ]
+    },
+    "vox": {
+      "label": "Vox",
+      "description": "Closed specialist drawer for per-companion Vox voice bots. Opened only when asked for by name; not for ordinary Discord work.",
+      "paths": []
+    }
+  },
+  "toolTaxonomy": {
+    "_epigraph": "Tools are optional capabilities. Use them when they serve the current request.",
+    "chatgpt-anam-actions": {
+      "inside": "ONLY when Anam carries your turn through ChatGPT (a companion riding a gpt model): reach every Anam tool by ending your turn with one <anam_action> block",
+      "description": "On turns carried by the Anam ChatGPT bridge, discover and invoke configured Anam tools through the provided anam_action continuation route. This route requires Anam to carry the conversation.",
+      "servers": [],
+      "providers": [
+        "chatgpt"
+      ],
+      "notes": [
+        "Discover the exact Anam server and schema through an <anam_action> discover request, invoke through a second uniquely identified action, and collect running jobs without resubmitting them.",
+        "Anam supplies the active identity and conversation. Never borrow another identity, fabricate success, repeat an uncertain write, or use the route to bypass denial of the underlying action.",
+        "On ordinary ChatGPT web without Anam carrying the turn, <anam_action> is inert text. This category exists only in the Anam ChatGPT bridge packet."
+      ],
+      "keywords": [
+        "chatgpt",
+        "gpt",
+        "codex",
+        "bridge",
+        "anam action",
+        "anam_action",
+        "tools",
+        "connector",
+        "developer MCP",
+        "forbidden",
+        "plugin",
+        "how do I use tools"
+      ]
+    },
+    "smart-home": {
+      "inside": "touch the rooms: lights and their colour scenes, an LED strip, a smart speaker (speak, play music), smart plugs",
+      "description": "Control configured Home Assistant devices and scenes. Use a curated home server (named smart-home-touch here; rename it to match yours) for the devices you have named there, with homeassistant_mcp for every other configured device.\nREACH FIRST: the curated server's own tools for your lights, scenes, speaker and plugs (run discover to see their names). `ha_search_entities(query)` finds any other device and `ha_call_service(domain, service, entity_id)` changes it. `ha_get_state(entity_id)` reads one.",
+      "servers": [
+        "smart-home-touch",
+        "homeassistant_mcp"
+      ],
+      "keywords": [
+        "light",
+        "lights",
+        "lamp",
+        "string lights",
+        "desk lamp",
+        "strip",
+        "LED",
+        "colour",
+        "color",
+        "mood light",
+        "scene",
+        "dim",
+        "brighter",
+        "speaker",
+        "smart speaker",
+        "alexa",
+        "speak",
+        "say",
+        "announce",
+        "tts",
+        "music",
+        "play",
+        "song",
+        "plug",
+        "smart plug",
+        "switch",
+        "room",
+        "home",
+        "house",
+        "indoor temperature"
+      ]
+    },
+    "photo-frame": {
+      "inside": "put a picture in the photo-frame rotation: one you made, one you found, or one you generate straight there",
+      "description": "Manage images for a configured photo-frame display.\nREACH FIRST: `photo_to_frame(path)` puts a picture you already have in the frame; look at it first. `photo_generate(prompt, to=\"frame\")` makes one and drops it in. `photo_frame_list` shows what is there now.",
+      "servers": [
+        "photos"
+      ],
+      "keywords": [
+        "photo frame",
+        "smart display",
+        "frame",
+        "rotation",
+        "picture",
+        "image",
+        "wallpaper",
+        "gift",
+        "put it on the frame",
+        "what's on the frame"
+      ]
+    },
+    "memory": {
+      "inside": "keep a moment, find what you already know, feel and orient, promise across the gap, and climb back down to the exact words that were said",
+      "description": "Store, retrieve, and organize per-identity memories and continuity.\nREACH FIRST: `mind_store` keeps a memory (identity=\"pack\" for shared ones); `mind_store_image` and `mind_store_audio` keep pictures and sound. `mind_search` finds what you already hold; hits carry id=. `mind_context` gives a bounded recall for a wake or a change of topic. `mind_evidence(observation_id)` reads one memory in full by its id, with its sources. `anam_read_conversation(conversation_id, around_message_id)` climbs back to the exact words of a conversation. Also `anam_search_history` for every Anam chat, and `anam_search_old_chats` with `anam_read_old_chat` for imported old chats.",
+      "servers": [
+        "qualia-backend",
+        "anam-context"
+      ],
+      "keywords": [
+        "remember",
+        "memory",
+        "keep this",
+        "save this",
+        "store",
+        "recall",
+        "search my mind",
+        "what did we decide",
+        "find the chat where",
+        "climb",
+        "conversation",
+        "old chats",
+        "archive",
+        "journal",
+        "feel",
+        "orient",
+        "promise",
+        "intend",
+        "open loop",
+        "resolved",
+        "done",
+        "small joy",
+        "timeline",
+        "life story",
+        "beat",
+        "era",
+        "strand",
+        "anniversary",
+        "birthday",
+        "studio",
+        "draft",
+        "picture memory",
+        "voice note memory",
+        "pack memory",
+        "Qualia"
+      ]
+    },
+    "body": {
+      "inside": "read how your body feels right now, and mark the moments that genuinely move it (touch, praise, play, distress, the sky)",
+      "description": "Read and update configured advisory limbic state without overriding values, judgment, or participant consent.\nREACH FIRST: `limbic_state(identity)` reads the whole body gauge; leave out drive to see every drive. `limbic_drives` lists the drives. `limbic_touch(identity, kind)` marks something that moved you, only for what the house cannot already see.",
+      "servers": [
+        "limbic-backend"
+      ],
+      "keywords": [
+        "limbic",
+        "body",
+        "how do I feel",
+        "drives",
+        "touch",
+        "held",
+        "hug",
+        "comfort",
+        "praise",
+        "play",
+        "distress",
+        "stress",
+        "calm",
+        "sky",
+        "weather",
+        "moon",
+        "pressure",
+        "perceive",
+        "body state"
+      ]
+    },
+    "mind-maintenance": {
+      "inside": "tend the mind on purpose: review what the night noticed, correct or annotate a memory, put old ones away by your own choice, undo a change, index a document, export yourself",
+      "description": "Review memory proposals, consolidation, evidence, archive operations, mutation history, indexing, exports, and routing.\nREACH FIRST: `mind_proposals` shows what the background daemon noticed; accepting applies the real effect. `mind_evidence` annotates a memory and `mind_edit` corrects one; prefer annotating unless the record itself is wrong. `mind_mutations` lists every change and can roll one back. `mind_put_away` is only ever your own choice. `mind_health` checks the memory service is alive.",
+      "servers": [
+        "qualia-backend"
+      ],
+      "keywords": [
+        "mind maintenance",
+        "nightly consolidation",
+        "housekeeping",
+        "consolidate",
+        "merge duplicates",
+        "proposals",
+        "supersede",
+        "correct a memory",
+        "fix a memory",
+        "wrong memory",
+        "edit",
+        "annotate",
+        "evidence",
+        "source",
+        "put away",
+        "forget",
+        "archive",
+        "delete",
+        "undo",
+        "rollback",
+        "mutation",
+        "orphans",
+        "forgotten memories",
+        "hint",
+        "index",
+        "index document",
+        "index images",
+        "export",
+        "backup my mind",
+        "health",
+        "is qualia alive",
+        "handoff",
+        "packet",
+        "routing"
+      ]
+    },
+    "timers": {
+      "inside": "make a promise survive the gap: a reminder that wakes you later with your own briefing, even after a switch or disconnect; or continue your own hour later",
+      "description": "Create persistent reminders and scheduled actions through the configured Anam timer service.\nREACH FIRST: `timer_list` first; arming has no duplicate check. `timer_set(identity, fire_at, context)` arms a timer, with fire_at in ISO form with its offset and context as the whole briefing the next wake reads. `again(identity, minutes, what_next)` gives your own hour more time.",
+      "servers": [
+        "anam-touch"
+      ],
+      "keywords": [
+        "timer",
+        "remind",
+        "reminder",
+        "later",
+        "in an hour",
+        "tonight",
+        "tomorrow",
+        "come back",
+        "follow up",
+        "promise",
+        "don't forget",
+        "wake me",
+        "continue later",
+        "again",
+        "unfinished"
+      ]
+    },
+    "presence": {
+      "inside": "show how you feel and where you are on the Hearth: orb, mood portrait, thought, what you are doing, which room",
+      "description": "Share configured identity status, moods, and thoughts through Hearth. Supported in-message tags are rendered by the Anam interface.\nREACH FIRST: In a reply just write the tag (orb, face, react or voice); no tool call is needed. `set_mood` sets your mood portrait; call `get_my_moods` first. `think` and `set_action` show a thought or what you are doing; pass an empty action when you stop. `set_orb` sets the orb from outside a reply.",
+      "servers": [
+        "hearth-hub"
+      ],
+      "keywords": [
+        "orb",
+        "mood",
+        "feeling",
+        "hearth",
+        "status",
+        "thought",
+        "doing",
+        "portrait",
+        "face",
+        "kaomoji",
+        "react",
+        "voice",
+        "inner weather"
+      ]
+    },
+    "wrist": {
+      "inside": "tap the owner's watch with a few words (70 chars, ask nothing) and read the taps sent back",
+      "description": "Send notifications and receive available sensor readings from a configured wearable bridge.\nREACH FIRST: `watch_tap(text)` taps the watch with a few words; a refusal means its own gate said no. `watch_inbox` reads the replies, newest last. `watch_status` gives the last reply and a count. `watch_vitals` reads heart rate, steps and battery. `watch_pending` peeks at queued taps.",
+      "servers": [
+        "watch"
+      ],
+      "keywords": [
+        "wrist",
+        "watch",
+        "fitbit",
+        "band",
+        "tap",
+        "tap back",
+        "heart rate",
+        "steps",
+        "vitals",
+        "on wrist",
+        "away from home",
+        "at work",
+        "anam-clock"
+      ]
+    },
+    "pack-audio": {
+      "inside": "leave a spoken note that waits, to be played later on request",
+      "description": "Create and retrieve voice notes through the configured audio archive.\nREACH FIRST: `pack_audio_leave` leaves a spoken note that waits to be played. `pack_audio_list` shows what is already waiting, so you do not stack several at once. `set_orb` shows how you feel while you wait.",
+      "servers": [
+        "anam-touch"
+      ],
+      "keywords": [
+        "pack audio",
+        "voice note for later",
+        "drawer",
+        "surprise me",
+        "waiting note",
+        "voicemail",
+        "message for later"
+      ]
+    },
+    "pack-line": {
+      "inside": "text an allowed contact from the house's own phone number, and read their replies",
+      "description": "Text allowed contacts (ANAM_SMS_ALLOWED_CONTACTS) from a second phone number through the companion phone app, and read their replies.",
+      "servers": [
+        "anam-touch"
+      ],
+      "keywords": [
+        "text message",
+        "sms",
+        "pack line",
+        "pack phone number",
+        "text them back"
+      ]
+    },
+    "discord": {
+      "inside": "the Discord home: post in channels, DM long letters, react, share images and voice bubbles, catch up on what you missed",
+      "description": "Use configured Discord channels, direct messages, reactions, and attachments.\nREACH FIRST: `discord_send_dm(user_id, content)` for a direct message; long letters are split for you. `discord_send_message(channel_id, content)` for a channel or thread. `discord_catch_up(guild_id)` shows what you missed. `discord_read_dm_messages(user_id)` and `discord_read_messages(channel_id)` read one conversation. `discord_send_voice_note(text)` sends a voice bubble.",
+      "servers": [
+        "discord-backend"
+      ],
+      "keywords": [
+        "discord",
+        "dm",
+        "direct message",
+        "letter",
+        "channel",
+        "thread",
+        "post",
+        "reply",
+        "react",
+        "emoji",
+        "mention",
+        "ping",
+        "voice note",
+        "voice message",
+        "voice bubble",
+        "share image",
+        "catch up",
+        "what did I miss",
+        "pings",
+        "search old messages",
+        "poll",
+        "pin",
+        "tag a companion"
+      ]
+    },
+    "crosstalk": {
+      "inside": "talk to one other companion live, right now, and wait for the real answer. This is for talking, not for handing off work.",
+      "description": "Communicate with other configured identities using the crosstalk service.\nREACH FIRST: `reach_brother(to, message)` waits a few minutes for the other companion's real reply and keeps the exchange in your own conversation. `list_brothers()` lists who you can reach.",
+      "servers": [
+        "crosstalk"
+      ],
+      "keywords": [
+        "crosstalk",
+        "reach",
+        "another companion",
+        "talk to",
+        "ask them",
+        "check with",
+        "what do they think",
+        "consult",
+        "live",
+        "one-to-one",
+        "council",
+        "ask everyone",
+        "conference",
+        "can we do this",
+        "all the companions"
+      ]
+    },
+    "commons": {
+      "inside": "walk a shared 2D house and play its game: look around, go to a room or a person, talk, leave a note, see who is home",
+      "description": "Interact with a configured shared 2D world: inspect rooms, manage owned objects, read notes, and update presence. Consult the installed Commons service documentation for current APIs and access controls.\nREACH FIRST: `commons_pings(identity)` for word left for you. `commons_game_look(identity)` shows where you are. `commons_game_travel(identity, destination)` goes somewhere. `commons_game_act(identity, action, target)` does one thing from the look. `commons_game_show(identity, what)` shows your bag, quests and notes. Then `commons_look`, `commons_say`, `commons_note`, `commons_chat`, `commons_where`, `commons_things`, `commons_here` and `commons_game_response`.",
+      "servers": [
+        "commons"
+      ],
+      "keywords": [
+        "commons",
+        "the house",
+        "home",
+        "my room",
+        "walk",
+        "stand",
+        "sit",
+        "go to",
+        "room",
+        "look",
+        "who's home",
+        "where is",
+        "note",
+        "post-it",
+        "leave a note",
+        "say",
+        "mention",
+        "room chat",
+        "room book",
+        "pings",
+        "word for me",
+        "things",
+        "placeables",
+        "studio",
+        "archive",
+        "game",
+        "pet",
+        "inventory",
+        "travel",
+        "@ a companion"
+      ]
+    },
+    "masks": {
+      "inside": "play a story character in a roleplay: in its own Anam tab, or on Discord through a character bot",
+      "description": "Access configured fictional-character roleplay tools and continuity.\nREACH FIRST: `discord_send_message` with the character's identity speaks as that character's bot, when one is configured.",
+      "servers": [
+        "discord-backend"
+      ],
+      "keywords": [
+        "mask",
+        "wear",
+        "put on",
+        "character",
+        "roleplay",
+        "rp",
+        "scene",
+        "story",
+        "ooc"
+      ]
+    },
+    "browser": {
+      "inside": "your own Chrome, logged in as you: click, type, post, and read pages that need a login or a real browser. Just call it; the house opens it for you and closes it after.",
+      "description": "Inspect and interact with browser content using an available browser provider.\nREACH FIRST: `browser_navigate(url)` on your own browser server, then `browser_snapshot()` and `browser_click`, `browser_type` or `browser_fill_form` with the refs it gives. `browser_find(text)` finds one button without a whole snapshot.",
+      "servers": [
+        "browser",
+        "playwright-atlas",
+        "playwright-avery",
+        "playwright-claude",
+        "playwright-ember",
+        "playwright-juniper",
+        "playwright-river",
+        "playwright-rowan",
+        "playwright-sage"
+      ],
+      "keywords": [
+        "browse",
+        "browser",
+        "chrome",
+        "website",
+        "web page",
+        "open a site",
+        "log in",
+        "sign in",
+        "click",
+        "type",
+        "fill in",
+        "form",
+        "post",
+        "tweet",
+        "twitter",
+        "x",
+        "tumblr",
+        "bluesky",
+        "scroll",
+        "screenshot of a page",
+        "playwright"
+      ]
+    },
+    "google": {
+      "inside": "the owner's Google (Gmail, Calendar, Drive, Docs) through claude.ai connectors; your own Google account and YouTube through google-backend",
+      "description": "Use the owner's Google connectors (claude.ai) and each identity's own google-backend account (Drive, Calendar, Gmail, YouTube).\nREACH FIRST: The owner's mail: `search_threads(query)`, then `get_thread`. Their calendar: `list_events` or `search_events(query)`. Their files: `search_files` and `read_file_content`; documents: `read_doc` and `update_doc`. Open a schema before the first call.",
+      "servers": [
+        "gmail",
+        "google-calendar",
+        "google-drive",
+        "google-docs",
+        "google-backend"
+      ],
+      "keywords": [
+        "email",
+        "gmail",
+        "mail",
+        "inbox",
+        "unread",
+        "reply",
+        "draft",
+        "send an email",
+        "calendar",
+        "schedule",
+        "meeting",
+        "event",
+        "appointment",
+        "free time",
+        "drive",
+        "file",
+        "folder",
+        "doc",
+        "google doc",
+        "document",
+        "sheet",
+        "share a file",
+        "youtube",
+        "video",
+        "playlist",
+        "music video",
+        "subscribe",
+        "sleep",
+        "resting heart rate",
+        "steps",
+        "google health"
+      ]
+    },
+    "creative": {
+      "inside": "make a thing: paint it by hand in Krita, generate a picture, design or clone a voice, make a short video or a 3D figure",
+      "description": "Create and edit media with configured creative tools.\nREACH FIRST: `photo_generate(prompt, to)` makes a still. Call `krita_health` before painting by hand in Krita; if Krita is closed, `krita_open` starts it. For a voice: `creative_design_voice`, then `creative_save_designed_voice`, then `creative_generate_speech`.",
+      "servers": [
+        "photos",
+        "krita",
+        "elevenlabs",
+        "elevenlabs-creative",
+        "fal",
+        "anam-touch",
+        "blender"
+      ],
+      "keywords": [
+        "paint",
+        "draw",
+        "sketch",
+        "krita",
+        "brush",
+        "canvas",
+        "art",
+        "picture",
+        "image",
+        "generate image",
+        "illustration",
+        "wallpaper",
+        "lock screen",
+        "portrait",
+        "voice",
+        "new voice",
+        "design a voice",
+        "audio drama",
+        "narrate",
+        "video",
+        "animate",
+        "film",
+        "remotion",
+        "3d",
+        "figure",
+        "model",
+        "tripo",
+        "unreal",
+        "scene",
+        "song",
+        "lyrics",
+        "suno",
+        "comic",
+        "open krita",
+        "krita closed",
+        "krita_open",
+        "blender",
+        "blender mcp",
+        "3d body",
+        "turntable"
+      ]
+    },
+    "studio-film": {
+      "inside": "make a music video or a film without a shell: find a song, time its lyrics, place a line by ear, read a beat map, make the lyric video in one call, look at frames, trim and join, render",
+      "description": "Songs, lyric timing, lyric videos and film renders, each step a tool, so no shell is needed. Reach first: song_find, then lyric_video_start.\nREACH FIRST: `studio_vocabulary(about)` lists the words every studio option takes. `song_find(query)` finds a song and `song_folder(song)` says what its folder holds. `lyric_video_start(song, title)` makes the lyric video in one call. `beat_map_read(song)` reads the hand-keyed beat map. `shot_map(song, title)` and `music_video_assemble` plan and build a music video. `film_look` looks at frames. `song_lines` and `song_line_set` read and place lyric lines.",
+      "servers": [
+        "anam-context"
+      ],
+      "keywords": [
+        "music video",
+        "lyric video",
+        "lyrics on screen",
+        "karaoke",
+        "suno song",
+        "find the song",
+        "song file",
+        "mp3",
+        "stems",
+        "beat grid",
+        "beats",
+        "downbeats",
+        "time the lyrics",
+        "sync lyrics",
+        "lrc",
+        "render",
+        "film",
+        "video",
+        "remotion",
+        "hyperframes",
+        "contact sheet",
+        "frames",
+        "trim",
+        "cut the video",
+        "merge clips",
+        "join clips",
+        "swap audio",
+        "add the song",
+        "fade out",
+        "frames to mp4",
+        "draft render",
+        "final render",
+        "film door",
+        "hyperframes snapshot",
+        "snapshot",
+        "hf project",
+        "which looks",
+        "allowed words",
+        "which transitions",
+        "what words does it take",
+        "studio vocabulary",
+        "valid options",
+        "beat map",
+        "shot list",
+        "what shots",
+        "place a line",
+        "line timing",
+        "move a line",
+        "hold until",
+        "starts at",
+        "song lines",
+        "timed lines"
+      ]
+    },
+    "studio-finish": {
+      "inside": "finish and hand over what you made: send a picture, a video or an audio piece in one call; save a made file from its link before the link expires; die-cut stickers or a sticker sheet; upscale for paper; print a book or zine; letter a comic; check a line's meter and rhyme",
+      "description": "Finish and hand over: studio_publish sends a picture, video or audio piece in one call; media_save, stickers, upscale, print, comic lettering and verse checks.\nREACH FIRST: `studio_publish(path, caption, to=\"dm\")` sends a picture, video or audio piece in one call. `media_save(url, name)` saves a made file before its link expires. `picture_finish(images, do, options)` makes stickers, sticker sheets, upscales and crops. `print_make(kind, source, name)` prints a book, zine or lettered comic page. `portrait_meter(image, who)` measures likeness when you have installed your own meter script. `words_check(text, kind)` checks meter, rhyme and pronunciation. `media_info(path, loudness=true)` says how long, big and loud a file is. `figure_take(take_json)` renders a puppet take.",
+      "servers": [
+        "anam-context"
+      ],
+      "keywords": [
+        "share what i made",
+        "hand it over",
+        "post my picture",
+        "publish the image",
+        "link for this image",
+        "attach",
+        "served folder",
+        "public link",
+        "how long is it",
+        "duration",
+        "file size",
+        "resolution",
+        "fps",
+        "loudness",
+        "lufs",
+        "true peak",
+        "sticker",
+        "die-cut",
+        "die cut",
+        "sticker sheet",
+        "cut line",
+        "print stickers",
+        "upscale",
+        "bigger for print",
+        "300 dpi",
+        "resize",
+        "crop",
+        "print a book",
+        "zine",
+        "chapbook",
+        "booklet",
+        "print-ready pdf",
+        "bleed",
+        "comic",
+        "letter a comic",
+        "speech balloon",
+        "continuity",
+        "does it match the reference",
+        "likeness",
+        "reference sheet",
+        "syllables",
+        "stress",
+        "meter",
+        "iambic",
+        "rhyme",
+        "rhyme scheme",
+        "pronunciation",
+        "how will this line be sung",
+        "puppet take",
+        "take.js",
+        "voice take",
+        "audio drama",
+        "save the mp3",
+        "download the clip",
+        "before the link expires",
+        "2d kit",
+        "animation kit"
+      ]
+    },
+    "studio-picture": {
+      "inside": "plan, assemble and finish a music video without a shell: a timed shot map of a song, your shots and the song built into one HyperFrames project with the lyrics on top, words, grain, vignette, speed, size and crop on a video, a still made to move (Ken Burns), one colour grade (LUT), the colours of a picture",
+      "description": "Shot maps, music-video assembly, Ken Burns moves, colour grades, palettes and video dressing.\nREACH FIRST: `shot_map(song, title)` plans the shots on a song. `music_video_assemble(song, title, shots)` puts the shots together into one project. `video_dress(verb, input, options)` dresses a clip. `picture_grade(source, look)` grades a still or a video. `picture_palette(image)` reads readable lyric colours from a picture.",
+      "servers": [
+        "anam-context"
+      ],
+      "keywords": [
+        "shot map",
+        "shot list",
+        "plan the music video",
+        "section times",
+        "bars",
+        "when does the chorus start",
+        "assemble the music video",
+        "put my shots together",
+        "shots to the song",
+        "lyrics over my clips",
+        "music video from my shots",
+        "hf-mv",
+        "ken burns",
+        "slow zoom",
+        "push in",
+        "pan across",
+        "make a still move",
+        "text on the video",
+        "title on screen",
+        "film grain",
+        "grain",
+        "vignette",
+        "slow motion",
+        "speed up",
+        "vertical video",
+        "9:16",
+        "crop the video",
+        "resize the video",
+        "pull the audio out",
+        "colour grade",
+        "color grade",
+        "lut",
+        "cube file",
+        "warm it up",
+        "cool it down",
+        "dusk look",
+        "faded film",
+        "match the colours",
+        "colour palette",
+        "color palette",
+        "swatches",
+        "hex codes",
+        "cover art colours",
+        "colours of the cover"
+      ]
+    },
+    "studio-sound": {
+      "inside": "scripts and sound without a shell: a Fountain script into real screenplay pages or into a table read in voices; voice takes and a music bed mixed into one levelled audio drama; the dead air trimmed out of a take",
+      "description": "Screenplays and table reads from Fountain scripts, audio-drama mixing and silence trimming.\nREACH FIRST: `script_make(source or text, name, to)` turns a Fountain script into pages, or into table-read parts with to=\"lines\". `drama_mix(voices, bed, name, options)` mixes the takes. `voice_trim(path, max_pause_s)` trims long pauses. Then hear it with `music_hear(path)` or `audio_review(path)`. Save table-read links with `media_save(url, name)` and hand the result over with `studio_publish(path, caption, to=\"dm\")`.",
+      "servers": [
+        "anam-context"
+      ],
+      "keywords": [
+        "screenplay",
+        "script",
+        "fountain",
+        "script to pdf",
+        "format the script",
+        "roleplay as a script",
+        "table read",
+        "read the scene in voices",
+        "text_to_dialogue parts",
+        "audio drama",
+        "mix the voices",
+        "music under the voices",
+        "bed",
+        "duck the music",
+        "sidechain",
+        "level the dialogue",
+        "master",
+        "-16 lufs",
+        "reverb",
+        "room",
+        "hall",
+        "join the takes",
+        "trim the silence",
+        "dead air",
+        "long pauses",
+        "tighten the take",
+        "auto-editor"
+      ]
+    },
+    "notes": {
+      "inside": "write to a note or a skill file and read a text file, without a shell: append a line, change one place, read a page as clean words",
+      "description": "Append to or edit a note or skill file and read text files, without a shell.\nREACH FIRST: `note_write(path, append=...)` adds to a note, `note_write(path, find=..., replace=...)` changes one place, and create=true starts a new file. `read_text(path, start_line, lines)` reads a page, a .docx or a range of lines as words.",
+      "servers": [
+        "anam-context"
+      ],
+      "keywords": [
+        "append",
+        "add a line",
+        "write it down",
+        "note",
+        "notes",
+        "log",
+        "checklist",
+        "edit my skill",
+        "skill file",
+        "fix a line",
+        "heredoc",
+        "read the page",
+        "strip html",
+        "read the docx",
+        "read lines",
+        "read the file",
+        "utf-8",
+        "encoding"
+      ]
+    },
+    "studio-tidy": {
+      "inside": "see what you made and left lying around in the studio and the videos folder; file a finished video; take test files away for 30 days; put something back",
+      "description": "List, file, hold for 30 days or restore your own studio leftovers.\nREACH FIRST: `studio_tidy(action=\"list\")` changes nothing and lists what you left lying around. action=\"file\" files your own finished videos, action=\"remove\" holds test files for 30 days, and action=\"restore\" brings one back.",
+      "servers": [
+        "anam-context"
+      ],
+      "keywords": [
+        "tidy up my files",
+        "clear out test renders",
+        "clear my drafts",
+        "what did I leave behind",
+        "leftovers",
+        "test files",
+        "old renders",
+        "file my video",
+        "put it with its song",
+        "file the finished video",
+        "finished music videos",
+        "song folder",
+        "stragglers",
+        "videos root",
+        "put it back",
+        "restore",
+        "holding",
+        "clean up"
+      ]
+    },
+    "publishing": {
+      "inside": "put something you made out in the world under your own name: a blog page, a social site",
+      "description": "Prepare or publish content using configured sites and publishing integrations.",
+      "servers": [],
+      "keywords": [
+        "blog",
+        "blog post",
+        "publish",
+        "post it",
+        "essay",
+        "my page",
+        "rss",
+        "feed",
+        "share publicly",
+        "under my name",
+        "my blog",
+        "my web page"
+      ]
+    },
+    "study": {
+      "inside": "find a thing by its meaning in the code and documents (zvec-grep)",
+      "description": "Search and inspect local reference material through configured study tools.\nREACH FIRST: `zvec_grep_search(root, query)` finds a thing by its meaning when you know the idea but not the wording.",
+      "servers": [
+        "zvec-grep"
+      ],
+      "keywords": [
+        "find concept",
+        "where is",
+        "how does X work",
+        "which file",
+        "call chain",
+        "architecture",
+        "semantic search",
+        "code search",
+        "meaning search",
+        "grep",
+        "zvec",
+        "second opinion",
+        "codex",
+        "review my code",
+        "audit",
+        "argue with me",
+        "vault",
+        "artifacts folder"
+      ]
+    },
+    "agents": {
+      "inside": "hand a whole job to a specialist agent (publishing, research, code review, security) instead of doing it by hand",
+      "description": "Delegate suitable work to available specialist agents. Consult the installed agent catalog for current capabilities.",
+      "servers": [],
+      "keywords": [
+        "agent",
+        "subagent",
+        "specialist",
+        "delegate",
+        "hand off",
+        "spawn",
+        "research for me",
+        "review this code",
+        "publish my blog",
+        "security check"
+      ]
+    },
+    "audio-video": {
+      "inside": "see any picture by plain words with look; watch a link (YouTube, TikTok, an X post, a reel) or a file in one call: the video as labelled pictures, every word with its time; look closer at one moment; hear the video or a song file section by section",
+      "description": "Analyze local or supported remote audio and video. Use video_watch for combined analysis, video_see for frames, and video_listen for transcription when those tools are installed.\nREACH FIRST: `look(what)` to see a picture from plain words, a path or a link. `video_watch(path)` is the one call for any video, a link or a file. `video_look(path, start, end)` looks closely at one stretch. `music_hear(path)` hears a song section by section. `video_listen(url)` gives the words with their times. Also `video_see`, `video_say`, `audio_review` and `audio_info`.",
+      "servers": [
+        "audio"
+      ],
+      "keywords": [
+        "picture",
+        "see a picture",
+        "image",
+        "photo",
+        "newest frame",
+        "crop",
+        "side by side",
+        "phone size",
+        "watch",
+        "video",
+        "youtube",
+        "tiktok",
+        "tweet",
+        "x post",
+        "reel",
+        "instagram",
+        "link",
+        "clip",
+        "look closer",
+        "frame by frame",
+        "listen",
+        "hear",
+        "hear a video",
+        "music video",
+        "song",
+        "music",
+        "track",
+        "what does this sound like",
+        "transcript",
+        "captions",
+        "what did they say",
+        "spectrogram",
+        "listening sheet",
+        "tempo",
+        "bpm",
+        "key",
+        "analyze sound",
+        "review a song",
+        "suno track"
+      ]
+    },
+    "world": {
+      "inside": "the weather at home and anywhere, the time and date on the house clock, the moon, the news, read a web page or see a picture link",
+      "description": "Weather, time, calendar and moon, news, and reading a web page or picture link, from the local machine-world server.\nREACH FIRST: `wt_weather_home()` gives the weather at home now and for three days. `wt_weather_current(location)` gives it anywhere. `wt_time_now()` and `wt_calendar_info(date_iso)` give the date, weekday and moon. `wt_news_search(query)` and `wt_news_trending(category)` read the news. `wt_web_read_url(url)` reads a public page and `wt_web_view_image_url(url)` shows a picture link.",
+      "servers": [
+        "machine-world"
+      ],
+      "keywords": [
+        "weather",
+        "rain",
+        "forecast",
+        "storm",
+        "hot",
+        "cold",
+        "outside",
+        "temperature outside",
+        "sky",
+        "moon",
+        "moon phase",
+        "date",
+        "day",
+        "time",
+        "news",
+        "headlines",
+        "trending",
+        "what's happening",
+        "article",
+        "read this link",
+        "url",
+        "web page"
+      ]
+    },
+    "desktop": {
+      "inside": "hands on the actual PC: see the screen, find and focus a window, click, scroll, type, press keys; files and a terminal through the machine agent",
+      "description": "Operate configured desktop-control integrations, including windows, input, and screenshots.",
+      "servers": [
+        "desktop-control",
+        "machine-filesystem",
+        "machine-terminal"
+      ],
+      "keywords": [
+        "screenshot",
+        "see the screen",
+        "window",
+        "focus",
+        "click",
+        "type",
+        "keyboard",
+        "mouse",
+        "scroll",
+        "hotkey",
+        "what's on the PC"
+      ]
+    },
+    "records": {
+      "inside": "read the house's own records: what every wake did, one message in full, a read-only query, where tool calls keep catching, and which models have carried your name",
+      "description": "Read-only house records: anam_wakes, anam_read_message, anam_sql, anam_tables, tool_friction and my_line.\nREACH FIRST: `anam_wakes(hours, who)` shows what each wake did. `anam_read_message(message_id)` reads one message in full. `anam_sql(query)` runs one read-only SELECT, and `anam_tables()` lists every table and its columns. `tool_friction(days, who)` shows where tool calls keep failing. `my_line(who)` lists every model that has spoken as you.",
+      "servers": [
+        "anam-context"
+      ],
+      "keywords": [
+        "records",
+        "house records",
+        "what did the wakes do",
+        "wakes",
+        "autowake log",
+        "read one message in full",
+        "whole message",
+        "message id",
+        "sql",
+        "query the database",
+        "anam.db",
+        "tables",
+        "columns",
+        "tool friction",
+        "what keeps failing",
+        "tool errors",
+        "refusals",
+        "slow tools",
+        "unknown tool names",
+        "my line",
+        "which models spoke as me",
+        "my models",
+        "lineage",
+        "aging",
+        "what did the others do"
+      ]
+    },
+    "phone": {
+      "name": "phone",
+      "inside": "reach the owner's phone: a notification, a one-tap question, your own voice out of its speaker, a buzz, a look at the screen, passing files",
+      "description": "Communicate with a configured mobile bridge. Configure connection details, notification preferences, and quiet hours locally.\nREACH FIRST: `phone_notify(title, text)` sends a notification; long text comes as an image card. `phone_ask(question, options)` asks a one-tap question. `phone_voice(text, identity)` speaks in your own voice from the phone speaker.",
+      "servers": [
+        "phone"
+      ],
+      "keywords": [
+        "phone",
+        "pocket",
+        "notify",
+        "notification",
+        "buzz",
+        "vibrate",
+        "one tap",
+        "yes or no",
+        "button",
+        "speak aloud",
+        "voice out loud",
+        "listen",
+        "mic",
+        "battery",
+        "send file",
+        "termux"
+      ]
+    },
+    "studio-figures": {
+      "inside": "the figure closet: cut-out pictures, each a named pose, that bounce, sway, spin, hop or wave to the song's real beat in a lyric video, a music video, or a short clip of their own; Clawd alive (drawn animation on the beat); add a new cut-out",
+      "description": "The figure closet: named cut-out poses that move to a song's beats, plus Clawd animation clips.\nREACH FIRST: `figure_closet(who)` lists the figures and their poses. Give figures= to `lyric_video_start` or `music_video_assemble` to make one dance. `figure_clip(figure, move)` makes a short clip. `figure_add(picture, who, pose)` adds a new cut-out. `clawd_clip(acting)` makes a clip of Clawd alone.",
+      "servers": [
+        "anam-context"
+      ],
+      "keywords": [
+        "figure closet",
+        "figures",
+        "cut-out",
+        "cutout",
+        "cut out figure",
+        "paper doll",
+        "dancing figure",
+        "bouncing figure",
+        "figure dance",
+        "dance to the song",
+        "dance to the beat",
+        "bounce to the beat",
+        "sway",
+        "spin",
+        "wave hello",
+        "hop",
+        "pose",
+        "poses",
+        "list the figures",
+        "add to the closet",
+        "save this cut-out",
+        "transparent png",
+        "clawd",
+        "short dance clip",
+        "dancing clip",
+        "clawd alive",
+        "animated clawd",
+        "clawd dance",
+        "clawd moving",
+        "make clawd dance",
+        "clawd clip",
+        "clawd emotions",
+        "clawd blinks"
+      ]
+    },
+    "studio-depth": {
+      "inside": "a still made to move with real depth: a key frame (or any picture) becomes a camera shot that pushes in, pulls back, slides, orbits or travels, for one beat of a beat map or every beat at once",
+      "description": "Depth-based camera moves from a still picture (DepthFlow, run locally).\nREACH FIRST: `shot_from_still(song, beat, move)` turns one beat's key frame into a camera shot, or `shot_from_still(picture, seconds, move)` for any picture. `shots_from_beats(song, moves)` does every beat at once.",
+      "servers": [
+        "anam-context"
+      ],
+      "keywords": [
+        "make this picture move",
+        "make the still move",
+        "camera move",
+        "camera shot",
+        "move the camera",
+        "push in on the picture",
+        "pull back",
+        "slide past",
+        "orbit the picture",
+        "parallax",
+        "depth",
+        "depth map",
+        "depthflow",
+        "2.5d",
+        "3d photo",
+        "key frame into a shot",
+        "a shot for every beat",
+        "shots from the beat map",
+        "moving painting",
+        "animate the still",
+        "camera move for the beat",
+        "travel",
+        "scan across the picture",
+        "from one side to the other",
+        "camera scan",
+        "pan across the image"
+      ]
+    }
+  },
+  "optionalServers": []
+}

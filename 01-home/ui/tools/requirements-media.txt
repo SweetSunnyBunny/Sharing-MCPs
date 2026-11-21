@@ -1,0 +1,23 @@
+# Isolated media-prep stack (Python 3.11)
+#
+# Keep this separate from the app's own Python. The explicit torch family pins prevent
+# pip from pairing torch 2.14 with the newest available torchaudio (2.11).
+# Install it in its own venv, for example <ANAM_MEDIA_TOOLS_DIR>/venvs/media,
+# and point ANAM_MEDIA_PY at that venv's python.
+torch==2.11.0
+torchaudio==2.11.0
+torchvision==0.26.0
+audio-separator[cpu]==0.47.1
+beat-this==1.1.0
+spandrel==0.4.2
+
+# ctc-forced-aligner 1.0.2 does not link on Windows/Python 3.11:
+# unresolved external symbol PyInit_align_ops. Use torchaudio.pipelines.MMS_FA
+# for known-lyric forced alignment instead of hiding that failure.
+
+# First-use model caches used by tools/lyric_pipeline_probe.py:
+# - <ANAM_MEDIA_TOOLS_DIR>/models/audio-separator/UVR-MDX-NET-Inst_HQ_3.onnx
+# - <ANAM_MEDIA_TOOLS_DIR>/models/beat-this/beat_this-final0.ckpt
+#   sha256 8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331
+# - ~/.cache/torch/hub/checkpoints/model.pt (torchaudio MMS_FA)
+# The weights stay outside the repository; this file pins the code stack.

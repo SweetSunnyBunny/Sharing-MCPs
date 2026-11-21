@@ -1,0 +1,31 @@
+<svg>
+  <!-- The background image comes first, so everything else sits on top of it. -->
+  <image id="background" href="bg.png" pointer-events="none" />
+
+  <!-- The whole-face tap target: two taps anywhere on the face send a message.
+
+       It must sit ABOVE the background image. A rendered image is itself a hit
+       target and swallows taps, so a rect placed underneath it never receives
+       any. #reachZone below works for the same reason: it sits above the image.
+
+       Its opacity must stay above 0 (see styles.css). pointer-events="visible"
+       only works on a visible element, and an opacity of 0 makes it untappable.
+       The labels and the band come after it, so they sit on top and the band
+       keeps its own single tap. -->
+  <rect id="tapCatcher" pointer-events="visible" />
+
+  <!-- top row: battery and steps -->
+  <text id="battLabel" />
+  <text id="stepsLabel" />
+
+  <!-- the time and date -->
+  <text id="timeLabel" />
+  <text id="dateLabel" />
+
+  <!-- heart rate -->
+  <text id="hrLabel" />
+
+  <!-- The lower band: tap it to send a message, and it shows replies. -->
+  <rect id="reachZone" pointer-events="visible" />
+  <textarea id="reachLabel" />
+</svg>

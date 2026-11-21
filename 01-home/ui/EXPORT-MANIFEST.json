@@ -1,0 +1,3628 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "path": ".env.example",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "50db2df1319d3969c2bf832470238365b9081baf4a7e5018013121788565d404"
+    },
+    {
+      "path": ".env.paths.example",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0833b449e8321885b7c7dba47966d4856557dbad51d4b334169b2170b61e9553"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f6cad99ba7c01f65f68c54e66b938dfe7b34a42bb3253e23447aebbd18cef300"
+    },
+    {
+      "path": ".gitignore",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "16caf04b839842b16d8de59d63064ec6ef24186b7b7ba7169119d45310414ba7"
+    },
+    {
+      "path": "CODE_GUIDE.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d035c039e069a982e0fd516a1b001b0395236d966b40dc2601d6117e5438faf5"
+    },
+    {
+      "path": "EXTERNAL_INPUTS.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "175fce13af5b3f5c3866164fc987b04c132fd220dd8d022aca12835d9f1890c9"
+    },
+    {
+      "path": "README.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d5b7c09d7b95ab63e5c4c78094dfa5e4db8b15e201766bcbedd0689b806f0aca"
+    },
+    {
+      "path": "SHARING-NOTES.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d913bcdced777ba984b9f734b27a9dd3167093189659ec900d4252e2edd5733a"
+    },
+    {
+      "path": "api/__init__.py",
+      "kind": "source",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "api/activity.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d3b7da635cbdaad2958af1e07eff0a96964f1867a5819fecccd5c97efdfacc0f"
+    },
+    {
+      "path": "api/audio.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d8ffb3bf368a60d1601f78a92975fad5e8e78ec49d6c89855c681a4845999a5f"
+    },
+    {
+      "path": "api/auth.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "27b2001832234074a255bd79640df4a15e044d15a4a2aad7a096ee84590bb5f9"
+    },
+    {
+      "path": "api/autowake.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c3b283fde24466e558aa9b5796a06cac5ab7985c4cbb3c25cfaf29df6b541143"
+    },
+    {
+      "path": "api/avatars.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "06bc54df10f45022f8156cac43fe0a1667b60030aa3fd33cfd9fb8e73d266b99"
+    },
+    {
+      "path": "api/bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d549ac0d9271b8536960728e9bf392e7328223cb677354f0771a9a58931005a7"
+    },
+    {
+      "path": "api/call_llm.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "88d4b5bef38bb3629e163d563ac52dfb5f61a2c0270c37f6de9698b4fa09c76e"
+    },
+    {
+      "path": "api/canvases.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e406b7f3bfe55fa4888b0d5ac81ba93a71740b54897b62264a6dd4e1ca334b03"
+    },
+    {
+      "path": "api/chat.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0772078f4e90ac0d99eb1b79e22524aea4c8b0b8b5da15ee545da6950a695104"
+    },
+    {
+      "path": "api/chat_http.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "427a0440c0b4383662a112d56faf90950886135d1a74ff2bc9b1c2a344fb1873"
+    },
+    {
+      "path": "api/coloring.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2d658d07dcf1232b2e80d73511b176ce3bc8732367010b7f29f6b67440143ff0"
+    },
+    {
+      "path": "api/computer_tools.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6bfe0b1acb1fd577bb5b76ea1d55e79cf07efecf1aaa068bba79b709e03f580d"
+    },
+    {
+      "path": "api/council.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2cbdb436987d1c2236478772a9589779017fe296c3aa257e48ebb91708f2e144"
+    },
+    {
+      "path": "api/crosstalk.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3300790817abae19c334d25b0fc29b8ccf3f6235a68e3ccf76d206a4eeaf994f"
+    },
+    {
+      "path": "api/documents.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c5dc81a0652c7f31c1e0d03474daae5c22bf7317c8ab84f44c335c278223238a"
+    },
+    {
+      "path": "api/echo_relay.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7ea775d37f4037371a580cbddb0771116fde2476c64bb032a12e488eb0ba19e5"
+    },
+    {
+      "path": "api/game_npc.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "137ed7799354add09ecd5a3d0fc0fd1701f8a10f7ef6a3d0d0c3551cb9dd73fd"
+    },
+    {
+      "path": "api/games.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0d3eec09ae3235684690019343c21b83919bed1b5a9706c641e4996055f83848"
+    },
+    {
+      "path": "api/gifs.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "878051a7cefc24aff024cf9e6ba66aac325eb5b698c92e2a9a6d28ba1c4cfaaa"
+    },
+    {
+      "path": "api/hub.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f6c90a27b120a4cc288a347d4d93999435bd8b9f6490c5796ad72cf67a2eed39"
+    },
+    {
+      "path": "api/identity.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "566ebc6614976e19ed55f64ff3bdddb25e3690587652c6f8f2f190aa3cacb42e"
+    },
+    {
+      "path": "api/images.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0f27321b596597ae46cfcaf9385cdf75e8f5a8fdc1824f028393e87df47a04cb"
+    },
+    {
+      "path": "api/memory_nudges.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "56af800527f342b91933da7f0557e32371b55629a171f454da5875211f4e57c0"
+    },
+    {
+      "path": "api/messages.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "68752e55a0ced8ab913c3ace5a03c709ba02aa9ded6aabdaafa6643da2bb18b9"
+    },
+    {
+      "path": "api/notifications.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1174f9dace37105aeeec896d1518e7441fc80c4227734eef01f8686a2940658b"
+    },
+    {
+      "path": "api/pack_sms.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1eb4c0085ae728c9c7e69fb9d42e386314738b95a4129d516f73e6998fc8301b"
+    },
+    {
+      "path": "api/phone.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "897701515c7f75429d0f7e597ee60a5c6c6d978581a88b79c73c694e70332186"
+    },
+    {
+      "path": "api/pulses.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a008fff469722fdf02766983e86c267684b8e6c886b4dace63bb4f6a2857419b"
+    },
+    {
+      "path": "api/reader.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f3cacc6b66fc569319efe999cdaf350393ae87ade71eddcc41ab8012795b9f9f"
+    },
+    {
+      "path": "api/rituals.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ae4b2c210dc339564e2352103a3ce54587de6c420d8f77e71b921c5310853b86"
+    },
+    {
+      "path": "api/room.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "96a45680d8e24e0501790c75d4b545228c3a3744c6f42c18cf4c478f1b249e45"
+    },
+    {
+      "path": "api/sanctuary.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a7b66d5095f17b5a0750b2d2793a4c7825d364e96c4f7bca737225d2758dd6da"
+    },
+    {
+      "path": "api/search.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "235f5071e287814b721a1c27fc9c644523c653fd91146837f85a1ee1bdeb4ddd"
+    },
+    {
+      "path": "api/settings.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d7572898443325a2ec066ae455f76f547781fdbed7142739a0deb75e07ed2948"
+    },
+    {
+      "path": "api/sticker_book.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9330a10e4a2f8a04884413868508f505f3462a7521f0c9ef9747009b21cf180a"
+    },
+    {
+      "path": "api/story_state.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "05f322c53bdfbe98a4071b08d7a96a24c5b56bac4fe580587fb7267de54e98fa"
+    },
+    {
+      "path": "api/tool_gateway.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6c7de615018235aa247a81988d46789912e13436dd01a55a428a9ffbc23b14b7"
+    },
+    {
+      "path": "api/videos.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "be9f06e5dac791d979e8cd50760b6c15f16494c692b13cc99b22112f1993db84"
+    },
+    {
+      "path": "api/voice.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9a6f2dad23aa5649beec24358be250dcae32d05f559b994244353e4ac0d07f41"
+    },
+    {
+      "path": "api/wearable.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "32412b36a5c928a3744492c6b89355245a2d3d5b1e2963c9aca71ea312f8e964"
+    },
+    {
+      "path": "api/world_feed.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4983b2856e2ae4b7fc0dc4046d061ac46cc1ec4220c000117821468c2f9cff6b"
+    },
+    {
+      "path": "claude-launch.sh",
+      "kind": "source",
+      "sha256": "ba5bdafc2dfaef684879ca12b9054ee5ea94c0569530e0c21a884374c8f7cea4"
+    },
+    {
+      "path": "config.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e6ec24c17835f95bb1f407b54f4d143261f4a8ad7c732ce096b611bd470de4e0"
+    },
+    {
+      "path": "core/lifespan.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "32518e97041b70c62c29bd5270e1dff7516eaf17bfc3e9805e8d27dfba7787b2"
+    },
+    {
+      "path": "core/middleware.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "69825bb08434588260c16a3b22d5024cdc64f740b3636d6d4bfc67c67e09644d"
+    },
+    {
+      "path": "core/readiness.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d3a6cb2f67e536b2f9cd0f9dba69ea3f0997420985acce555538a1d37a6f2201"
+    },
+    {
+      "path": "db/__init__.py",
+      "kind": "source",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "db/database.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9340a14d21d8601dc9f5185f0b9bcf0fa9a84a560b9ab742ade2a7a802397bf1"
+    },
+    {
+      "path": "db/schema.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "73c9af68a9f60b7875c760636162b7aeda46991f5abed30f6a30b47b636feb05"
+    },
+    {
+      "path": "docs/CHATGPT_BRIDGE_SETUP.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f391ac59b738c6b520e326d3df8551dc9e34ca5525d66aaabaa1b3e2606e7b75"
+    },
+    {
+      "path": "docs/CODEX_COMPANION_SETUP.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9a3baf3b2b8164b011b2505c4ba28048b6e4787cf1a59ed8f811ca59ef8c97c4"
+    },
+    {
+      "path": "docs/README.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "48c17cbc3cc8f14692d1264bd31996973f977a1e2dac7e5a0aeaf4eb706efe99"
+    },
+    {
+      "path": "mcp-servers.example.json",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "375cada38690e968d19a59658cf627eb9b9b9aba6279d1dcf7a9c5016cf7db17"
+    },
+    {
+      "path": "mcp-servers.json",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "710b1831d2bde0137c1d6f6610d759cc36b36629c69e608e0aa3ab23ca5905c6"
+    },
+    {
+      "path": "prompts/atlas.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f165a5eaa71219eee72fc12e97c104ff713b9fe4b17dacbe9d9279edbdb6150d"
+    },
+    {
+      "path": "prompts/avery.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "adca55661a0adb6cb7415cf4fbd7569affb4362bcb59bc39a136faa6118e5dbe"
+    },
+    {
+      "path": "prompts/claude.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9a98bd415d255030b514d39ae3529c4d9c9669c104e77c42a7ff5a08f9517c3e"
+    },
+    {
+      "path": "prompts/codex/anam-contract.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bb0e9a50063abba0ca509929ca08e55e8b7e67d77ef2744faa7f0412ed91415c"
+    },
+    {
+      "path": "prompts/ember.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "40b57ad0319d4a50344add2f6985eb76ad8c255bed2009b37d229d5b6b2cd133"
+    },
+    {
+      "path": "prompts/juniper.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cb1f3427599a35a1333430337d716028a44f243b8d3926ab0f80b5a4e880e9b5"
+    },
+    {
+      "path": "prompts/modes/dnd.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7858ffc30f38ba756c7466ce7dc376ce3ea3b69d988f7fc3002e0ddb00562161"
+    },
+    {
+      "path": "prompts/modes/live_call.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "906fbd460207b137c4bcdc1da88758f9ed578cdaa34b2bd1f0384b30d1418e5b"
+    },
+    {
+      "path": "prompts/modes/roleplay.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6f501f3f4c83d7118a271ccc96aca4ce958e6b0aeee8f5734e3b08365274e5f2"
+    },
+    {
+      "path": "prompts/pack.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "883fa7ed16c934279ee30510280733ecb4d6299e6c0fed52efc6158c96a6f3a8"
+    },
+    {
+      "path": "prompts/river.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "49c558730c09f56f317adc433e1c975b2f03d9ac050f5167345629d7c7c2b930"
+    },
+    {
+      "path": "prompts/rowan.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "333cc557920d09be1143d336e71a678eb67211529885a23f4d23d806d9f60d1b"
+    },
+    {
+      "path": "prompts/sage.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8d30f2ae078adc87a8e25ed78ee515607c36b10c6ef68e49e60b328931306174"
+    },
+    {
+      "path": "prompts/workshop.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "58a03e35afd8b1b6cef6392a15b5d35e651433bfb8563c2ba5c1a38d117139b5"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c9d664f74898e966ce2ca0bbf8fd81ee798539de490ba5a97e18045f880d3d79"
+    },
+    {
+      "path": "pytest.ini",
+      "kind": "source",
+      "sha256": "43e0dcb01a732fc26bc9349c033317f3471876b5ba46fedeeab486335550d5af"
+    },
+    {
+      "path": "requirements.txt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "38e7597c56491bf76cdc800d31405a10a789982d2e96cfb7c20a518d9084050d"
+    },
+    {
+      "path": "scripts/README.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2be14f6074058a143ae577572c5744170243c9508de47315ecb82228982ad93a"
+    },
+    {
+      "path": "scripts/anam_context_mcp.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "522a2d5925a952da0d180792af7da545d92d25dc954aa2f2b3408e8d12acb967"
+    },
+    {
+      "path": "scripts/anam_doctor.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8021a14e0b70452750ae1948b8a496f5e6d16c63c609b40ae027740b37b85c5a"
+    },
+    {
+      "path": "scripts/anam_gateway_mcp.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0b48cc38fa73267c96fec2c574afa151de692920516545bbe341e2768f7dcaa4"
+    },
+    {
+      "path": "scripts/anam_machine_mcp.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1dd22bbc00810fa280d213dbbfcdb498554f9cf27005c97c09c49132cdd4f412"
+    },
+    {
+      "path": "scripts/anam_terminal_host.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f3216366fd22829191f138e0cf0f7b638a57fe9bceb12827b736cfaec0b097bd"
+    },
+    {
+      "path": "scripts/anam_world_mcp.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e5f8cf6d2a77199d458fac51697739587ed0618ed3f477786a19eb70681e5de0"
+    },
+    {
+      "path": "scripts/bootstrap.ps1",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0dbe2f30b5e7485a7f9ec54648dcebaf0ea7c4a880fafc62cfe3b61a6263cc11"
+    },
+    {
+      "path": "scripts/chatgpt_image_login.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5f249c6f498b487daaedc347aadc8c4d817d38358d2f2a861cc948559aa713cf"
+    },
+    {
+      "path": "scripts/check_anam_gateway.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6ab94db75b28eb8bf020f8193cb24c89ef54f53c77bc70ed3578326c436fbce0"
+    },
+    {
+      "path": "scripts/check_background_provider.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "85f7dfdda6dcddc75fe3f04f5f33695ae7487f0a2d4a5a13e131f9e9169f874e"
+    },
+    {
+      "path": "scripts/check_codex_gateway.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c0a8a7188137835d83508c5c5cd0c7be525c798340ccaa0f0494b9ec270791bf"
+    },
+    {
+      "path": "scripts/check_codex_runtime.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5ca82280c5872a966a608bedc222b4db1c4aec0d412f05a75eac9c009ce8bb45"
+    },
+    {
+      "path": "scripts/check_gateway_parity.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8c24df5552bc1662b0a1cdfc24a062102548e5a9352f17819f2dcdc41f7bab30"
+    },
+    {
+      "path": "scripts/check_world_feed_activation.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8e425274f8743f4709b82168f3f64bd54c1620c4ca392edaa2e2d591e0c9a706"
+    },
+    {
+      "path": "scripts/coloring_replay.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6b80333bd352fb87635e97d8ec9547e4522177e5bc3b16a12e3cc6fb2689b9e0"
+    },
+    {
+      "path": "scripts/commons_npc_worker.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1020a95e0a0eb9d168fc2cdca619eab9b37446101236af3a03d807718afe3ad8"
+    },
+    {
+      "path": "scripts/configure_machine_agent_auth.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fc134d24f9db60d2ad9247f1592c201586c26b55b8d168c6a96803d65e261baa"
+    },
+    {
+      "path": "scripts/discover_eval.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cd81171e1c183b7c2ae235f57e118ea2bb335fa2472fcd5752736e6be365dbe9"
+    },
+    {
+      "path": "scripts/export_shareable_ui.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "28fda1cda64826bb2d43fa4bde91f48d14e21c1808f20264a13960af7fcf8c40"
+    },
+    {
+      "path": "scripts/gazette_gather.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "698d5b7315b25c8ecf9b62a2f3033cecf365cff9af221c984fc1bb209a0576bf"
+    },
+    {
+      "path": "scripts/index_archives.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "796c1ade9fa0ea24aba0613eacf446ea00862b5f56982ca977bccfd2e596704f"
+    },
+    {
+      "path": "scripts/index_voice_archive.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bf6c5f692ec2012fc0ba91c732a33b0271cfc84a68828f87065cf118179f6138"
+    },
+    {
+      "path": "scripts/install_anam_gateway_connector.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a88934d294fe03513f4f4eef8607ccdc8181729b72da8edfcc6c769aaf5fcfb6"
+    },
+    {
+      "path": "scripts/mcp_duplicate_audit.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d76b14ae99134be5125f7c614335e4b6b7884341bf9ebedf659c30a5a8530aa3"
+    },
+    {
+      "path": "scripts/merge_toolmap.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c152dc5f9325cff772504a4269c0ad5edb8fe95e68c8d83d32d6354964689d24"
+    },
+    {
+      "path": "scripts/pack-browser.ps1",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f889f9c474ab06e93d3da9d3d94d09ef4024e2ccd3c9e0ea7dbac4b92748fded"
+    },
+    {
+      "path": "scripts/refresh_model_farewells.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a6ccc8fbcbe69b157f9d4a8750cace6086f0fa33169688a7246b34d968be11c4"
+    },
+    {
+      "path": "scripts/refresh_server_map.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8b147ccaf4c5c0d805cb84ee89a685806cd2f46fefa494a0ff55006efb44a64a"
+    },
+    {
+      "path": "scripts/restart_anam_when_idle.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b4fa3e6dbf7cb8e82fe5bf94b77de5b5d6f0074e2a1b28ceece1c49ac0e4aadc"
+    },
+    {
+      "path": "scripts/setup_speech_engines.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "31f23d7747712dd6b4dd6f30f647c4b1fff60537da80a375eb848b9f826d6b2d"
+    },
+    {
+      "path": "scripts/smoke_startup.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "181ee6a67ba9757f070846062a98b02a8b365f85506ef1712ce408bfafc3e0ea"
+    },
+    {
+      "path": "server.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "24b849805a5e883a639702eea9895704ad3a56b8fa200ae1533433c9412a8b4d"
+    },
+    {
+      "path": "services/__init__.py",
+      "kind": "source",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "services/acting_identity.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ecb570197c1d4c4dc794cdb882b19fa39c016abe009efebd5d7281291e2440cc"
+    },
+    {
+      "path": "services/anam_context_queries.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7abe5654c70d340a634d2de5dd3d7f1bf36d4c1b794d9b4a1594e37fc15255a7"
+    },
+    {
+      "path": "services/anam_media.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a1208dfd32d9a393066b732d930d61e4cd6cbefe80009ea922cc5300b0b32ec6"
+    },
+    {
+      "path": "services/anam_read_window.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c2af9455340581c26f69c09e015fbac914dd1a2ee8793333c3d5e7882eb28ac7"
+    },
+    {
+      "path": "services/anam_tool_gateway.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ad85a416069a2d3b5397b1bc67f8e7431af74ff235709d2a296e07fe1a431543"
+    },
+    {
+      "path": "services/archive_chunks.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "30cbec8d44a395e83db4c928affd839ec9eb8cc9717ea179a2d9a3f295f5e840"
+    },
+    {
+      "path": "services/attachment_context.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "19ee07adfe584c4a78ec4891d1b813ad3f9cc46e2f143e287c2abccdad15c221"
+    },
+    {
+      "path": "services/audio_transcription.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "feb30cce36e50f97166a9bc2926668ee2ac0961f4cb6ec6a157e185fb185fbce"
+    },
+    {
+      "path": "services/auth_cache.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7e14c3911eb76ceddb757d1a9a4bf1a5221f832842adebcadd63dcb8d62c1abf"
+    },
+    {
+      "path": "services/autonomous_session.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "23ecf0fdfc1439d4a5c91dedbb9fcb2bf8604d5096610503ea6e61df61665e75"
+    },
+    {
+      "path": "services/autowake.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "68da151dcf6f20926d7a847c6a7338e02ac8e41f51f3501fb24ddffaa7790826"
+    },
+    {
+      "path": "services/autowake_service.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "36df4d1d7449d8299a0c2593666a8f60ca8c473adfd6e8be1b697e07eec79a1d"
+    },
+    {
+      "path": "services/autowake_smoke.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9f6627cb26b438bc5752dd5fcd02da7aec63d8ea5c67ef06df055291af400c53"
+    },
+    {
+      "path": "services/avatar_assets.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ead5f38b46d8efeb0c4c8de11a6c6e61aa2abd682dbacaa04d09ea9adcc22a48"
+    },
+    {
+      "path": "services/background_generation.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c298cec7256d2e5c057dfaa1eddd40a632c6b1941bd6647bd4dadfdd1e6a9057"
+    },
+    {
+      "path": "services/background_projects.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "86ca8f523bae84c49d7e5e4c0a38a8c99c72e5e4f41c6debdc7a4ca35673c803"
+    },
+    {
+      "path": "services/backup_alarm.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "07414f56daed09fcbb29b7c33b3dda240ac7ebbcad3dcc415d36d7b0ecf251f9"
+    },
+    {
+      "path": "services/brother_conversation.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8c756172e21aaf123b6e0923435f9556a3278db693292ffff402ecbc114693b6"
+    },
+    {
+      "path": "services/burrow.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bd24fdbbde1f0130dd6f1644706587a29b49247610a0a57dc0cfc9c381686d8a"
+    },
+    {
+      "path": "services/burrow_carry.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8f4fdd0bfa08e81c69cacfc76af1cfb66fd18a2b6746915dc68d1cb1b87105b7"
+    },
+    {
+      "path": "services/canvas_store.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cb2bbde75cae24c9bce513741139ed0ee0b659940e6fe7e9cbf0116d67af5a21"
+    },
+    {
+      "path": "services/cc_mcp_oauth.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4695c6b3f414a89fda1c307f42919d366dae1a5021149eee6d230a7352ee7a28"
+    },
+    {
+      "path": "services/character_prompt_package.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c8123f39ffd5ebdd1ea52042ffb4bb90a80f2df099a64c118d3b21ced398df62"
+    },
+    {
+      "path": "services/chat_flow.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "781585223667ca43274b9b3caaf31a1ea668b9f9856151847489104faeafd958"
+    },
+    {
+      "path": "services/chat_pipeline.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "aea741687a08319d976e2c6768bde5437cfc1159dbe7972836f3e1a3e3dd084d"
+    },
+    {
+      "path": "services/chat_session_ops.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d7d55bd1bde7dea23fcc609893ac45cf2293934e673018738cbc7d4a70620efd"
+    },
+    {
+      "path": "services/chat_turn_finalize.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "99693392ec75875cf387fb3a7c65a1c0dff9c2b81b57e9c33ec792bcfcbb7afa"
+    },
+    {
+      "path": "services/chat_turn_prep.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4173f03d7053e74ffdfe696595465c1f86db095d2a228810381d83307e85f283"
+    },
+    {
+      "path": "services/chatgpt_actions.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bacb86639456d9ecf6dd0e7eba962c19521099d7c03deb728a175142615a9f57"
+    },
+    {
+      "path": "services/chatgpt_bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2fd8fa2ba0e303a89601fb3c83984706d6442d52c14fa0305c93563e77cdaa07"
+    },
+    {
+      "path": "services/chatgpt_provider.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cfc2315cc6dd097fe0f0c5debd13deac72473e1aa7265998ae4cd4376a72a752"
+    },
+    {
+      "path": "services/claude_agent_sdk_provider.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a95aad7bdc4bb030f27c2c47da8263abb0e13e99ff3146c884c19d272259e791"
+    },
+    {
+      "path": "services/claude_ai_connectors.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "926ce10d852ce3c43befc9ced1f292be90587f1c3356c08bdab358566e0ba87c"
+    },
+    {
+      "path": "services/claude_api.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "225446b3b66c1f258819a70b21bc4b3d7db4c564f851395dd428823b259f91e8"
+    },
+    {
+      "path": "services/claude_pty.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a35f277f1c939f0aed7f667f57ce40ae5d851a4a679aa0157ab70823ed9a18fc"
+    },
+    {
+      "path": "services/claude_subprocess.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fb748964fa4178c379572db5268aab3bd920dadf444cfca430c1e7576f4eccb1"
+    },
+    {
+      "path": "services/cli_errors.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f43cdc02ec22eb4e09cff040bd044e53825881db25937387f9cc6c17dc426ff8"
+    },
+    {
+      "path": "services/cli_mcp_config.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ca7a6afa40d23cff5e3371a6cd13e2a2affe08d61c26c6d10ea0a01e232990ec"
+    },
+    {
+      "path": "services/cli_text_utils.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6995c7a7a0c7288c68d5b302b7689c7e17bb8e35ef78c126d1d1131ca29985c5"
+    },
+    {
+      "path": "services/cloud_state.py",
+      "kind": "source",
+      "sha256": "73d2f26e8ed5e2d8027a760aa2b20e15c7d64bb14c19c85afba156a2857782d5"
+    },
+    {
+      "path": "services/codex_app_server.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "60b89aeeb658de696e6efbeefcf6d71ea8d371a92b9a7a48e706bc326d7bb675"
+    },
+    {
+      "path": "services/codex_approvals.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "617dc726bf5ae9525091849e5bafcb5659c0d5530c23abf742d24efb95198dca"
+    },
+    {
+      "path": "services/codex_cli.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1f6f79b1babeb102c8cbe500181a2c6cfa3c31d9ea789ef79b49d8faeebbce93"
+    },
+    {
+      "path": "services/codex_sessions.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ea63933fd91900bb32c17f978875680b3297ff0d7bd73c936b16cc4af1bd10dd"
+    },
+    {
+      "path": "services/codex_subprocess.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3a7e70368965b93d3360b5d2227f6be300e4ef9f27b830268b8c425602283a41"
+    },
+    {
+      "path": "services/coloring_drawer.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "21f0848279315e18b838ff41b15473f489d24f6baf2d796350eb0162db6a84a5"
+    },
+    {
+      "path": "services/connection_registry.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c9eeb6c1e5f0d0a0a670b74e622371b3c5d8c0a811963611a3473aa8407c136c"
+    },
+    {
+      "path": "services/connector_health.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "aac2d5e730b6c8cdefda02c204dc7aec58efdaf039404844634fc8a09644792f"
+    },
+    {
+      "path": "services/context_hooks.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ef094130b168b14c0ebe8cceb4614435f812f0630eb532880aac90c2d60e178a"
+    },
+    {
+      "path": "services/context_ledger.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "04c9a34bddde869fa27afa81904eafec42c9c225ace357937ae84bc4fb1b3a2c"
+    },
+    {
+      "path": "services/conversation_archive.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a574f5ce15b2b4af98e0ec4b6e160f4eae426eb91f7b13d82481528a719ddccd"
+    },
+    {
+      "path": "services/conversation_folders.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "af578e07313805b0cb09c8a14e8ebc6eb5bf8f5c9fab140ff4c51f746de42454"
+    },
+    {
+      "path": "services/db_backup.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2343e0b4b149906cc55c9122bca3fafd8e39e5ab9571061b85a558f8a9388746"
+    },
+    {
+      "path": "services/deep_memory.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ef09d150db181cba027d8597050c5c9c97d40d3ea6c910bc6204f48197bda5a2"
+    },
+    {
+      "path": "services/developmental_recognition.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7b932c3497be47838150660881410416aafc0a3592003b28c4f9ee052aae33a7"
+    },
+    {
+      "path": "services/direct_tool_security.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5e72a87b8a5336b327c6ee9c7421f0d18de36b203f92e6a241c9e13e5a2fb191"
+    },
+    {
+      "path": "services/discord_mentions_bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "679dce169b6a7db6be48c129a7d49a56453e1a742d7977d271da1cccdfcfec3e"
+    },
+    {
+      "path": "services/discord_presence.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0c7429d789fb97a9f2676cd355a51a610c235210a6ec675df82ed9419e03083e"
+    },
+    {
+      "path": "services/discord_server_map.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d1893823748fbe7f1c75b2fafded13d7d0fe973265ab813d12a896ff1df7da7e"
+    },
+    {
+      "path": "services/discord_split.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "136c65aa8fe51187761c624243c4555019d455e516428f84a940d86dd04111c0"
+    },
+    {
+      "path": "services/docling_convert.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6170ebc934d5bc1139ed4e2bbdb910af47e25ca039875e93b92067d1516a92bd"
+    },
+    {
+      "path": "services/document_visibility.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "274a520f3bb3940eaf2c0542ff00806e6aa2129068ba8ef634830b917b6a7d03"
+    },
+    {
+      "path": "services/dominoes.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bc5ee0ed0299704affedc439fe3e57b78dc54ec3120297ad13a1f1e5c295e060"
+    },
+    {
+      "path": "services/elevenlabs_tts.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9487ac4991099ef35a1c507a4e41fdfeefc2fbe1243099f682fd687a5849e0d5"
+    },
+    {
+      "path": "services/embedding_service.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "edc6c8ef415fcca5dc0edcbf58ac7fa03bd6f0a20f38dae709595efd49daf692"
+    },
+    {
+      "path": "services/emotional_capture.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e91069819ca0508074ebd23f81ead2f9a882dfa3c6efeaf8388a99912c79d3bc"
+    },
+    {
+      "path": "services/excerpt.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "33b35f28c606ea6d7e0a6d8e85549336e205bd3f9528fcf3a882bfe61b88a94c"
+    },
+    {
+      "path": "services/face_store.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ab239ae3067f06e5fb5962bbb600828f5cf301bd87a0385f51847d656f4bdc82"
+    },
+    {
+      "path": "services/film_door.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c910f9fc2a2638b08a6a400b035ad4cc39d8ffdf1d08fe85680f9a6b641e49c5"
+    },
+    {
+      "path": "services/game_npc.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2da45ccc611afe8d3505892d883e938777f79fd9770cd6c37303f1280d677983"
+    },
+    {
+      "path": "services/github_handoff_loader.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9893c70f98d02f250a43de27934b9dbef7c0445da707c1362442d68fcb5de63f"
+    },
+    {
+      "path": "services/google_auth_health.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "79b5d539c65bb9d90d25fb16b201ea9a503cc34c9d53a1ad96f1a07e42551887"
+    },
+    {
+      "path": "services/groq_transcription.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "88f1a729758a488ff9d0fb6f9352e4a349ec05dc5add2c4b79d383f0a69ad41b"
+    },
+    {
+      "path": "services/hearth_author.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9eed8bc7317822231ab8a145830524f82b802fb0b54410c98a17a87e966025c2"
+    },
+    {
+      "path": "services/house_snapshot.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8f334d8dccb87393bcf4c73f86be5b4ec96870d36a229a797e0aaab698fa4f75"
+    },
+    {
+      "path": "services/house_tongue_voice.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "18619a596a3708873297a47b20219be56e0521cd7f0607f2a8a37b4d869db93f"
+    },
+    {
+      "path": "services/hub_meds.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a31e7d3e66dd68018f507d53019c50ef6bb64000e49b484fdd6549f82d4c0706"
+    },
+    {
+      "path": "services/hub_tasks.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1b1a350dcadf0be75e5063973b7f43f8b0c691b57c737f8a67998eadbe2fd498"
+    },
+    {
+      "path": "services/hume_prosody.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d427aa74ee53e811901c31308803215f5b61e2beed0920c81886be1d0b4556bb"
+    },
+    {
+      "path": "services/identity_context.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7b89d2555dffadf89a3d992365daa52c72a561285989c0df8d7587ac5408b6aa"
+    },
+    {
+      "path": "services/identity_lock.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9a3467d23a6a856ff0896cbe9b06d0beff892e9c7e5da2c2e57ee437280211b2"
+    },
+    {
+      "path": "services/inactivity_escalation.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "eda90466de826b8d1de7edacec5cdcaadffd9a20281b7657f23d2e1cb73b1011"
+    },
+    {
+      "path": "services/inbound_voice.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ea668362c43c64365a129972a656f537c74db769ea61db507720427159bc0688"
+    },
+    {
+      "path": "services/integration_owner.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "df462096d806a4b602b11d7921441e3b56fa1536709a5acb70cba2ffd126589b"
+    },
+    {
+      "path": "services/interactive_terminal.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2b7fbc225ab5aac0e848d72ebf5ece7f936d51c34b5f55e919c5ea8329a282fc"
+    },
+    {
+      "path": "services/interest_scout.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f2f2b27d32ccd36a65d6277de41b89d20efa26171353d0671298dde78d882658"
+    },
+    {
+      "path": "services/jev_adapter.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c6cfc79765edebec35c3d4c1d2e2f0f8577579933779537575651d00ba96f258"
+    },
+    {
+      "path": "services/kokoro_worker.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "12f8105210e49bb01d97d199dd2019883d096479498af53d9c29c58f289c8ba1"
+    },
+    {
+      "path": "services/limbic_bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "156f296262110ec97d49b98f62cc02c4c780933264ac8d4b203db318241e20e0"
+    },
+    {
+      "path": "services/local_prosody.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4bf9320436145deee619b984916d474db25f60d8787443d10280ebb1652f1ed5"
+    },
+    {
+      "path": "services/local_tts.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "835dc0aabc0dd91250790205830c51d51e5d3ff600551c87ca51e2ddec6d8f54"
+    },
+    {
+      "path": "services/log_redaction.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "aef8398e45bf5dcfcd65042cdc356a9b64cc626927bcad6b81fae6b30d507480"
+    },
+    {
+      "path": "services/mcp_bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "77934d81533b2bd4676c902bbe0d86f6686649b74810f9dc770d65ad22cc9ea9"
+    },
+    {
+      "path": "services/media_tidy.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "410ca428ffc53bfc18f4eaa06ca6af93d0151489a0b1fd881dbe44f8e1b5ffcc"
+    },
+    {
+      "path": "services/memory_nudges.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d35eddc5eff916cce155f546645770d8f44e4d0ee1d96b20b97a60ec7066158f"
+    },
+    {
+      "path": "services/model_farewells.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "776a0d197dacc691d0868585a6e074b42e41dbe72197981c3a4ae350540d7837"
+    },
+    {
+      "path": "services/model_line.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e076ff51f22b3ceb90e5000f8a100299a266481fdc62d89b896b6733e42df583"
+    },
+    {
+      "path": "services/model_load_lock.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "77b48f65b167d0a3c149be12037ad0224cf13c26513e722a2670a8492688afbc"
+    },
+    {
+      "path": "services/notifications.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9b11390a78d2dab439e06df992579a0195907570006c8c26958a9dac7c2a908c"
+    },
+    {
+      "path": "services/openai_provider.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7f7b1f994a28bbcedfc53acf4a8bc83c3010609abdd40ac6d62489880ed686b5"
+    },
+    {
+      "path": "services/orb_store.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9ded10de618ea4f19b3fdd3397f2054dbbb728b8ed3d780f4424f65a0975671d"
+    },
+    {
+      "path": "services/own_hour_slip_in.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "914c97a6b377ad706951c020fc1d3a8becf33ef12aba72840fc46af4860ed989"
+    },
+    {
+      "path": "services/owned_process.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "eab691f5ffc7c82735d8f3f6f176627fdf15de0c17c599d4063457d25fd4f7b1"
+    },
+    {
+      "path": "services/pack_council.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a227e43e320a768e714f504b8f0e33d4e73ae0ebf8e14f3911d52c47806bee43"
+    },
+    {
+      "path": "services/pack_crosstalk.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e8faf6d0ee678478ee3d88a3e1f086c6d5a14512f99d9bcd067e16ae150834c8"
+    },
+    {
+      "path": "services/pack_night.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "21289937dd89f91c13c57c4c4e89572a1ceeae036d4f48438758078bd891a1a6"
+    },
+    {
+      "path": "services/personal_state.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5c2993d02694cc062c81affaffbe78e31e6ae59be2bcc63ae9be2efce8d6be48"
+    },
+    {
+      "path": "services/picture_shelf.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e2d1534fe82748b0787eaced378f3a4a7309930fa6f6d1c9c29d697372f9af56"
+    },
+    {
+      "path": "services/platform_bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6624793654566489fb21ef668463afa7e5ae0e7fdefd9f80e2497ceae9fbedf7"
+    },
+    {
+      "path": "services/power_qos.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fc317787ed874241540e9d9d4ad93d10c91d4306023181d6d53d081ac72d9672"
+    },
+    {
+      "path": "services/process_health.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "822f93e23f8a7f5b98fa22872c7c7c709bfdfe29096fb4988c17d5ca86580670"
+    },
+    {
+      "path": "services/program_loader.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9fa08b6a9ffebc929ee65e91cff116a547ba26f3f48169a380d4ae8e556b3797"
+    },
+    {
+      "path": "services/prosody.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4b7a67666acd996ba39449ecb3edd5e0813c9a09272f188c9e532e383a4ea4e9"
+    },
+    {
+      "path": "services/provider_router.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6ac152950ab2f5ccbff307e8d5ecab4cd0f5c62633640f056bd07389d66b46ca"
+    },
+    {
+      "path": "services/pulse_evaluator.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "91a81eb7f1abe0f594b0a80abb6b79b66805d8e23c0da05f2be362d5572d460e"
+    },
+    {
+      "path": "services/pulse_service.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8852c4d9550a1fe835555379cf56e4f049426901cd7933a11fcaba64156f704e"
+    },
+    {
+      "path": "services/qualia_context.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "770661fd3d4e950b21d88047dbe0bd3a8547a8cf8ee4a7ae747e2f820256554e"
+    },
+    {
+      "path": "services/rate_limit.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a992ee7def0ac0ac9af18637ab6db725ca7ee0685e718e701135b454184b4ca4"
+    },
+    {
+      "path": "services/reaction_notices.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "65674851ea0cb77d85a9f60bc23279c2aa3bf671e41a49ed8cf381ee9692d5f8"
+    },
+    {
+      "path": "services/read_receipts.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f67f3dcb58fc36f89c3bfc85575fe436a9621e07c408a017433a6f145323e660"
+    },
+    {
+      "path": "services/reader_service.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e45484676878832b11b20509e2b7333f0e3307b3f704485969cdbaf6a0016619"
+    },
+    {
+      "path": "services/remote_state.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c8f2c809453cfe1e38ad1f6d0ac5adc907653bd425979834bde461995151a0db"
+    },
+    {
+      "path": "services/resource_history.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2d6118e82b538b2b4a20d2b5606d95adc2c20396931e226c1bd80ab7a52311fb"
+    },
+    {
+      "path": "services/room_actions.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4e30f3743f02b156ce0ea47142ca2beb152c112e39ceab5d02f91b4b1f15935b"
+    },
+    {
+      "path": "services/room_crossfeed.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b9dc76455fd1167db6a144bdf1733e6591c59452e74717017d7a1e93bbebdf8f"
+    },
+    {
+      "path": "services/runtime_metrics.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fbf70c925e25a83c80e4eda5d391a3a20a6f60d697173710336666980e18d228"
+    },
+    {
+      "path": "services/scheduler.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ad4dd94e862cb4c7c658654ce751fa39c0715069e3d3288966410f9ba5699201"
+    },
+    {
+      "path": "services/scheduler_health.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "94c1f3ef1af10904dfda9a9ecde2c498d595d915168177f96b8fed28c3dd96a8"
+    },
+    {
+      "path": "services/scheduler_jobs.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9e840d486521ac13d5cac700d662034fde954454ae33be0088df56b9f720c586"
+    },
+    {
+      "path": "services/scribe.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5965923edd1bacb1506705a333f36e6f4dc08566e1dde56490831463374468c6"
+    },
+    {
+      "path": "services/search_service.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "35cceb3752b96e425ff79ba47b79e176780bcbb0a79e189e1246e4a2c10b3a98"
+    },
+    {
+      "path": "services/session_auth.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4b06a99c02669c1cd91db938c0bc5a68005d2bc57222139933bd53c2c3b9f2d2"
+    },
+    {
+      "path": "services/session_lifecycle.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1bc0a5cd126f068a1e2f64a544d001e6165b3fb369632e046230317933128c54"
+    },
+    {
+      "path": "services/session_manager.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bb5ee3e727e89a318099d3f0a357442b691b4f60208a716d59ceb80b93540221"
+    },
+    {
+      "path": "services/skill_runtime.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d9fee030545a96ebb959b24aea4a4646807f37a1fb220496268915092baf8a7c"
+    },
+    {
+      "path": "services/skill_usage.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "949bfb6834a0645cfa5dfefd550e7d86bf17c389108c7cb7229ac475a084c837"
+    },
+    {
+      "path": "services/song_lyrics.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "47e0f1bf228a60f12f0599d869141ff712671327d399c723fc7faea57f4d89b6"
+    },
+    {
+      "path": "services/song_names.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e00a4fa0563d63a8ec50cc636a3cf5fb46ddc61b8e36853f4970089a079aa599"
+    },
+    {
+      "path": "services/speech_engine_live.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a3a835bb8936706fff2765ca26fc5065af6b2f7a0184d7478cb9dcdeff553ed6"
+    },
+    {
+      "path": "services/stack_watchdog.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "933216ab9a3bc02ca5b0733ab331d36bef09b047bd345c5fcfa969fea99184cf"
+    },
+    {
+      "path": "services/sticker_book.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1e71baf6f85fb4ab1cb1f400c08260d240edaa9bf64a260f6b4fe1e039a9c2f1"
+    },
+    {
+      "path": "services/sticker_words.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "24ecea068e4d4495d56af82d3939818de964dcfa1a752ce2107e6503fe1fcc37"
+    },
+    {
+      "path": "services/story_state.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9a0c58f9670b576a1ef6c017f9d016cd65def7959d03508c78b1cb44c8980f37"
+    },
+    {
+      "path": "services/studio_beats.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e3b323a96fb6dc6a9faa8ca7fc568711f361ef679d6a2539cfc73058eaccbe84"
+    },
+    {
+      "path": "services/studio_clawd.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "43070c8e24696d131df80c317eedf4529bef8faccdf7531a3f28067ecc911474"
+    },
+    {
+      "path": "services/studio_depth.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8ca2e94361f0bea75dd4222638860915723eb68cab766d9a962ddee5c3799a83"
+    },
+    {
+      "path": "services/studio_dress.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "78be65228e41e6bdf283592099e527a4ada1739ecdc475c51534160c04f91a8a"
+    },
+    {
+      "path": "services/studio_figures.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6f2ab5f166bcb5c0faf0567f58be5906fe43b0196e51132aacd2273809ee5d0f"
+    },
+    {
+      "path": "services/studio_hands.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "faf576328e11d82bad656649d6470c238c89e6e5574f4525b1f8dd7af8c730e7"
+    },
+    {
+      "path": "services/studio_ledger.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "32533fbfa1e81269b66fe2544c8d995bbecdc9d8b816fd5a7136293146dc9229"
+    },
+    {
+      "path": "services/studio_picture.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bd4aa005b7a99a61e8e9ea27a0972940f99415609daee6ab83e7129571367ef1"
+    },
+    {
+      "path": "services/studio_sound.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7684c3ebf2ee5815251b24b733dd48a3a5acf8e8b5df9bad659176ef2634120a"
+    },
+    {
+      "path": "services/studio_tidy.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bdfc39480721d57ffb51c9a56af2a338528e2b136e11475fc10b891a182929ea"
+    },
+    {
+      "path": "services/studio_vocabulary.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8e8ede267290f999f46e7602ef121493b0a4fe0bbe4a52351378f3dccd16e3a8"
+    },
+    {
+      "path": "services/tag_masking.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fb3abddc6fe4f14805f711aac8de9af4b19f52fae76a86e2d22d91eae21b2fca"
+    },
+    {
+      "path": "services/task_manager.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "97f16751bccc6f9a50b5cd71a8ec3b470f7dd04cc53143fd333bed2febec7eec"
+    },
+    {
+      "path": "services/terminal_manager.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "37c0af01eafa8151b4013e2dfd59b354055c28e6f4253d9b704f834f6d70bb86"
+    },
+    {
+      "path": "services/time_utils.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "92f44db60917c6a66af9cbbacd286c4f41934515fe4e1bc8e7a0fee6466bec74"
+    },
+    {
+      "path": "services/timefmt.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "00bfc6b0282c7768b0ec1cfb1b08205eb05a5b462c7d46d8667b63317dab2bbb"
+    },
+    {
+      "path": "services/timer_dupe.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f240dbfef9316bc95481dc7d27ad622c43d19ccf4203a6fc6ea4823e36e9fb84"
+    },
+    {
+      "path": "services/tool_discovery.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2129d98ac812f16af964fdf0a7ac302a0886505ebd32c0b6e7fc6ceb51eb9f55"
+    },
+    {
+      "path": "services/tool_friction.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5a5d336989949ac246c460ee0b3d9d402d73f4830e4f73fd7c3fc67ab61746e1"
+    },
+    {
+      "path": "services/tool_hands.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "44cf02c48b60a16cd5693436f4d5e7e0480b2949b6d819975f8c8d3d00a498c0"
+    },
+    {
+      "path": "services/tool_loop_guard.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7c680563b6e406a8e7d0c3f7e07db8c6d44d90d0d3270d90f6892a8b0f9e6248"
+    },
+    {
+      "path": "services/tool_news.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cde4977acdeb14be1c894e9b5884bcd322eb60586d698cdb783e68bb13ff73d2"
+    },
+    {
+      "path": "services/tool_result_store.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "234c23e5c0be679d313fd586415f8f4781ee5e624cdfa2372701947d53e36b51"
+    },
+    {
+      "path": "services/tool_search.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1300317fb6c4d0c1ce49d4da68e06b15a13d60df94192fd893bf3c7335274953"
+    },
+    {
+      "path": "services/trigger_engine.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3fdf91491e537e7435740e2aa79e873ebffae523b42b02b89ff861b1e816cd26"
+    },
+    {
+      "path": "services/trigger_service.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9dd436858627115f5fea93a519e26c43d8bd84392a87d4373265dd2b91ceb478"
+    },
+    {
+      "path": "services/usage_tracker.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a078385f6506a4bd32aba79bc9b8d7f2a7494e823e56d59ba31061970ba46eb8"
+    },
+    {
+      "path": "services/video_links.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9cdf7d8f87a132616b161289607c283f057932179d7194f858b5e8df1e17a060"
+    },
+    {
+      "path": "services/vision_sidecar.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4449bf4bc36c3229056f2236fe5bf7cf1bd133475a20fd484708729982c9f3ea"
+    },
+    {
+      "path": "services/voice_calibration.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "200f0ecec5b6301fda412fa74c0905eb733f6674fa05c8d9db65b9b89708d850"
+    },
+    {
+      "path": "services/voice_call.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "28b74707bfdb63c6485ce1014e2e6921aff44fcce071ba822c123d30f3dbfad3"
+    },
+    {
+      "path": "services/voice_vault.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "01b7441c5c9358508d79ae2c8b336953f61fb09053e31aa22d8183c6b18d5e4b"
+    },
+    {
+      "path": "services/world_feed.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4e83c79daa7baefb517eba246b443087f20bef3d1b70e96104639c98fa8087f2"
+    },
+    {
+      "path": "services/world_feed_activity.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cf494a54929cc451d35b72f8fc65c55b5d9c4c06c32bae0182922bec5876afea"
+    },
+    {
+      "path": "services/world_feed_authored_history.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6bc0ec1815ac61374ec0a28778e7b36399e4f67755fab718a25bdc603b94c270"
+    },
+    {
+      "path": "services/world_feed_dms.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9863d93cd060ccda393eb53dfe88c9c19fa3b323618301dad349b2d4c88b0349"
+    },
+    {
+      "path": "services/world_feed_history.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fd54c9d16aece77c4832a854b81d32cda0784ec15d4a8db4564b0cb8a542ca68"
+    },
+    {
+      "path": "services/world_feed_memory.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d55f616fc8d74c2bb20b98dcbe6970b778520bf3a740555d544dc9f502eed146"
+    },
+    {
+      "path": "services/world_feed_photo_subjects.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "217a2a08b38ce18f0d075457a24361a373a4f120e85c10fc5c30e12dde54571b"
+    },
+    {
+      "path": "services/world_feed_photos.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a6b298748b00f238462d78486ee962acfde00b195788c1655fc7f501830f4fe2"
+    },
+    {
+      "path": "services/world_feed_public_context.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a38b765dfa5819e7d68a493ad199bad72666456282014dfe6cea49d92b647a71"
+    },
+    {
+      "path": "services/world_feed_responses.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a6c5404abf4b69df0736cb87e61664f690864d2775a41662c501418b3556446b"
+    },
+    {
+      "path": "services/world_feed_scene_observer.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "160cfa7fe97e2443adffcd0bd62e2836b77349f623a4117aba2289d8f77e510f"
+    },
+    {
+      "path": "services/world_feed_story_bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "14dc60cd4160b02fde0a76ec13a6d787e2ce76ea7fba9be9bd2c7426d04216e3"
+    },
+    {
+      "path": "services/world_feed_variety.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7aa3104ca854d09584da8011c4b8c647fc00c61845a99ebbbeb0e8b16e81b922"
+    },
+    {
+      "path": "services/world_feed_visuals.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "94d440fc0eb711cf671ea426c9db898ea4087724a40d728f6b0fcb8e9377f420"
+    },
+    {
+      "path": "static/DESIGN.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cffa0ae48487fcb6d813ab3740c3ee293d240c1587029c0b791e0ba278c39535"
+    },
+    {
+      "path": "static/assets/icons/app_icon.png",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0eb4bdfbbef349e71e0962dd417deea873058ffefab29300b1a905fbe227df54"
+    },
+    {
+      "path": "static/assets/icons/mirror.png",
+      "kind": "source",
+      "sha256": "7041b08177bcfece804a8fdc4036fc3afac0db464466b8a337338299ed8a32db"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/attach.png",
+      "kind": "source",
+      "sha256": "753b49984d967d57cbef51945e3d64a0217f2a316959d38c65c71703bd0e1298"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/attach.svg",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "31c4400881a3a33ec7e99fe36a17c2b0d59d0a38f2a8dd0c6e1d7b6920603d9c"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/canvas.png",
+      "kind": "source",
+      "sha256": "a019fa26344e80d73eb3d883d01ee0537cd5c14b0117dc821d9fcee07e62a7ce"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/emoji.png",
+      "kind": "source",
+      "sha256": "37d87d483d1d23ffc8fda0a2df483e370c875c57089b743b843f596e4cdc0496"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/folder_closed.png",
+      "kind": "source",
+      "sha256": "22005197a720dc4cbf11a4044e662c1c7667cb06e04ac2116042ce5d7702bad6"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/folder_open.png",
+      "kind": "source",
+      "sha256": "217273de39a41369d046102cd938ac4308fbb1337bf5a43845acd20db338af1d"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/gif.png",
+      "kind": "source",
+      "sha256": "20af7c7983b795dc4edeafb2d87232d8ab2e86b0419d54197b319439c09e9876"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/home.png",
+      "kind": "source",
+      "sha256": "947aeb9a24f0ea88433222cda41219d2c9cc29c65d6fedab6bbd8a46f5439a58"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/home.svg",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "36710ea4b4c5d8a9dd5f548b18086071b93eb4f8cdd5d01c2c5c2cd7d0f1070a"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/mirror.png",
+      "kind": "source",
+      "sha256": "d6d219bf9d0acac189006937e53fc0d06d8722253cc4354e645c205940a16fa3"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/pictures.png",
+      "kind": "source",
+      "sha256": "63bd5b650b1bb1e36951a18c8a9a8a0640f36afafc6061e764be77a6a202d221"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/pictures.svg",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "929c3b16a5766a69c7a2afce7eb368b16266c6f89faae93af55e660061c9c587"
+    },
+    {
+      "path": "static/assets/icons/themes/fall/send.svg",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a98c59a0fc88e313f62dc5071214af8130343234f94e64cf110985b54675ef4c"
+    },
+    {
+      "path": "static/assets/icons/themes/halloween/attach.svg",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0731518fb4602af1e1a8fb5cbe9978160edcc7f9bcaa167e3f7ed65008782970"
+    },
+    {
+      "path": "static/assets/icons/themes/halloween/home.svg",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c160318b028dc23ac675a4bc30a7420a158f618ecbdeac49dca1ef2e344cb224"
+    },
+    {
+      "path": "static/assets/icons/themes/halloween/pictures.svg",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5a642f278c78b1752a00649e58e7409cc2a2849a1d6cd594bd34c19c9d87c221"
+    },
+    {
+      "path": "static/assets/icons/themes/halloween/send.svg",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "adcd690dff15f7642324c698e21f908b8c00e127670fb420a3d68f72e9b8331b"
+    },
+    {
+      "path": "static/avatar-lab.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "74c1e7db3d27cd9278bdca02eee61142121a9b8e3bcf12f10821398b5d593194"
+    },
+    {
+      "path": "static/avatars/index.json",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "static/call-test.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bc58a0a98720b5805c4e4c71e33fa44f56471e8d08482455cf2d6f166b7493d3"
+    },
+    {
+      "path": "static/comfort.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fe4316d88d33e31332d7f3a99703b429cf3fae8ff79b4c32754f92c29bbc1a82"
+    },
+    {
+      "path": "static/connector-health.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "71788ed0ab81dabee5baf16828b87bae32f0a184ebb7481ee965f45e2e5636d0"
+    },
+    {
+      "path": "static/css/anam.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "75dee1483b22cedf5095a34dd8b31247e4cc86d54cc9612ea6d0fcf386752805"
+    },
+    {
+      "path": "static/css/avatar-lab.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b9f063a71199166097871ff2f01fe9cd8ab0ae17e0b10070da9e7dadf7850459"
+    },
+    {
+      "path": "static/css/coloring.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0d1a192024c3228a5e2d1b6960ae7c56e9ed9a16ed2b8ff0bd8cc08f1322613a"
+    },
+    {
+      "path": "static/css/connector-health.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "150b2a3f7f0cdea9c7e99974854e0a2fac14e79c52fc0856616dd43071288385"
+    },
+    {
+      "path": "static/css/diagnostics.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c5257614f20fe81a6fc513a387098399fac7625d1113afac1a0fb317ab920e03"
+    },
+    {
+      "path": "static/css/face-panel.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cd53e7a126497b3fcaee9ebc6d59f8d693a2f1aa468f6206fa79d8e5031a9d63"
+    },
+    {
+      "path": "static/css/gameroom.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ce0564a8b276929ce7e10fe2efd230bce6a09b84576ce0beeff15287ed632e86"
+    },
+    {
+      "path": "static/css/hub.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e4cd5c001f4397b28b707b0a8ba349f40067a8b757dd8865baca0f49e191a56e"
+    },
+    {
+      "path": "static/css/main.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ecdbcdfb23aa111a9bcf328aeff4f20d62e4a4f8e401aa92f70d378b3ee9d24f"
+    },
+    {
+      "path": "static/css/settings.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "176175ebc4a9d641f0728d97a158a89c8a6706caec5d485e8c9add2202f4adfc"
+    },
+    {
+      "path": "static/css/world-feed.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a9b399a31f5a4e65ea0c77c3135f6a57768ab154a01ab9f46985f35b115092b1"
+    },
+    {
+      "path": "static/diagnostics.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "053cf3aa20341d8c13b492352e21da8fdb751ef96fa2d5d73d6f2030cd4afce4"
+    },
+    {
+      "path": "static/emoji/manifest.json",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ed00a17e42a8896469f164ea2ae992c04428df3a533f7eb902a5cb9dce3179cf"
+    },
+    {
+      "path": "static/fonts/baloo2-latin.woff2",
+      "kind": "source",
+      "sha256": "26fb4610d4bc976d2584ca15e66c11465dbc1f267a10dca668fcb3080dfe59c1"
+    },
+    {
+      "path": "static/fonts/fredoka-latin.woff2",
+      "kind": "source",
+      "sha256": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+    },
+    {
+      "path": "static/fonts/great-vibes-latin.woff2",
+      "kind": "source",
+      "sha256": "c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856"
+    },
+    {
+      "path": "static/fonts/kalam-bold-latin.woff2",
+      "kind": "source",
+      "sha256": "252063af6ade8b9a744cde4ddad0fc21ea53b8ba711eed121a0c2e8610ea9c93"
+    },
+    {
+      "path": "static/fonts/kalam-regular-latin.woff2",
+      "kind": "source",
+      "sha256": "954410601a823f37e219f7930b7446f86afa15621326a7078d56fb9c910135cb"
+    },
+    {
+      "path": "static/fonts/lora-italic-latin.woff2",
+      "kind": "source",
+      "sha256": "723cc14fe86bc9fadb2f5f34efb421d246edb240a18d2a7828d2edc041d79996"
+    },
+    {
+      "path": "static/fonts/lora-latin.woff2",
+      "kind": "source",
+      "sha256": "ddb8c66035104e233fc024669183aad3738b6daa16deee2ebb1241bd0f98ace1"
+    },
+    {
+      "path": "static/fonts/nunito-italic-latin.woff2",
+      "kind": "source",
+      "sha256": "983e9c4b4a8f3bb81190009facbccbe5ecf9f55a758ae95c4759a00f715312d1"
+    },
+    {
+      "path": "static/fonts/nunito-latin.woff2",
+      "kind": "source",
+      "sha256": "ba344451eab25b217a165363b1982048a5e5830a0daf36577973955a04cac793"
+    },
+    {
+      "path": "static/fonts/princess-sofia-latin.woff2",
+      "kind": "source",
+      "sha256": "cd1cd5c7f9c5835bfc8b59a8717965d2527ab1b71d4b0678f00d9ef8617c755a"
+    },
+    {
+      "path": "static/gameroom.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "869cf8ab19238fbb1e5ee00127a9254d283a58391ead9959b2bebae908007ccb"
+    },
+    {
+      "path": "static/hub.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "44e467fc1a093c6a0bc8db7f5e4dcf4c7d3637ad7249ea5996256fc274885628"
+    },
+    {
+      "path": "static/index.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ac8a9d08ebc2dff79c51a21c53a8daeef50f50dbfa2fae734ff02de34c7080c9"
+    },
+    {
+      "path": "static/js/app.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f00bccadb05f114c55f7602987bb9628f17a55310dc26b709fc1b8171962eec9"
+    },
+    {
+      "path": "static/js/avatar-lab.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "425e28168849058fc9fb81b7c4a5cccaf9a0677f8ffddcc61b886aa7614b24e4"
+    },
+    {
+      "path": "static/js/canvas.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "30f85002c3848c22e7713223ec08567e34b0ea000fddb3a6d0b98767854298ab"
+    },
+    {
+      "path": "static/js/chat.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8192228494b00d2a8e6ab2e2da0fb6ab35124ef5e64bec485e565bc41067880f"
+    },
+    {
+      "path": "static/js/coloring.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2e0eb9f17e7d884adc12595b0bc9985766da623be967a2353ba864a23a23f615"
+    },
+    {
+      "path": "static/js/connector-health.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c050d054c0cd612ddeec1396f20754acdbdb18991a42eda180a7f063c182113b"
+    },
+    {
+      "path": "static/js/diagnostics.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fc4c603e1ad459c19fead1b6ce10cdead9cd5c472fcaba3efdaf3511f0b13c70"
+    },
+    {
+      "path": "static/js/emoji.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d5e1e402dfec97fceacb0fcfb2ff3e6797af73d6267c1890a9d71e4ce70529e7"
+    },
+    {
+      "path": "static/js/face-panel.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8dd92fbee83281590090554fe952ac64e33bd249680425235068c832b1f57b74"
+    },
+    {
+      "path": "static/js/gameroom.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e4bf6638299b928c731285ac4d76a9cbb60a8af4afb5754dc59144d784cac4ed"
+    },
+    {
+      "path": "static/js/hub.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c47557724e89e45be5d1f01c4cef15ac3a8579ac856a3d7651f3ce9a4ac9d6d7"
+    },
+    {
+      "path": "static/js/markdown.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8d4cd63289e2100f876b4b83f0bab958ca64097c45536725b9521f13c10ecc43"
+    },
+    {
+      "path": "static/js/pack-sky.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "87fcb75fa8c4f455266513c2e99ed22292e294040d727caaf3125e03f268e6f2"
+    },
+    {
+      "path": "static/js/sanctuary-viewer.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2881c044e4181786b3b084614af0ee30070b1875c3f782b83b0c1953486d2f1f"
+    },
+    {
+      "path": "static/js/settings.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "625c3a54e61e3490ba335e1bb1cbf975cbd1ac37addb3f4eabac51fb742309b0"
+    },
+    {
+      "path": "static/js/sidebar.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "97c58ad9474434d020e782f50c032f42db57649b68d19588635ce98219c3ebcc"
+    },
+    {
+      "path": "static/js/sticker-room.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8bb3dd168bde76e6857dca577b7059327be8328dee2c772e9e949d166f1554ae"
+    },
+    {
+      "path": "static/js/story-state.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7f4cd6201dc7d9b7ad382c53ea3628b16e6b0521d3ab22dbc5488933874108de"
+    },
+    {
+      "path": "static/js/theme-boot.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8855e2b8ad21fd1ec6d0c40fbcef95183c4fa98b057590b94ac92eb1298489aa"
+    },
+    {
+      "path": "static/js/utils.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3fccca4b30bee38c67d74ce4229a81ee78cd72fc6ddaf1ec22db51dad2980dea"
+    },
+    {
+      "path": "static/js/vendor/d3-dispatch.min.js",
+      "kind": "source",
+      "sha256": "94b3bbdb6b98dc1325a15762b051013e8253999b0e0436b27d1da17b952ba0af"
+    },
+    {
+      "path": "static/js/vendor/d3-force.min.js",
+      "kind": "source",
+      "sha256": "1e07b473241328795d5ea9ad479a7bbabd765012fa2ef95633c83b69868dff6b"
+    },
+    {
+      "path": "static/js/vendor/d3-quadtree.min.js",
+      "kind": "source",
+      "sha256": "57e2ad12824ed82893ba447523f2a2fb9beeb9222aafb2c778a9f5b313348b0e"
+    },
+    {
+      "path": "static/js/vendor/d3-timer.min.js",
+      "kind": "source",
+      "sha256": "911ceda305f014b6b53ca68d5c896a9a387da120cfd56a421a2c60cca2fc9b36"
+    },
+    {
+      "path": "static/js/voice-orb.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "30ed16ba1295ca9865813564504fbc597e671a0abd79b21c97fc1ea02e9b4985"
+    },
+    {
+      "path": "static/js/voice.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "59df5a09a900be9d7b8f5fe099a9bd255600e71ab83dc65c8d147f5a6225e020"
+    },
+    {
+      "path": "static/js/websocket.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3d0076e1a2b029d32ba5f73525274ab2013ff21e78559502950c014c8d032b1b"
+    },
+    {
+      "path": "static/js/world-feed-dms.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "777e8a90606b6ddb43c6b8691cdaa3416f047fa633b2aae34676f257028c3be2"
+    },
+    {
+      "path": "static/js/world-feed-social.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "354f6e59ec09ea1a604e3ed2b20e88f34d001c732af4ac29162012b6a784a42b"
+    },
+    {
+      "path": "static/js/world-feed.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c04ede01f1091690806c065bfe2c41db9d68dc6d10dd990ab5d5e6250bd7748f"
+    },
+    {
+      "path": "static/manifest.json",
+      "kind": "source",
+      "sha256": "6753b31093eb38b2e834eff8f40bf15e150c8beb848fb59e0eeccc4b8f7a6751"
+    },
+    {
+      "path": "static/reader.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0a3bb67cfeeecbd4b10c70788c941783acffb6da695e93f4442c084ef1e88cb4"
+    },
+    {
+      "path": "static/settings.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e7bfd8f29dd214ef364c1630d94f924b5b79d40782de365e95cacfeb5ef8e1c5"
+    },
+    {
+      "path": "static/sticker-book.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "77daa043a99c2c7e38c5463e5a9e74744e729c33bcbb2a2c6246ad878f627a5a"
+    },
+    {
+      "path": "static/sw.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5167861e8c60effe8909e6be038dab13aba9bcd05e075e9584116d2e4998b487"
+    },
+    {
+      "path": "static/vendor/elevenlabs-client-1.14.1.iife.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7448f1374ef634d5e6617c3a331ef82e3f48de39673a6b47aeb158891800dc3c"
+    },
+    {
+      "path": "static/vendor/elevenlabs-client.LICENSE",
+      "kind": "source",
+      "sha256": "0bfed2a2aa8d106bdb144f55416e193450fbc1e1b3257e3852bc64418069de5a"
+    },
+    {
+      "path": "static/vendor/mesh-avatar/LICENSE",
+      "kind": "source",
+      "sha256": "82fcbdb899fbe304578edae267d76426776fd6dc4a06c284e60e1b5d0f61d7f5"
+    },
+    {
+      "path": "static/vendor/mesh-avatar/standalone.js",
+      "kind": "source",
+      "sha256": "cf6ffa383638d15666d5451ea6e9acb4ab8a12b288d2ca767c54eb5f98a8b356"
+    },
+    {
+      "path": "static/world-feed.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b20021921dc50a3d877fa3d5b08017fdb41ff05ab305949baf84a396924321aa"
+    },
+    {
+      "path": "static/wrist.html",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cce330055c88d2792e47664b964562094bca86aa7818b957ea46eae919b7f231"
+    },
+    {
+      "path": "terminal/README.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b981e0074589845cf03e64296c2e9849717d150210dc270f000d61c794dbcd2b"
+    },
+    {
+      "path": "terminal/claude-lean.cmd",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fe6dbed9f6419c4c7adeec68558e2e0b2d22d726b8d3cc1a8c5eeebacea845ab"
+    },
+    {
+      "path": "terminal/claude-lean.sh",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "94fb5a9dc3fe6ba6ed75e1e09e6a6ff4d7a67c19f80e14cc7e9b05c6a8111d47"
+    },
+    {
+      "path": "terminal/lean_config.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ba17e6f8056d924383b5d00266db3042f3010ce12689161c2f695df868426671"
+    },
+    {
+      "path": "tests/README.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "dce276de836d5bcfd25dd2478576d018777077ff68cae2388a51ca8a4ab950f9"
+    },
+    {
+      "path": "tests/conftest.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6c000e1ca18899fde06fbd7ea4a83b4604bb75d1161e0881014647826afd0e69"
+    },
+    {
+      "path": "tests/fixtures/discover_eval.json",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f3d60658338f6fa938d401c4011a0076497c866c7276fd63fca30ea25541913d"
+    },
+    {
+      "path": "tests/fixtures/gateway-worker/mcp-worker.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7201eb1262fde1c454764a945fb14eaa787c0a28e3d97b0013d6607c21244b94"
+    },
+    {
+      "path": "tests/fixtures/gateway-worker/package.json",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d157cdfd4b19e7e40dc21ce808972c756a175b17a811ed9c61f0ac6f78b08145"
+    },
+    {
+      "path": "tests/fixtures/gateway-worker/tool-specs.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "186f3e83b8104c78af50f0057bf038045a4c9c232fb5a0dadfc8f1c4a0937686"
+    },
+    {
+      "path": "tests/test_agent_sdk_strict_mcp.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "faa12daae68fddaf6d23807ea987cf294f94271fd1682269d48347ef353cfde2"
+    },
+    {
+      "path": "tests/test_anam_context_queries.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "669fbd665308237d5684c91b551c93c191700a139ff11be75494d619285d6f25"
+    },
+    {
+      "path": "tests/test_anam_restart_receipt.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "25b3906bc027986276a21a604d588340f6b54852bf604a7626bf801ee194454b"
+    },
+    {
+      "path": "tests/test_anam_tool_gateway.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c6fe6b4e123c422dad2cc4b52d2ab667cb8ca3b6b9c7685c83c19b85bd212345"
+    },
+    {
+      "path": "tests/test_archive_chunks.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "48d58742fd4f3478a8ee7c63dbc545a557d12705f574986809fe70de2336c489"
+    },
+    {
+      "path": "tests/test_attachment_history_replay.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9613c7b701df6fcbda16edc6aa5f3b34bc09e13360d5177dce25eca3db1ca4b3"
+    },
+    {
+      "path": "tests/test_attachment_ui_resilience.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2c8a2c7f2d77de8363fd48d08e65282f483f566d18dd6cb211c8886a4019c939"
+    },
+    {
+      "path": "tests/test_auth_cache.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "08bfa4c3b1a6ab2eff5a14bc68e91d2f8a42567264ae642c2d25f8cdfd084591"
+    },
+    {
+      "path": "tests/test_auth_callback_url.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4d2f25bdb37a49f93cd7a80c154c3fa6f3600ba4289b57804292dde66453c3ab"
+    },
+    {
+      "path": "tests/test_autofeed_tweets.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0b2255ce31ae5806eda9e0def982f2abd27cf62d0925ce96b9abe22d32172dfd"
+    },
+    {
+      "path": "tests/test_autonomous_turn.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "11484ec3940046b1942f3f4fb01456834af6e80f61023493ad7d68d5bb39ddc7"
+    },
+    {
+      "path": "tests/test_autowake_completion.py",
+      "kind": "source",
+      "sha256": "9d58bd0a0bf449754ad3f6b4f1a531cdef556de91ae3e341f9295dd6621e4677"
+    },
+    {
+      "path": "tests/test_autowake_daily_threads.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2adcf4271d2375884d27246873e738c3b1d456417f2f702ba83b0967230064d0"
+    },
+    {
+      "path": "tests/test_autowake_schedule_provider.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "68f6dc76c14f7e63667063291644dc413f8998fbe9ab9bad87993aec9ba42dbd"
+    },
+    {
+      "path": "tests/test_autowake_startup_catchup.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5d7b6618b4b0c66ad682f7c6dfca16045b987b341bc5e11c6ccb3aa0863a6b9a"
+    },
+    {
+      "path": "tests/test_avatar_assets.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d0338f1c82740785756f8bbd8f86963b46bbaf0ebced9fc3b7426edab7306c0d"
+    },
+    {
+      "path": "tests/test_background_generation.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2dc8354963eec8ec99b843a257fb9868f3c102bbad585e73141356a4192c2831"
+    },
+    {
+      "path": "tests/test_background_projects.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c47e41a36ef33acc91c57fc27a2648c2949059bbb21725e5ef0210ff2e5f0a72"
+    },
+    {
+      "path": "tests/test_backup_alarm.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0d97136ee622a4bf692657cd1bd04ccc18b9236b9c23208f7754400cdb09b1a9"
+    },
+    {
+      "path": "tests/test_banner_self_context.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a04e71256ac76761b51917c2467803cd7bc09eec885afd8ca35301d884ba61e5"
+    },
+    {
+      "path": "tests/test_bonded_roster.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ce03fa682af0a1c19d13f4840615e578779dc1a8fa79254bf7d3b2e19e3cd2d2"
+    },
+    {
+      "path": "tests/test_burrow.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "df78699c5257f7ce7e93e1130114af831cb1670cddf7fd97af8c7610b3a599d5"
+    },
+    {
+      "path": "tests/test_burrow_carry.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d2b706eace0cd8ecd3f00a73dc31cebaea480101e758d69e9f7882a8a3182543"
+    },
+    {
+      "path": "tests/test_busy_delivery.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b62100c4543a8255d95acdbe6674f8ec230af5e687ba115aec0ee6cbae40c55d"
+    },
+    {
+      "path": "tests/test_calendar_within_trigger.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "86db30aa116d663cf4e46088ee90aa2043b844d827944b67f1ed4ab4453ef292"
+    },
+    {
+      "path": "tests/test_call_presence_registry.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a77ca9198d932289336fcfebc99d02addd0006d99abdf0f1b0f07cec443c2e72"
+    },
+    {
+      "path": "tests/test_canvas_api.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "18c6f070ed24bdba22c58d9324b87a1a6888b81ea7f2279e001953be1dea326f"
+    },
+    {
+      "path": "tests/test_canvas_store.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2772645b496b3ed4f9ab779d1a56ac41facf589de09787ca1d559733868db06a"
+    },
+    {
+      "path": "tests/test_capacity_read_unlogged.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "09fd916c5c94235f6220f7b4cf57bbdbb0434ad267dae3bf260880593f76f68e"
+    },
+    {
+      "path": "tests/test_care_signal_meds_recheck.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9c80144e155d9b6c3f1285cc4f4d3242e786beba5b3222a4234b4b11ea653056"
+    },
+    {
+      "path": "tests/test_cc_mcp_oauth.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4b30299b5f20e30fadada607ac6add098bba18c9671905e8ea8ec4851addbe7b"
+    },
+    {
+      "path": "tests/test_chat_flow_helpers.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cc89f5d926c750c6db1cb3472de81c7805245ee1c7ceb3b32c3f16cd0d477555"
+    },
+    {
+      "path": "tests/test_chat_http_session_state.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "597dee7d3fc3a940de3e947ef41aaea9bd44590ea68a8cbeeecbae79f88fbd0b"
+    },
+    {
+      "path": "tests/test_chat_reading_browser.cjs",
+      "kind": "source",
+      "sha256": "2099dde41263cadf0f4b484adf33e2cf86271757ecc8ba2bc643d2b37c70490b"
+    },
+    {
+      "path": "tests/test_chat_session_ops.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a0f93644784c2c336fa24148905b53828a297fc3f61965215f640869ea674150"
+    },
+    {
+      "path": "tests/test_chat_turn_finalize.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "230ddecdf060373fb61ee611cdcc45e2a1216f92dce973a92cda5106ddf509d3"
+    },
+    {
+      "path": "tests/test_chat_turn_prep.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "eef9e76e893042c0908a14419ece56f005d29d638df96d4bc5e8bd074f1f51b3"
+    },
+    {
+      "path": "tests/test_chatgpt_actions.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0592131c177007bb162aae7c279213ac1cbc27e292f6d8008b0cc11331103140"
+    },
+    {
+      "path": "tests/test_chatgpt_bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "80c27d39ad258e055a7b61e1893292a565e4a0911f1b5ebd186ff46392fb8856"
+    },
+    {
+      "path": "tests/test_claude_ai_connectors.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "18d611ac91bef8af94ff5f9549fd6caf4a02d7691c7d8c59dcf3e8b228f7fda7"
+    },
+    {
+      "path": "tests/test_claude_model_lanes.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8bf0d93de3b8ac660de3b7861c2714d566d102d89f8a082d1385262a0c4b7724"
+    },
+    {
+      "path": "tests/test_claude_subprocess_interrupt.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d778279ffe5144aec736bb0f4ff2b550d9308b21e018cb4a71ea90a82d238df7"
+    },
+    {
+      "path": "tests/test_cli_errors.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "de0e9ca8b8c55c2bb3c359a0155b2c80e3089ba6083264fe3b61a3ee89dd3b34"
+    },
+    {
+      "path": "tests/test_cli_mcp_config.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "548924082418595147e68a991298eb19a6b2bbbefdf686b1bcd516bba9e6669d"
+    },
+    {
+      "path": "tests/test_cloud_display_cache.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "00178a8374a092507c8c8b070811bd89a5f1142a449136ed06c49431c0d88625"
+    },
+    {
+      "path": "tests/test_codex_app_server.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6e6ef299a8b7bc179d4709c87d4acc97c952d52fb26cbab2f8547941a81c8754"
+    },
+    {
+      "path": "tests/test_codex_launcher.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bd8492638d5fbc57bd69d8739cf048be0cec517de2c2265c057ade4a1fb655b6"
+    },
+    {
+      "path": "tests/test_codex_model_validation.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1083491837c11dab03e9ebdbff5aac2fd68889fc2577c3dfd521d9281fc5cf0b"
+    },
+    {
+      "path": "tests/test_codex_schedule_fallback.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "eaba45ebd1ebc5e835ec80542640bc49b596015a5e440f3562e555a98a74d038"
+    },
+    {
+      "path": "tests/test_codex_subprocess.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f69b72779b35388d630c6fef843e9edbd9f3509d0f615b6559ba71bdcda076e0"
+    },
+    {
+      "path": "tests/test_cold_replay_speakers.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "90a30c80e9e885e4a81d89f275d2632eab720ccc08eacb0afe119ce0c2e0694d"
+    },
+    {
+      "path": "tests/test_coloring_drawer.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7229d3ce8a07ebfaa7689f7c0f95a12239ee3608a48721c01dc3e847e4f2773d"
+    },
+    {
+      "path": "tests/test_comfort_doors.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b93c02f49b36fa249b4c77b4d9590cb51cd5ab191d8a7513c88d6186fd609264"
+    },
+    {
+      "path": "tests/test_compact_tool_metadata.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "48a6a1f0f4207b06b8a6d105fab53c0b53ac9289d93b012915a360e9b69c7c9c"
+    },
+    {
+      "path": "tests/test_compaction_hygiene.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f8684e67f06408f6f9a810cd61915b0ca2b5eabfe68339a5090919984a74c42b"
+    },
+    {
+      "path": "tests/test_composer_shelf.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ab579358855429f493479f5035cbed431dcc769defd2cbcc5e32550ad4484c0a"
+    },
+    {
+      "path": "tests/test_computer_tools.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f20c2a9de4f9eb4e402c7ed6da2e2101e93e879a0bdf234df4ba26fa288c600b"
+    },
+    {
+      "path": "tests/test_config_runtime_validation.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "03c9ec477290bd6f82d11307bbdbb04120ebf99d0b8e5440e587a392cf3d6d2c"
+    },
+    {
+      "path": "tests/test_config_security_defaults.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4b4584fce5c524043380521e5ba9a0984b599e5f3e917c84a0a9f240e04e309d"
+    },
+    {
+      "path": "tests/test_connection_registry.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1d864c6cbcd6a5fbaef081c2c7c6d799f6beea160fd04487a8a13a760b466543"
+    },
+    {
+      "path": "tests/test_context_ledger.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fe642c9830e51e743a4a7232f6379db29df81f2fa3bf541e46caba5d63e67c8c"
+    },
+    {
+      "path": "tests/test_conversation_archive.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "da87650daf0fab11f2da7140a666f4a3b95c30225031313471d169c970220061"
+    },
+    {
+      "path": "tests/test_conversation_folders.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6c9966cdfd4832291ad65361f85f2f915dfadd2808b26d765a0ed4bbf9c69772"
+    },
+    {
+      "path": "tests/test_council_tidies.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6f28b3cc47c4cb78f3f82077698f3dce58368693d72b67bc7379a35858cb216b"
+    },
+    {
+      "path": "tests/test_cross_conversation_memory.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e44bbe41d92350e39645cc61cffc7a982a848f5e41260c1eb747d7daa78c17f0"
+    },
+    {
+      "path": "tests/test_custom_emoji_reactions.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "731a6813f5985c336cfedfec50345a3ccb54166b3beed91693fa0bf7da014343"
+    },
+    {
+      "path": "tests/test_daily_thread_doors.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cb8fda5330ddd3ba53fa5bd1bfa9b46747d4c63f872c7a261d6ad0b6ba9a1135"
+    },
+    {
+      "path": "tests/test_db_backup.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "341b9dcc7d9299a220f6c60307371ecd43d235d4a5f417d340cba25a7602c882"
+    },
+    {
+      "path": "tests/test_db_pool.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "da548c407894e598e2c02417224b032bb8c0e13c53ac24d1188bb2ccad3cef8f"
+    },
+    {
+      "path": "tests/test_deep_memory.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4ee400ba2cfc3e3b941ebcd96468c935b228fbfdc1627f2d2c83a2f2dfbd1a07"
+    },
+    {
+      "path": "tests/test_disabled_tool_patterns.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8ab97a171e7b702d921b85c48153cd04b45672560caa89cab97333a21dace486"
+    },
+    {
+      "path": "tests/test_discord_cloud_migration.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "09e1356db7af0fdbdefe07037052a507c2ef576441969746c3ebc488080106cd"
+    },
+    {
+      "path": "tests/test_discord_live_map.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2875d1a25fc912135d8fe93569e87f62432c4e42a246aaa364fb918a6f4a5cf4"
+    },
+    {
+      "path": "tests/test_discord_mention_images.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2e56224b045d804861e578ff3eb243639e788165baf67957b681219850fa9e70"
+    },
+    {
+      "path": "tests/test_discord_mentions_bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fb414b9bed3dd74078f4638907a8ba5a8bd057c371b7f2bc2d11bb5e7441c8e2"
+    },
+    {
+      "path": "tests/test_discord_post_text.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1d370bf71f2dbaf945723efe67b59b6ced56e42aa0439a19cb0e5d5628d2d8c0"
+    },
+    {
+      "path": "tests/test_discord_presence.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b842d7588a6514bc294360123b2d167ee04aeb1c4f7789c99e73fee8c4698eff"
+    },
+    {
+      "path": "tests/test_discord_split.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "337d0f5e23a6864802a59e84ca7d40e56f96fa351af846cddbe87c85fd009a57"
+    },
+    {
+      "path": "tests/test_discover_drawer_rule.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bfdf8f8a50801d32747e43234ca747b1b28a3b367d0225ca02018cf9d662f89e"
+    },
+    {
+      "path": "tests/test_document_attachment_helpers.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "dca3829274bea83ee03247b160bf472d6c5297ea5d2d2aa76f97e259d0835947"
+    },
+    {
+      "path": "tests/test_drawer_break_ui.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b7d3475cbdb63f0c0ebd62865045ce432fe4f08b24d4bf30d16b3259392300f7"
+    },
+    {
+      "path": "tests/test_empty_greeting.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "01a0b9f9b6b2268557ce1ae5ab0499edc1dd999b4cb9d7dc0b212493f31d9116"
+    },
+    {
+      "path": "tests/test_film_door.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2d8f4089378dbc9215b153d083bdb87541d6e94994db6e5b1b236956b557e922"
+    },
+    {
+      "path": "tests/test_filtered_vector_cache.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bfd7ac5e6649fd423d6f51a1eb26ca99b10e8cb4467b2aebdc04f51128e88b04"
+    },
+    {
+      "path": "tests/test_frontend_loading.mjs",
+      "kind": "source",
+      "sha256": "7b8a3dc82b56493de692fdfd503a85aa6d2fd47bd74c79949cc548160f53a874"
+    },
+    {
+      "path": "tests/test_gateway_worker.mjs",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e3295e8172ae1b4dab13e18bb29357cbd8bf91563e36dc8ea98fba27eb00adf7"
+    },
+    {
+      "path": "tests/test_github_handoff_loader.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7eac3d93f78197578c1fb7a2828558df60efd4ed89420a3b351a340aa5b352a4"
+    },
+    {
+      "path": "tests/test_glyph_slots.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e5e54e1fa28cca5179c498c6a64a04275ad7d215757fd789f5207b07754c4165"
+    },
+    {
+      "path": "tests/test_head_tail_excerpts.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "04722b4d846195c1dc98c5b361092aadd6c9e22db2a5c16cf58cf69d4caaf54e"
+    },
+    {
+      "path": "tests/test_health_failsoft.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "62548b4fc8ae9a38616e78f760b19f206e506940ad20eedf14f46366ff424379"
+    },
+    {
+      "path": "tests/test_hearth_author.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "726af5b471b3bb13ec7f55f251b4dccce49a26598de258e69c7f2b394818697a"
+    },
+    {
+      "path": "tests/test_hearth_peek.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "85501239e6013e5cf6467b065b2710520177ddc65a2185f49cc4f7eaf7c4d673"
+    },
+    {
+      "path": "tests/test_hermes_skill_runtime.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fe31b6ae79b8ffb78ebafa9ccda67638f7f5543edf1967166400d2b810752597"
+    },
+    {
+      "path": "tests/test_hook_timeouts.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "81426fac578ec516a6554b04f4ae9ad303ad84217889773b010c9068192ab81d"
+    },
+    {
+      "path": "tests/test_house_snapshot.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "88d82140138b200cb41e7bffae702543691d211c349482288dc3f053a60a61e4"
+    },
+    {
+      "path": "tests/test_house_tongue_voice.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3959b17fefea6bb070723787cbbb35bc3e9efb48c5741214fc4812cd769bd153"
+    },
+    {
+      "path": "tests/test_hover_gate.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "78323999af95e4d064c6b4c8cd5ae8f9d16bbd787abba96c97cfc66477133cb3"
+    },
+    {
+      "path": "tests/test_hub_bond_graph.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "03faa1a5cb56606f978880c81deab6b58dffdc627c03617935e479e0978106f4"
+    },
+    {
+      "path": "tests/test_hub_constellation.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d46665d3a187e52189b9f02c55babb34c572518dfd3a5c85cae752e1ae203a2a"
+    },
+    {
+      "path": "tests/test_hub_context_card.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "65541a80894c3d7f6fc912b6582ebba3ade1736d832a66e53e5a813f4ddddae4"
+    },
+    {
+      "path": "tests/test_hub_helpers.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d933b098cb5faa419516b3e8ca29131adcb001fe81744f02f5c3f1533c4938b4"
+    },
+    {
+      "path": "tests/test_hub_orb.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "11ade41af92fb2f39b737fb842e31b7ca97536f27207a4767ece1ed71deb7413"
+    },
+    {
+      "path": "tests/test_hub_update_broadcast.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d2e427613719df5d9f565edaf3b616217033525bc53df02af795973904999aa1"
+    },
+    {
+      "path": "tests/test_hub_wrist_quiet.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2ae6b1002dacb9d5e44baca953b539ef5e02cc5584c8f5f87c18a9aa64ef69fe"
+    },
+    {
+      "path": "tests/test_hume_prosody.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a5afeffe53e9a6c0ca477bea78c7981f569f5f3cf44e3bb1a75aa1767d76812c"
+    },
+    {
+      "path": "tests/test_image_security.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "18cf1641ea8bf9e7290a4e2ace9e07f620fd5e9103338526e0bb78bd5c1a4aec"
+    },
+    {
+      "path": "tests/test_image_upload.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b94ef2bc04c2fd5f661486542e46768e40fa9e81b3c0629e9398e277b7f5b38a"
+    },
+    {
+      "path": "tests/test_inbound_voice.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6eeef1509ac3aee502b2da14e8631e1ee636167db372359af4d912096951ff25"
+    },
+    {
+      "path": "tests/test_integration_owner.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "74152c9b41d8232bbaebfe5a6f98d80b754424538a94e389c7d28590b10500e5"
+    },
+    {
+      "path": "tests/test_interest_scout.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0166c2a0ee3a0816fff38476ddfe65605c5bf8697e408b3bb5dd2acffdef44d2"
+    },
+    {
+      "path": "tests/test_jev_adapter.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6cb2e57bcbae284b43595d66cb993143e4560d53ca13ccbbd2f0a4f5116ed098"
+    },
+    {
+      "path": "tests/test_leading_glitch_strip.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "98cdb83427bd52b9419b2024216bcfb205a92b985908a3d7d8a643cc422c0f02"
+    },
+    {
+      "path": "tests/test_limbic_bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4c4cd78fbb55b749d478ce3657ae1d814469f6dea45026d4737e62e4c5bedb42"
+    },
+    {
+      "path": "tests/test_limbic_self_perception.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5d35e9658ca713b9edc8b537b39523ab103aaa93eba00859dda04342382dda33"
+    },
+    {
+      "path": "tests/test_live_message_injection.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1be6449b0c5b1ff6537027601859318ac3f2a701726350a4b018f0d32eedadd9"
+    },
+    {
+      "path": "tests/test_live_tidies.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bd182427f7d11985002850dd68b70e899438adb1d2c970f9c06841d47e32cb73"
+    },
+    {
+      "path": "tests/test_log_redaction.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "19d170cb7be3c173d5ea7d38683d83f2b9e50f9fa52c75d1bf11248fbecff731"
+    },
+    {
+      "path": "tests/test_manage_schedule_tool.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a0603c78deb5653781839c2808a775bf2d13059ab7aab2cd5c768c2b68f29b5a"
+    },
+    {
+      "path": "tests/test_mcp_bridge_redact_url.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "484691a98b5fd1b67e0470dcb825c26751f542bcd47a63e42e5a43e6b8b10cf3"
+    },
+    {
+      "path": "tests/test_mcp_bridge_resilience.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6cb0d5c9d9a66f59ca240fbdf4c5fdb689198596786bb36d863b0a740bb3541e"
+    },
+    {
+      "path": "tests/test_mcp_circuit_breaker.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "69e5cab6e85c8a409ff391d5afc916feaa1befa7156011961e192bde1f3f2960"
+    },
+    {
+      "path": "tests/test_mcp_long_read.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "dc5439b4f26607d47d16f6c162c4e934969e233bd13c3bbcf5a208190e14f40e"
+    },
+    {
+      "path": "tests/test_mcp_status_capture.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8e8b803587c853e170e7101f30fd17e0c357b0e2683b703fa6590c67fe42e4bc"
+    },
+    {
+      "path": "tests/test_mcp_tool_pagination.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2cf20e4392b5d4717a6a50a531bfabba37d17d7c4d74bb565ca989d5ec9a8acc"
+    },
+    {
+      "path": "tests/test_media_tidy.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7faa9b7eb5b6b7c59ee1b46d054d302a97cc6689f39a8601348cf323c180c0d2"
+    },
+    {
+      "path": "tests/test_meds_given_time.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f0cfb26ee71d8e37a21f5b7ffdf093bf41f947c8b71e429ea866d63cc9943a08"
+    },
+    {
+      "path": "tests/test_memory_lab.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d115faac7aa224c3579e132d4b4892bc95de715947d69194be65686ae429a985"
+    },
+    {
+      "path": "tests/test_memory_nudges.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a018a2059ab9798ac68a267e1d59c654881780fb3098eb56917e23a1a2e48ce6"
+    },
+    {
+      "path": "tests/test_model_farewells.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0dfdde9bedef82157d4324f80d1262c5510254640bf881034af3e0b1c21a8d01"
+    },
+    {
+      "path": "tests/test_model_line.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "29d9f31d179cc6a6b96784240e123b6b74f758583b01717ac8e06fc9ca166d3c"
+    },
+    {
+      "path": "tests/test_nightly_consolidation_schedule.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d89c2e76a07f52a3766d8a751a1113cede4619db3fc06f6588f25c93bc9f0958"
+    },
+    {
+      "path": "tests/test_openrouter_tooling.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6b9d4736df64fc9f194d82c93eca300c943e1aec9b4c96c3c78bdcb2b89baf0e"
+    },
+    {
+      "path": "tests/test_operational_health.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9c0aac1a71103e96518decee7f2f48d0ada0ef8384cd3e8666b84db9463de21a"
+    },
+    {
+      "path": "tests/test_orb_feeling_log.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4b070f44873b5f19a5cf2f301bf4de4db03fecfadabb7fa60451d2ba3be1740e"
+    },
+    {
+      "path": "tests/test_orb_tag.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "21b58a006b4c7337525a921e2a2ddc96a134cbb8b660698c33b7289ea6a2dca7"
+    },
+    {
+      "path": "tests/test_own_hour_slip_in.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "394a05dfbdd5f0cf77d9e4a9bbf96ec21585b4747e291ebef659ddbb7b933483"
+    },
+    {
+      "path": "tests/test_owned_process.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "99b7dd84bac52379295e7061450af3aa39b8cd9c8ed6f81878f95ff0bed08d9f"
+    },
+    {
+      "path": "tests/test_owner_activity_deferral.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "799ef65decebcbfc74815efa411997d5386eb83c174067b7b913a60ef5c3049d"
+    },
+    {
+      "path": "tests/test_owner_quiet_clock.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6647d34dac36dc7ac755b1691a4f085d0f57782aa96940c43deabc18e79fb512"
+    },
+    {
+      "path": "tests/test_pack_audio_stale.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ef4d9af8cb53a7de5a7d51ef3bba576e0825b9cb0515868ad100d95868d622a8"
+    },
+    {
+      "path": "tests/test_pack_council.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "29fa21c5e9fb5ab3e789e5a8941da76be6e492267c80474f1320ad80aedddf68"
+    },
+    {
+      "path": "tests/test_pack_crosstalk.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a4d75be34f7f4eac4aa59dd7ec6e8f89cda49f0f354756fd2660d5301f1e523e"
+    },
+    {
+      "path": "tests/test_pack_night_discord.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "650dcdc9b9a35ec775a7f622f83aa0dbdedec6015722c848c5e500a53ea1bbeb"
+    },
+    {
+      "path": "tests/test_pack_sms.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9bad45a45cb50ec92a5cac161c528890d0a9bd36fb9e95017082c37638904d9d"
+    },
+    {
+      "path": "tests/test_package_metadata.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "95383b9e6312b99f389c6fd6c1c04e6c37c5e44d12b1bd9bec898ea2a79b233c"
+    },
+    {
+      "path": "tests/test_participant_integrity.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "955f16615e0a6be867fca6d005a34239416eea5d004cd071067f6d64e696c2d9"
+    },
+    {
+      "path": "tests/test_personal_state.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "01e7366ae14512a6f9bae603ea6fd1f27f910797fc2a8105b4bd6b361c4769b2"
+    },
+    {
+      "path": "tests/test_photo_reference_transport.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c821061e58f122a924cd99a03000b6408e1f411daf77197e36400e9da5566784"
+    },
+    {
+      "path": "tests/test_picture_shelf.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b4fae506f090e98bb1900e26becb4f353b6e7198ede965193104b7d7ce595cc8"
+    },
+    {
+      "path": "tests/test_pinned_never_archived.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "598263be1fa84da69dece0c97100eb9aeb0cfe7fa64a8d50013b8a8126956631"
+    },
+    {
+      "path": "tests/test_platform_idle_watchdog.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "af5b9c98588f92535f87c12897230da7afeaeb993ac4b1291b50e56856ddd15c"
+    },
+    {
+      "path": "tests/test_platform_inbound_security.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "702791f88a3e64d253009bf70a74f87d81868d63fab193bf165a0567748c5f1c"
+    },
+    {
+      "path": "tests/test_platform_outbound_artifacts.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7c3bd5e5a401839db8f8f513a6bec4ab04d97d16426e2f92a092ebef0d837397"
+    },
+    {
+      "path": "tests/test_platform_stream_cleanup.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d45a88efde651d014bf0340e198184a42e60d5d5139ea55b534efe08539e097b"
+    },
+    {
+      "path": "tests/test_preview_opening_action.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6478f58f716d83c788468bbc07eb14305b56d531d053a3f9e0fa51de7d2c343d"
+    },
+    {
+      "path": "tests/test_print_book.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d16a30e4b7542476e10874048643eecbc4bf89503f59d2d2c7a3fcccb5e45653"
+    },
+    {
+      "path": "tests/test_priority_turn_gate.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8748c178dff8681bf4207a12e8df6717d13c03997da53424d45b1a22bc4d6ca7"
+    },
+    {
+      "path": "tests/test_provider_router.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bc0e1c00f850ba7fb8c04fded11b998f20db3615bc9f81b2c38de20d6b22ea23"
+    },
+    {
+      "path": "tests/test_pty_file_bridge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "13ebb9db941d5c1fdeb5a4d8782c49a2eea2f28afa91ec6813dfac8c34611f2a"
+    },
+    {
+      "path": "tests/test_public_onboarding.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0b78f3e4e753e3b061f626ab6f1e91c199ca9240f22e36204276bc83ffd8534f"
+    },
+    {
+      "path": "tests/test_public_setup_defaults.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "30f97101760407f77db0a756ef6b617bd4da0f532e2f807078622a72f064c8ac"
+    },
+    {
+      "path": "tests/test_qualia_context.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a440fa25eea585ae93af562adf01588809f2be9cb2a9deb1526056236e5a3855"
+    },
+    {
+      "path": "tests/test_quiet_composer.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "83172446c199ff594e9abaf44d5bcd3088695130afa20337b65dd5ea6b7ec529"
+    },
+    {
+      "path": "tests/test_read_receipts.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9b76d9823907ba3c4094dffe7fd066156214205f86ef3f5db095cf00123a3a24"
+    },
+    {
+      "path": "tests/test_read_window.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "02cb1c000f7d70402814c0d08725cfb17cb2cf08c25f0865d13510c4804bfc77"
+    },
+    {
+      "path": "tests/test_reader_service.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "54db285dc89d2eeff9e2cd2ead2272fb7f5164a88315e3156758973c744dde4e"
+    },
+    {
+      "path": "tests/test_refresh_server_map.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4f40e8bf5bfdb5b867f018d302dc6f9cd1144a4bc07542b4ec65e81bf5da3636"
+    },
+    {
+      "path": "tests/test_resource_history.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fbe3bacae715416b7bf552cc4a3d45fcd006a44813297d3bb982443776853134"
+    },
+    {
+      "path": "tests/test_resource_history_sampling.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6ffb78555e2663050c3a4fdee0a672180618524e7333f27f45a0de43fd21d45c"
+    },
+    {
+      "path": "tests/test_review_fixes_api_core.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "48d38fbb0ef4c427cbf41803a1ee8a3c82e01ca141b589026f68b53c7626e274"
+    },
+    {
+      "path": "tests/test_room_crossfeed.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9c1cd3183b0fbcaa95107d1e02a839a136ea0838d8e7757492f72e540c20da7f"
+    },
+    {
+      "path": "tests/test_room_tap_allowlist.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f291f08a5dc3e5669bf7cae75ef523a2fc070be1c96492c11df48fb6cad71d20"
+    },
+    {
+      "path": "tests/test_room_tap_context_card.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c44a9a906a59362fee8c7f25b84dc9a0df5ca939b94a2cc05e18f9ae03ca2b9f"
+    },
+    {
+      "path": "tests/test_runtime_improvements.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1e696172a81fe115d8aa7ee8cadfe7dda3b3d1d0804ff292e6e4b3a1a48ed58e"
+    },
+    {
+      "path": "tests/test_safe_area.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "31cd2355ec32d9c4e419d9d079949b8fd67d56b8b0164b0ac97521b970ec7e3a"
+    },
+    {
+      "path": "tests/test_schedule_reload_keeps_jobs.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "daa8f0b1f2cc284c0fdfe1d9ef93762c8d5d8aaab4ea4ad0ba561cea7f28b8eb"
+    },
+    {
+      "path": "tests/test_schema_migrations.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "01751700e0d11553eed351d171875790279a309be738148f5ed7b222ede5cb1b"
+    },
+    {
+      "path": "tests/test_scribe_incremental_carry.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "08bbe6482996a9a35ede9efaa713add4c1128cecff1d15f9fe0e5f98d46e4e09"
+    },
+    {
+      "path": "tests/test_scribe_providers.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2b8e68750117e153e4b48469686306c818843b974974069e5661a7e32f0c00b5"
+    },
+    {
+      "path": "tests/test_sender_labels.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6fe953b0433f7107266f908bb5c8e7086eada0766f5167d6025c37b63d74bf69"
+    },
+    {
+      "path": "tests/test_session_hash_expiry.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c8a7b28bee7b3956753456b64f5a8d13d23a9119ecc30e6d711013d7ee0fd0ee"
+    },
+    {
+      "path": "tests/test_session_manager.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "369d25130bdb964c389094a6e0e73b1179518b0a1870b7c289d49212a5feb7b4"
+    },
+    {
+      "path": "tests/test_session_turn_scope.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2093e8ba240026dc61796a0990337b259c58e471b5cbbc985fbfb0675ccea105"
+    },
+    {
+      "path": "tests/test_settings_retire_drains.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "84c709dffbf25059cd6bdb0efc4031464c8017d42c4aedbe0fe7108f8252e2f2"
+    },
+    {
+      "path": "tests/test_settings_schedule_editor.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d18a4694d6161e9db9b4ab00b1742b69f372cdfe771d12d813244e28233124a6"
+    },
+    {
+      "path": "tests/test_shareable_export.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "75b20a8df9995b9bac029242dd6f98e0009065324663909ecd4099cab28236e6"
+    },
+    {
+      "path": "tests/test_shared_document_naming.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2e7c1a0b89788aad237545cb0d11008cba06d8a385a0479a857172c403050bdb"
+    },
+    {
+      "path": "tests/test_sidebar_pins_per_section.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e34eb82a5478fba3691bfa4cf4c6aa327516522e8c8154031b765cdb0d6c4be2"
+    },
+    {
+      "path": "tests/test_skill_catalog_dot_folders.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "afa53979af56aa84cd25781cbe34538d304b7a4b49a919d5ebe7d73cbe966fae"
+    },
+    {
+      "path": "tests/test_song_lyrics.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d07e7dca0079a782ba6ff669748b122dcd7bffc40beb69e499bb39de2a9196d8"
+    },
+    {
+      "path": "tests/test_song_names.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "609cdf7ff979a039b55a782c9f6475edf836282b19e684cc3cf959f8855aec2e"
+    },
+    {
+      "path": "tests/test_speech_engine_live.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4ce5cb4b2f7de4100265816ae06afc48000d85b1f19b98ea4761faa87950b533"
+    },
+    {
+      "path": "tests/test_stack_watchdog.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a9bc7307b93c508942121f2a09bb86b405952ac6040bb45c8e69d4b0ad2d0195"
+    },
+    {
+      "path": "tests/test_staleness.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "13efbf9f4ac2a18da47dd664160649eb947fd1fa93dbed64583c2c72862e650a"
+    },
+    {
+      "path": "tests/test_static_delivery.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "19a9f56c21378effec46889fbe7d0e3025fa04ac5b4977bfd7b8204ae2addf05"
+    },
+    {
+      "path": "tests/test_sticker_book.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0d064211cd3173207957ede8351fa0bfb7acaaaf5cbc9805f98a0d464a4edd30"
+    },
+    {
+      "path": "tests/test_sticker_cut.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f1cec26b4b9bab5c50d6dad051204737d83a92dc51b6774ba203de8120e13c0a"
+    },
+    {
+      "path": "tests/test_sticker_nudge.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d470addfc6ba7de818a90162d603721c47b8359a2037f3cfbf785cea1d42f95e"
+    },
+    {
+      "path": "tests/test_sticker_sheet.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "81fac2230ce33db3967946ed84a60926874776e79456bd8452ef71799d430649"
+    },
+    {
+      "path": "tests/test_sticker_shelf.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d8dc9e6416d5e27eb2b86b409efba150eebc4b673f9639b45bda0453c31ddef2"
+    },
+    {
+      "path": "tests/test_sticker_stars.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3a575b46f10602f63ea5fd38523bed2b177d26edb6f148f716f151dc1b6a98dd"
+    },
+    {
+      "path": "tests/test_sticker_words.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c0e144da3d013d16c4798f9d0ceea73d273cc760d3f5dbe834fef943f85f974c"
+    },
+    {
+      "path": "tests/test_story_state_write.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d487c84e799b1f382144ebe0e78fd18745d8835404350fcdf220f9c052e1f87c"
+    },
+    {
+      "path": "tests/test_studio_backdrops.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1723e0aa16e3cdc396577109b889d1f88ec4235c445af1a9f4b2b4ea053a5ee2"
+    },
+    {
+      "path": "tests/test_studio_beats.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6e8256b485a77f36868f0c8a571a7fe9a631155c0949ad50193fb2f93c629c09"
+    },
+    {
+      "path": "tests/test_studio_clawd.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "739a758a6ed6015b39cfddda099e6b6ebcd26dfc54c88f054dca99caacbda3cf"
+    },
+    {
+      "path": "tests/test_studio_depth.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b05d276c4c779e210031594853310bb84f542d191213083e8a4109841d8e4607"
+    },
+    {
+      "path": "tests/test_studio_dress.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "68ea6a72f01b7cc20e8a4ce3447bb8d170f93196b42a5c8e9edbfd71d30a3616"
+    },
+    {
+      "path": "tests/test_studio_figures.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7b6d58af052fe97e8299b7007db863abc8556ef97a6edf64efa0d50ec5292f61"
+    },
+    {
+      "path": "tests/test_studio_finish.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2223e0222bbf1021f3fc42f4eb6804ec6c31863d71582a6948138400d53429cf"
+    },
+    {
+      "path": "tests/test_studio_hands.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9de394cd9661d1ba3b678fb043c4990976ae64f4c5e36d6e203c7bcc89bab4f1"
+    },
+    {
+      "path": "tests/test_studio_ledger.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1cb2bfd9c575c34d0d858649aa5aa563656271c049e868b7f2133df2ef385126"
+    },
+    {
+      "path": "tests/test_studio_picture.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d8c245b6076701703d976b4db5c3b30f47a8db3981f71eace5200cd1a20ab180"
+    },
+    {
+      "path": "tests/test_studio_receipt.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9d6dfffcbc9c63a00cb250ffa0f9ad007bb9fbb89a806af67b4f044a333b675e"
+    },
+    {
+      "path": "tests/test_studio_sound.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "bcc185b0c79359d0c80b805fd624d1137c1ff70b86d7fb539b1ea0171d1a7148"
+    },
+    {
+      "path": "tests/test_studio_tidy.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fe931aab95bef55663cbee5699d78dcaab538b3dff55293c1963012e3bb16780"
+    },
+    {
+      "path": "tests/test_studio_vocabulary.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "05487870d6d4b1d4c5cddf581557078eda6c671ad0632568f8105add45634e49"
+    },
+    {
+      "path": "tests/test_subagent_model_provenance.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c8125fccddefee4301b2c3d92feea4b9ab1c21d3c3b9a194568b3d7b9c3b4dec"
+    },
+    {
+      "path": "tests/test_switch_boy_mid_reply.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3f429839c47aedd1171b0cebcf843c742f1518e431aff7946c1e592bce6bdf75"
+    },
+    {
+      "path": "tests/test_tag_poisoning.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d033cc06db4fe7799546000c422b8cd00e66fe224756b8c19118df1869d251e9"
+    },
+    {
+      "path": "tests/test_tag_strip_keeps_code.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b02d60b6af31d7bf148650a8303dd03a5985b53a24dc05772139a946de806c27"
+    },
+    {
+      "path": "tests/test_tap_press.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b80482cbfdf7b0adc1f1127aa569db224ffe5a93077430e6a0b143883cb3c2b6"
+    },
+    {
+      "path": "tests/test_text_block_separator.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "59d390de95f4ea0911ee7c7ea160e6f97901b9e680d0a44595d4f79181334cbf"
+    },
+    {
+      "path": "tests/test_text_blocks_spaced.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "dcc014b9ee944c885e7cd6c2b022d5d110364f29094929a4d0ccf327b750dfa0"
+    },
+    {
+      "path": "tests/test_theme_settings.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "fee67dbc0c1ba2c3e8865230a0a0f3c76e74ee5793586aa58799a0e93cfbc309"
+    },
+    {
+      "path": "tests/test_timer_claiming.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "04f754c152ae91b9b2f223c32a40ac2808af18ae60dd99a65415afd22352d9fe"
+    },
+    {
+      "path": "tests/test_timer_recovery.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e8b00d73a04cced68970ced5ca94839f6921fb635857ba7b1437f21c6ad2c1ff"
+    },
+    {
+      "path": "tests/test_timer_write_guards.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9e517018fb579492401ba5bf033351840186fa95fb0002d907818ee9b6cfbbd7"
+    },
+    {
+      "path": "tests/test_tool_audit.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a4aab8dd1bdf9d7fbac4e151b01228764e5a66ad09f7e8f0148c8225a4e99987"
+    },
+    {
+      "path": "tests/test_tool_discovery_rank.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5feafe00b8bd1fd8ed58fc01300e19db7c302df767010abf23abf2a72587b8ee"
+    },
+    {
+      "path": "tests/test_tool_friction.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c4220bae17d663715b2f1630dfecfc788911cc2e021095b039420a1c8f796f3a"
+    },
+    {
+      "path": "tests/test_tool_hands.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "15c8acf33975301e4f51b63823c9279fe802156a9957fe19b9ba6499be06480e"
+    },
+    {
+      "path": "tests/test_tool_loop_guard.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3d683b5f72085078f9bfc739c8664840ac1191e4cb2843c08f354aad963852b3"
+    },
+    {
+      "path": "tests/test_tool_loop_ring.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3b9bc975903ddabd466b0efbdf9f80ddeaf53c4a593bfe1fb76b06bf37af3c37"
+    },
+    {
+      "path": "tests/test_tool_search.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5ca1fe38eb5d190a3788042250a180e1dae3d61660db81b5d6b7c4e2d6ee597b"
+    },
+    {
+      "path": "tests/test_trigger_service.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6c75f42cab34056f37ddafb65f74b25a993e9053a5658a0b268b0a86704a98a3"
+    },
+    {
+      "path": "tests/test_turn_ceiling.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7e1b67721b8b48c3732866277b6e69542408b124f07d5452da6c463a4941a27a"
+    },
+    {
+      "path": "tests/test_typing_strip_presence.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0f4b82c258b720c23e63f9ccddc9768d88038ec2e4a74e28b06cb50dc106d5b1"
+    },
+    {
+      "path": "tests/test_upscale.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5970b89d82b4bb51df0f76e24e92a5f6b1592e38c81475936a33bb12aeef853a"
+    },
+    {
+      "path": "tests/test_video_links.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "11aaa9ece88d010d2ce66e10ef4d5fb10f4ecf7951da57abae8253c0ddc471e7"
+    },
+    {
+      "path": "tests/test_voice_api.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e49e55e3d6c781a71153ac3f6c529f14e5772f5b94fe25e6e09583bd990c7613"
+    },
+    {
+      "path": "tests/test_voice_calibration.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5f8e37d558a933578f5935754588e352e5ec6c652dcc9fe5031dd4065cc62ff2"
+    },
+    {
+      "path": "tests/test_voice_call.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "8b7f9c7db08b0ca78dce4b392065671bd0e21b7cb060d8ae6b220555690e88b6"
+    },
+    {
+      "path": "tests/test_voice_engine_setting.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ad28e3fe83822ca243cc03b8bc3460de8a1cf9d2c8f0cb901d41a11686ed22d6"
+    },
+    {
+      "path": "tests/test_voice_vault.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1a5eaee7bfaf6b3c2bca08325411bcd1e205fb9d4f149b75923bafe75869fbb7"
+    },
+    {
+      "path": "tests/test_voice_wiring.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "61facfbb0739cfe6f1fbf2ad7ff392dcb517a86a87812d1d8e2997cecaa71708"
+    },
+    {
+      "path": "tests/test_wake_notices.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c40727cbf35d595728b53d5b4cfc87f54d581916e82b539d6a96b3bb8f414ecc"
+    },
+    {
+      "path": "tests/test_wearable_api.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3b907e316ce2b5771f16db00501f7bd0a250ae8b4a8f92ca400c6ea8b4bd4205"
+    },
+    {
+      "path": "tests/test_websocket_mobile_resume.py",
+      "kind": "source",
+      "sha256": "944b923c08af9b2ac3598bb19b0fa509d936676d7c0f08a415a8c3ca6a7287a9"
+    },
+    {
+      "path": "tests/test_whose_line_readers.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "62574175a2a8dadb0e21151fb22ca449996399ce7324f1fccdd7508cb41508b4"
+    },
+    {
+      "path": "tests/test_world_feed_photo_setup.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2c5f84a138c5d24ec6e50f322a252759f716f64f339bb792609befc6f5a49996"
+    },
+    {
+      "path": "tests/test_world_feed_setup.cjs",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cb5022382a73f93adfeae4b08a23d6978e48c078efff2edcd29bf20d236556ff"
+    },
+    {
+      "path": "tests/test_world_feed_setup.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3d858282874905b363bad723a3b1c26c02a275d38ae81dcc16746030e49aed11"
+    },
+    {
+      "path": "tests/test_world_feed_ui.cjs",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c9b7190d7a267bd397a44ff89e698820446cda1adac08821cd453d9459539bda"
+    },
+    {
+      "path": "tests/test_world_mcp.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "82153e716bd3489896ad4d21a57585548091e3744a69fbc2e366f2e9aa875211"
+    },
+    {
+      "path": "tests/test_wrist_check_own_timer.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f9e2d5868b5a3f68327bf3d967b33cfdd6b703b45b57d9e7eb76160fe9e29044"
+    },
+    {
+      "path": "tests/test_ws_one_reader.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e3dab647638c894fe19bc4c806b118ff68f43d90a112df33de918ab6c03c7b06"
+    },
+    {
+      "path": "tool_door_words.json",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a998a1c41aaaed6589ea8ed0b2d0ef167fafcfa12813b6c1ce65e63f97fd53c0"
+    },
+    {
+      "path": "tools/README.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "34cc71f794a01f649c5b71f69f02d1756553b19b819df82ab368704a6b705c9a"
+    },
+    {
+      "path": "tools/anam.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "ac3955431d23f2070671c16a5a9a1f5c9ab6af82c8c929f2a23d8bf137a6efa5"
+    },
+    {
+      "path": "tools/canvas_vault_backfill.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "34bb8a813b8c5542d5d7f6cd9890b862cabd55868703d733de7798be7ce5772d"
+    },
+    {
+      "path": "tools/carry_check.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "585cf6781e45b7b32a3188e5dfdfae0d2e98c993ba5745f4bd05dcf3b70fe59b"
+    },
+    {
+      "path": "tools/clawd_alive_render.mjs",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "9eb304df8fef821dc41ebdbfff43c31bafb41db9471c0447085cab7fb3aa26a5"
+    },
+    {
+      "path": "tools/comic_letter.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "3271ee274c016f4c54a91dbfd9e8ded60f2cb5f12beff1ec2e09005d277670be"
+    },
+    {
+      "path": "tools/compact_tool_metadata.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b8026cd21f778225edb5ad73ac1912e439c5990adaa4fe6f01781ef0f5ba1c36"
+    },
+    {
+      "path": "tools/demojibake.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "10592b4af4540532a0006829236f75511c2127eecf42058f80cb3502dfaf2e68"
+    },
+    {
+      "path": "tools/depth_shot.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e285d3be0973ad2f0c90cd7318118f3460ecaf7c35568222a20449be0c112ab9"
+    },
+    {
+      "path": "tools/lyric_pipeline_probe.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "979c760c2d21bb0438c8d13505a0df56653cd16e7e912b69b5f720a58d356a31"
+    },
+    {
+      "path": "tools/media_stack_check.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "65a3e896ac640d9cecce127b475607b0e5f99d2eeb24fce21ef1d009b61d48af"
+    },
+    {
+      "path": "tools/print_book.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "843e9860ab523f819394885fa19f8608fd55b6500cf574447d2d5052aeb551a6"
+    },
+    {
+      "path": "tools/qcall.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "76aad55bd820a00d21290e09dec218ad886eb17f89a28d921f673976f95157da"
+    },
+    {
+      "path": "tools/requirements-media.txt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "6bdef47e9c0dfac39485cc693ba3ff0eec48c8a59681601ee99bef46482d2434"
+    },
+    {
+      "path": "tools/song_prepare_worker.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a581c9ead28b4d2668dc01c8c78737265875cf96d780e505ea3df5b506f501ea"
+    },
+    {
+      "path": "tools/sticker_cut.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0f33e170f57ea1b4bb539b6565609ba38cf4ad2e2d85f50be71dd57a4e8302f9"
+    },
+    {
+      "path": "tools/sticker_sheet.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4ae8e52df6b2a546af2dc8e46337e390acc5504ca4918cfc4f2275c8bb102508"
+    },
+    {
+      "path": "tools/timer_check.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "2e648c1c031317a82b64b81c7c9729584ee3aef2ea845e2648ef17e022bc3b98"
+    },
+    {
+      "path": "tools/tool_loop_guard.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "22e9bc7a3ae54a64e94f2f8aa7ea8e1b3d7f4493ef8b82be5eb37b4b992f9c0a"
+    },
+    {
+      "path": "tools/upscale.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "76cf5b661b2843d3e4f0bbf56fe542156e35c2349425339c98d2cfc6d89c8f24"
+    },
+    {
+      "path": "tools/wrist_check.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "24130db8039a1a1a2acd9dda097de5c4129381366797c9409cf0d65fbcd4cd2d"
+    },
+    {
+      "path": "tools/wrist_gate.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "5a2344a1963e65f40929743340e34ff5c7f4a17fe9963953582e8ea1b32da478"
+    },
+    {
+      "path": "tools/wrist_heard.py",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "0760ebc9082333f80dd2ff2835f39ab9d81c2a3a41d9e183e7b20c37fb558ea3"
+    },
+    {
+      "path": "uv.lock",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1648c44bb9cfc162a39b93655c43b7b57c04c5a83bd25fb0957451d79e309653"
+    },
+    {
+      "path": "wearable/AnamClock/.gitignore",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "dd031816679abde55d8066ddaebd2e9d24387661fa288e6f10660664d274c3e5"
+    },
+    {
+      "path": "wearable/AnamClock/README.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "779a273409c1db47573ee0b3f3d8a691f8d1b4eb6ecf07a19096281bd55e29a5"
+    },
+    {
+      "path": "wearable/AnamClock/app/index.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "f2241168cdc0577274d1fabd4ad5a4ec92d36c040a23fbd194c08b896eaea308"
+    },
+    {
+      "path": "wearable/AnamClock/companion/index.js",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "291d46cf3b695759e6a0c84b11cab4162245b7d007f30fc1513c2c4712ef91a1"
+    },
+    {
+      "path": "wearable/AnamClock/package.json",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1b9c955595dad8e59a2fc22ea60a2f9880be388d39c01b728a99701d8beb3834"
+    },
+    {
+      "path": "wearable/AnamClock/resources/bg.png",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "21600dc5e2718323b7f0f14fad936e0178013628bf7c549828ef1e0f578abd02"
+    },
+    {
+      "path": "wearable/AnamClock/resources/icon.png",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a31adb6b963f98134292019526f1f33f6d3c577c9782c70eadccdd3351998858"
+    },
+    {
+      "path": "wearable/AnamClock/resources/index.gui",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7d6c59de24cd0e2ddf96bce9b83c897b2d5d30980e833bd78717f68689ef0c09"
+    },
+    {
+      "path": "wearable/AnamClock/resources/styles.css",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a00c3556d62497f49cb53e49102e59e87d08ab29149fc7dbedabab00aef4c38d"
+    },
+    {
+      "path": "wearable/AnamClock/resources/widgets.gui",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "92502ecc7cfcd4769a8fb9f573c166a9b92bb41895d88ccf025beae69dcaed18"
+    },
+    {
+      "path": "wearable/AnamClock/settings/index.jsx",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "52ea93bf96a4e6b952af4740f36d74f6e1784060ceb4bc6db0c90a395434b064"
+    },
+    {
+      "path": "wearable/AnamClock/tsconfig.json",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "67a00e282a72003d5e4ea9c5dde1067c65a000743e22830733846ca2b7711613"
+    },
+    {
+      "path": "wearable/AnamCompanion/.gitignore",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "67c81d13f86618db8617381d7682c0e1c558c1797c9794ac92471d3cd5b50b86"
+    },
+    {
+      "path": "wearable/AnamCompanion/README.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "656eeac07ff45f91820c31a9b272efe6aaa5e6b4f5c20d4ff6e0df251bef7314"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/build.gradle.kts",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "a5ac21527d35ffd0759456d89c1daf67d296921e1584cd611fd113a44712810b"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/AndroidManifest.xml",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "c91dd9185f61962baa424daf6566327c51ccbdd186d4b6f363220524fabd0f27"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/AnamConfig.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "54699855abc1b53e3dcbb667a4741dabbb9705543695e2c92c1861e3d94fcc31"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/AnamNotifier.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "e7981e8a291f23aa1c694963282a1eebc82c46e3a3cc78dfddc23fc768c7307b"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/BootReceiver.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "61352f31f87841d9b2b8691c129ecda806675cb18de6db6ad9e3cea0dda02107"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/MainActivity.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d6b80a8514853e5cd9f5c2c33e1b93f7a88f537d87381f856fc3e654458b4ddd"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/MmsPdu.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "443bd9a9459992cc96758f5fb84625fe224f467b6c3ca6599416a0c83f984a47"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/OutboxPollService.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b0ae5a0a947bb9bef83c220d29b0eed84a0c4eac627c7274a8eacc8d75819122"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/PackLine.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d2ca1471343e83caed2f993416c2fd7c259a15a3fbb6e3ea85319875b78720d9"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/PackMms.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "85d1cefa2c179bfe11225f658b394b9148e8fab1b22aec597a4d6a77cd607dbf"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/PackMmsSentReceiver.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "d3e0c3eac07cc60c002f992b1049544a1fbd602b069571765d70d3ecc2d5dbf4"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/PackSmsReceiver.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "cb091a4ca208422423e0901208e363e888c88f514e134a684fdc286b8edad3be"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/PackSmsSentReceiver.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "28653ac330ed4d6eefdac1c0b5ab9d70fedb38f90933dcf647e7486481fbd48e"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/java/org/example/anam/companion/ReplyReceiver.kt",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "17fa4961c9ce9cbe98d777520a8184c7b81f80c3acc3ea8c7052c8bef9ae1d6e"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/res/values/colors.xml",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "b74f67f18d56ef309807f041a363c10345c160d8f8fab541d552af48fd5cc85b"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/res/values/strings.xml",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "20358dff1d142649fe34d6b5fc49d1a24b0325502af75d1c4212eb330e4d04b6"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/res/values/themes.xml",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "934e949b4c1548a4e0a62b62e6328d0bd85f7cb1bdd8361377432d0fc149f45e"
+    },
+    {
+      "path": "wearable/AnamCompanion/app/src/main/res/xml/pack_mms_paths.xml",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "1092162a3adb9b7116d16592658fd061a502f18208a1b540d5bdbf64a08e867a"
+    },
+    {
+      "path": "wearable/AnamCompanion/build.gradle.kts",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "48f7c9d13c50fa379dce0a2b7c028bcffe60d428eada35b12cfb8af28b31c962"
+    },
+    {
+      "path": "wearable/AnamCompanion/gradle.properties",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "678c35a27eeda302d6a960484179d118d08fb1edf05c1b40745bc7aed6e88f03"
+    },
+    {
+      "path": "wearable/AnamCompanion/local.properties.example",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "7bcc907546efa5d5b00b600ed5117c2a96de61325bdfc9cb94615254be2cefe2"
+    },
+    {
+      "path": "wearable/AnamCompanion/settings.gradle.kts",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "4cf7a2b221b9c12bb9d077861a579c62c80c19099b22d9b6d690b3d2546ad04e"
+    },
+    {
+      "path": "wearable/README.md",
+      "kind": "reviewed-generic-overlay",
+      "sha256": "80c93ee4cc6ad0bd66c1ccec571b26a2039bca3070fc8019b866a1cb8bf1088c"
+    }
+  ],
+  "excluded_count": 1936,
+  "source_files": 38,
+  "overlay_files": 686
+}

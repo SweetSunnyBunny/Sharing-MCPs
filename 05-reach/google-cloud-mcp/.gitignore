@@ -1,0 +1,4 @@
+.wrangler/
+node_modules/
+scripts/client_secret.json
+scripts/google_tokens.json

@@ -1,0 +1,113 @@
+/* Anam Clock layout.
+ *
+ * The screen is 300x300. The background image (bg.png) is a dark gradient
+ * with a darker band baked in where the message band sits (x 14-286,
+ * y 186-268), so the band is quiet at rest. Text sits in the clear centre of
+ * the face, roughly x 70-230 and y 55-260. If you make your own background,
+ * keep those areas calm and dark enough for light text.
+ */
+
+/* The whole-face tap target. It sits ABOVE the background image, because an
+   image swallows taps (see index.gui).
+
+   opacity MUST stay above 0: pointer-events="visible" needs a visible element.
+   It is as low as will still register, so it does not change how the
+   background looks. If the face looks dimmer than you like, try 0.02 before
+   anything else. Do not set it to 0, which stops the taps working at all. */
+#tapCatcher {
+  x: 0;
+  y: 0;
+  width: 100%;
+  height: 100%;
+  fill: #0B0F16;
+  opacity: 0.05;
+}
+
+#background {
+  x: 0;
+  y: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── top row: battery and steps ─────────────────────────────────────────── */
+#battLabel {
+  x: 82;
+  y: 74;
+  font-size: 17;
+  font-family: System-Regular;
+  fill: #C9D3E0;
+  text-anchor: start;
+  text-length: 10;
+}
+
+#stepsLabel {
+  x: 218;
+  y: 74;
+  font-size: 17;
+  font-family: System-Regular;
+  fill: #9FB8D0;
+  text-anchor: end;
+  text-length: 12;
+}
+
+/* ── the time ───────────────────────────────────────────────────────────── */
+#timeLabel {
+  x: 50%;
+  y: 132;
+  font-size: 56;
+  font-family: System-Bold;
+  fill: #E8EEF5;
+  text-anchor: middle;
+  text-length: 6;
+}
+
+#dateLabel {
+  x: 50%;
+  y: 158;
+  font-size: 18;
+  font-family: System-Regular;
+  fill: #8FA3B8;
+  text-anchor: middle;
+  text-length: 26;
+}
+
+#hrLabel {
+  x: 50%;
+  y: 186;
+  font-size: 21;
+  font-family: System-Regular;
+  fill: #C7D5E6;
+  text-anchor: middle;
+  text-length: 14;
+}
+
+/* ── the message band ────────────────────────────────────────────────────
+   Sits over the darker band in the background image, so at rest its
+   near-black fill is almost invisible. app/index.js changes the fill when a
+   message is sending, sent, failed, armed or arriving, so the band lights up.
+
+   Keep the band large. It spans the full width of the lower part of the face
+   so it is easy to hit one-handed or in the dark; a narrower band is easy to
+   miss. */
+#reachZone {
+  x: 14;
+  y: 186;
+  width: 272;
+  height: 82;
+  fill: #0B0F16;
+  opacity: 0.66;
+}
+
+#reachLabel {
+  x: 22;
+  y: 194;
+  width: 272;
+  height: 66;
+  font-size: 19;
+  font-family: System-Bold;
+  fill: #F2F5F8;
+  text-anchor: middle;
+  display-align: center;
+  text-length: 70;
+}

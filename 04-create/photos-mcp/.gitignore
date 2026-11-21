@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+output/
+.env
+.env.*
+!.env.example
+mcp-servers.local.json
+
+data/

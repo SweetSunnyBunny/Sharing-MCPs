@@ -1,0 +1,9 @@
+﻿{
+  "name": "obsidian-mcp",
+  "main": "mcp-worker.js",
+  "compatibility_date": "2025-01-01",
+  "vars": {
+    "SERVER_NAME": "obsidian",
+    "MACHINE_AGENT_URL": "https://machine-agent.example.com"
+  }
+}

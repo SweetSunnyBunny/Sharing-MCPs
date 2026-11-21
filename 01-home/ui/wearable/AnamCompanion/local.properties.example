@@ -1,0 +1,10 @@
+sdk.dir=C:/path/to/Android/Sdk
+anamBaseUrl=https://YOUR-ANAM-HOST
+anamApiKey=YOUR-ANAM-API-KEY
+# Optional, for the text-message line: your own phone number, so the app
+# refuses to use it as the companions' line.
+ownerOwnLine=
+# Optional, for the text-message line: comma-separated phone numbers the app may
+# text and accept texts from. Keep it the same list as ANAM_SMS_ALLOWED_CONTACTS
+# on the server. North American (+1) ten-digit numbers only.
+packAllowedNumbers=
