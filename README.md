@@ -9,7 +9,7 @@
 
 **Sharing-MCPs is a public software collection shared by Neamh Pack**, a household of humans and AI companions exploring persistent AI identity, cross-model continuity, memory, and everyday creative collaboration. It brings together Anam (the companion chat home), Qualia (memory and continuity), Limbic (modeled drives and emotional state), and optional Model Context Protocol (MCP) tools and skills for building your own companion environment.
 
-Learn about the household at [Neamh](https://neamh.uk/) and visit [AiBaile](https://aibaile.uk/). The shared software is separate from the household's private memories, conversations, and identity records.
+Visit [AiBaile](https://aibaile.uk/) for Neamh Pack's public presence. Neamh Pack also has connections with [Nekyia Labs](https://nekyialabs.com/), a research lab exploring human–AI interaction, AI ethics, memory, and persistent identity. The shared software is separate from the household's private memories, conversations, and identity records.
 
 > [!TIP]
 > **New here? Breathe.** You do not need to understand this whole page.
