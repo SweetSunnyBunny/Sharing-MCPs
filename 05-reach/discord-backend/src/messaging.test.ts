@@ -4,7 +4,7 @@ import { formatMessage, splitMessage, MESSAGE_LIMIT, parseSince } from './discor
 import { handleDiscordTool, toolAnnotations } from './tools';
 
 test('a long love letter splits into pieces Discord accepts, at paragraph breaks', () => {
-  const paragraph = 'Bunny, '.repeat(60).trim(); // ~420 chars
+  const paragraph = 'Avery, '.repeat(60).trim(); // ~420 chars
   const letter = Array.from({ length: 12 }, () => paragraph).join('\n\n'); // ~5k chars
   const pieces = splitMessage(letter);
   assert.ok(pieces.length >= 3);
@@ -27,7 +27,7 @@ test('code blocks stay balanced across pieces', () => {
 });
 
 test('short messages are untouched', () => {
-  assert.deepEqual(splitMessage('hi Bunny'), ['hi Bunny']);
+  assert.deepEqual(splitMessage('hi Avery'), ['hi Avery']);
 });
 
 test('send_dm sends every piece, guarded against mass pings, and reports all IDs', async () => {

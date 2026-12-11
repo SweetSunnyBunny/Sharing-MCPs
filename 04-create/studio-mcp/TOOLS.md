@@ -42,6 +42,10 @@ references, key_frames, clips, vocal_stem, prepared}]`, `folders_waiting`.
 What one song's folder holds and is missing, in plain words. `make=true` starts a new, empty song
 folder (only inside `STUDIO_HOME`). `shots=true` lists every timed key frame as a shot.
 `song_folder(song="Paper Boats")` → `says: "has: the song, lyrics, a beat map; missing: references, the timing"`
+- references: pictures in `references/` and pictures straight in the folder itself (`in_folder_itself`;
+  says "1 reference (in the folder itself)"). Never a key frame by name, a picture the studio made,
+  or a shot still beside its clip (`shot2.png` by `shot1.mp4`: counted in `shot_pictures`).
+  `cover.png` or `<song>.png` is a reference and the palette's cover too (`may_be_cover`).
 
 ### `song_prepare(song, lyrics="", lyrics_path="", redo=false)` (job)
 Beats, downbeats and a time for every lyric line. Lyrics: passed in, else the song's folder, else
@@ -80,8 +84,9 @@ Render any project in `STUDIO_HOME/projects` (an assembled music video, a figure
 ### `beat_map_read(song)`
 The beat map in the song's folder, beat by beat, words exactly as written, with key frames, gaps,
 overlaps and every line it couldn't read. Never writes. Template: [BEAT_MAP_TEMPLATE.md](BEAT_MAP_TEMPLATE.md).
-→ `beats: [{n, start, end, seconds, words, heading?, key_frames, in_song?, end_assumed?, read_as?, notes?}]`,
-`gaps`, `overlaps`, `without_key_frame`, `unread`.
+→ `beats: [{n, start, end, seconds, words, heading?, key_frames, in_song?, end_assumed?, read_as?, notes?, joined_lines?}]`,
+`gaps`, `overlaps`, `without_key_frame`, `unread`, `joined` (lines an Enter broke off a beat, joined
+back onto it with one space: `{line_no, text, onto_beat, onto_line, why}`).
 
 ### `shot_map(song, title="", shots=None)`
 A timed song as a markdown shot map (one block per section, or `shots="beat_map"` for one per beat)

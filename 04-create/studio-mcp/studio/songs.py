@@ -19,7 +19,8 @@ Where things live (all inside STUDIO_HOME except the songs themselves, which are
 
 - songs: any audio under the configured ``music_dirs`` (searched recursively), and in song
   folders: each sub-folder of a ``song_folders_dirs`` entry is one song's home (the song, its
-  lyrics, ``references/``, ``key_frames/NN_M-SS_what.png``, clips, ``beat_map.md``).
+  lyrics, ``references/`` (pictures straight in the folder count as references too),
+  ``key_frames/NN_M-SS_what.png``, clips, ``beat_map.md``).
 - timing caches: ``STUDIO_HOME/timing/<song>-<key>/`` holds ``lyrics.txt``, ``timing.json``,
   ``song.lines.json``, ``song.lrc``, ``song.check.json``, ``envelope.json``, ``song.tuned.md``
   and ``stems/``: all plain text, JSON or audio, readable without this package.
@@ -377,20 +378,90 @@ def _images_under(folder: Path) -> list[Path]:
     return sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE_EXT)
 
 
+# Pictures straight in the song folder are references too. Dropping a picture into the folder
+# itself, not references/, is the natural thing to do; it used to leave song_folder saying
+# "missing: references". A picture directly in the folder counts unless it is named like a key
+# frame (NN_M-SS_name), carries a name only the studio gives its own output (<song>_cover_<8 hex>,
+# *_depth, *_palette, frame_00000), or is a shot still (a shot word and a number, shot2.png,
+# chorus1.png, b-roll.png, or the same name-before-the-number as a video beside it, shot2.png
+# beside shot1.mp4): those are counted in shot_pictures, never as references. A picture named
+# cover/folder/artwork/front or like the song is BOTH: the palette reads it as the song's cover
+# when the song carries no art inside, and it is still a picture to draw from, so it is counted
+# and listed in may_be_cover. Read-only: nothing is moved, renamed or written.
+_MADE_BY_THE_STUDIO = re.compile(r"(?:_cover_[0-9a-f]{8}|_depth|_palette(?:_\d+)?)$|^frame_\d{5}$", re.I)
+_SHOT_WORD = re.compile(r"^(?:shot|b[\s_-]?roll|chorus|verse|bridge|intro|outro|scene|clip|take)[\s_-]*[\d\s_-]*$", re.I)
+_COVER_NAMES = {"cover", "folder", "artwork", "front"}
+
+
+def _name_before_number(stem: str) -> str:
+    return re.sub(r"[\d\s_-]+$", "", stem.lower())
+
+
+def _root_pictures(folder: Path) -> tuple[list[Path], list[Path]]:
+    """(references, shot stills) among the pictures straight inside a song folder."""
+    try:
+        files = sorted(p for p in Path(folder).iterdir() if p.is_file())
+    except OSError:
+        return [], []
+    video_names = {_name_before_number(p.stem) for p in files if p.suffix.lower() in VIDEO_EXT} - {""}
+    refs, shots = [], []
+    for p in files:
+        if p.suffix.lower() not in IMAGE_EXT or _KEY_FRAME.match(p.stem) or _MADE_BY_THE_STUDIO.search(p.stem):
+            continue
+        if _SHOT_WORD.match(p.stem) or (re.search(r"\d", p.stem) and _name_before_number(p.stem) in video_names):
+            shots.append(p)
+        else:
+            refs.append(p)
+    return refs, shots
+
+
+def root_references(folder: Path | None) -> list[Path]:
+    """Pictures straight inside a song folder (not in references/) that count as references."""
+    return _root_pictures(Path(folder))[0] if folder else []
+
+
+def _may_be_cover(picture: Path, folder: Path, title: str = "") -> bool:
+    stem = _norm_title(picture.stem)
+    return stem in _COVER_NAMES or stem in ({_norm_title(folder.name), _norm_title(title)} - {""})
+
+
 def folder_summary(folder: Path | None, title: str = "") -> dict:
+    """Counts and a few paths. references counts references/ and the pictures straight in the
+    folder itself (in_folder_itself lists those, by path)."""
     if not folder:
-        return {"folder": "", "lyrics_in_folder": "", "references": {"count": 0, "some": []},
+        return {"folder": "", "lyrics_in_folder": "",
+                "references": {"count": 0, "some": [], "in_folder_itself": []},
                 "key_frames": {"count": 0, "timed": False, "timed_count": 0}, "clips": 0}
     folder = Path(folder)
-    refs = _images_under(folder / "references")
+    root, shot_stills = _root_pictures(folder)
+    refs = root + _images_under(folder / "references")
     frames = _images_under(folder / "key_frames")
     timed = key_frame_times(folder)
     clips = sum(1 for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in VIDEO_EXT)
     lyr = lyrics_in_folder(folder, title)
+    references = {"count": len(refs), "some": [str(p) for p in refs[:3]],
+                  "in_folder_itself": [str(p) for p in root]}
+    cover_like = [str(p) for p in root if _may_be_cover(p, folder, title)]
+    if cover_like:
+        references["may_be_cover"] = cover_like[:4]
+    if shot_stills:
+        references["shot_pictures"] = len(shot_stills)
     return {"folder": str(folder), "lyrics_in_folder": str(lyr) if lyr else "",
-            "references": {"count": len(refs), "some": [str(p) for p in refs[:3]]},
+            "references": references,
             "key_frames": {"count": len(frames), "timed": bool(timed), "timed_count": len(timed)},
             "clips": clips}
+
+
+def _references_phrase(refs: dict) -> str:
+    """'1 reference (in the folder itself)', '3 references (1 in the folder itself, ...)', '2 references'."""
+    n = refs["count"]
+    here = len(refs.get("in_folder_itself") or [])
+    words = f"{n} reference{'' if n == 1 else 's'}"
+    if here and here == n:
+        return words + " (in the folder itself)"
+    if here:
+        return words + f" ({here} in the folder itself, the rest in references)"
+    return words
 
 
 def _songs() -> list[dict]:
@@ -601,7 +672,7 @@ def song_folder(identity: str, song: str, make: bool = False, shots: bool = Fals
         return {"ok": True, "made": True, "made_by": who, "folder": str(planned), "title": title,
                 "says": (f"Made {planned} with an empty references folder inside. Drop the song "
                          f"('{name}.mp3') and its lyrics ('{name}.md') straight into it, pictures to draw "
-                         f"from into references, and key frames named NN_M-SS_what.png (their time in "
+                         f"from into references (or straight into the folder: both count), and key frames named NN_M-SS_what.png (their time in "
                          f"the song) into a key_frames folder."),
                 "drop": {"song": str(planned / f"{name}.mp3"), "lyrics": str(planned / f"{name}.md"),
                          "references": str(planned / "references"), "key_frames": str(planned / "key_frames")}}
@@ -621,7 +692,7 @@ def song_folder(identity: str, song: str, make: bool = False, shots: bool = Fals
     else:
         missing.append("lyrics")
     n = s["references"]["count"]
-    (has if n else missing).append(f"{n} reference{'' if n == 1 else 's'}" if n else "references")
+    (has if n else missing).append(_references_phrase(s["references"]) if n else "references")
     frames = s["key_frames"]
     if frames["count"]:
         has.append(f"{frames['count']} key frames" + (f" ({frames['timed_count']} with their time in the name)"
@@ -1622,6 +1693,11 @@ def register(mcp) -> None:
         set up a folder for the song, is everything here for the video, key frames as shots.
         song: a few words of the title, the song's path, or the folder's name.
         says: e.g. "has: the song, lyrics, 3 references; missing: the timing".
+        A picture straight in the folder itself counts as a reference too (never a key-frame name,
+        never one the studio made, never a shot still like shot2.png beside shot1.mp4, which is
+        counted in references.shot_pictures): references.in_folder_itself lists them and says
+        reads "1 reference (in the folder itself)". cover.png or <song>.png is both a reference
+        and the cover the palette may read (may_be_cover).
         key_frame_shots: timed key frames as {start, end, clip, label}, ready for
           music_video_assemble(shots=...): each runs until the next key frame's time. Two frames
           stamped with the same time keep the later-numbered one (the other is in skipped, with why).

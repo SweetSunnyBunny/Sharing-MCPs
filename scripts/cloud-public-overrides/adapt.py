@@ -67,7 +67,9 @@ def adapt(root: Path, projects: set[str]) -> None:
         text = text.replace("${PUBLIC_ORIGIN}/audio/", "${origin}/audio/")
         text = text.replace("params.arguments || {}, env)", "params.arguments || {}, env, url.origin)")
         text = text.replace("|| 'claude'", "|| 'avery'").replace('|| "claude"', '|| "avery"')
+        text = text.replace("Voice: a pack name", "Voice: a configured voice label")
         text = re.sub(r"Voice: a pack name .*?Default: claude\.", "Voice: a configured voice label or raw ElevenLabs voice ID. Default: avery.", text)
+        text = text.replace("Bunny, listen", "Avery, listen")
         text = text.replace("the pack's available", "your configured").replace("Returns the audio inline.", "Returns an expiring hosted audio URL.")
         text = text.replace("inline base64 audio — keep clips short. Longer = hosted output (future).", "keep clips short; output is hosted in KV.")
         text = text.replace("  if (VOICES[key]) return { voiceId: VOICES[key].id, s: VOICES[key] };", "  if (VOICES[key]) {\n    if (VOICES[key].id === 'YOUR-VOICE-ID') throw new Error('Configure a voice ID before generating speech.');\n    return { voiceId: VOICES[key].id, s: VOICES[key] };\n  }")
@@ -75,8 +77,9 @@ def adapt(root: Path, projects: set[str]) -> None:
     edit("elevenlabs-mcp", "src/index.ts", elevenlabs)
 
     def registry(text):
-        text = text.replace("import json\n", "import json\nimport os\n")
-        text = text.replace('OBSIDIAN_ADAPTER =', 'PACKAGE_ROOT = Path(__file__).resolve().parent\nUI_ROOT = Path(os.environ.get("ANAM_ROOT", str(PACKAGE_ROOT.parent / "ui")))\n\nOBSIDIAN_ADAPTER =')
+        if "\nimport os\n" not in text:
+            text = text.replace("import json\n", "import json\nimport os\n")
+        text = text.replace('OBSIDIAN_ADAPTER =', 'PACKAGE_ROOT = Path(__file__).resolve().parent\nUI_ROOT = Path(os.environ.get("ANAM_ROOT", str(PACKAGE_ROOT.parents[1] / "01-home" / "ui")))\n\nOBSIDIAN_ADAPTER =')
         def path(match):
             original = match.group(0)
             value = match.group(1).replace("\\\\", "/").replace("\\", "/")
@@ -106,7 +109,7 @@ def adapt(root: Path, projects: set[str]) -> None:
     edit("mind-backend", "migrations/0015_anticipation.sql", lambda t: re.sub(r'\A.*?(?=CREATE TABLE)', '-- Awaited events, with optional recurrence after celebration.\n\n', t, count=1, flags=re.S))
     edit("hearth-hub", "src/lib/manifest.ts", lambda t: re.sub(r'\A.*?(?=import type)', '// Portrait/background manifest client with exact asset paths and bounded caching.\n\n', t, count=1, flags=re.S))
     edit("mind-backend", "src/index.ts", lambda t: re.sub(r'// THE WRITERS .*?(?=/\*\* Max age)', '// Rebuild derived continuity packets when their maintained artifacts are stale.\n', t, count=1, flags=re.S))
-    edit("alexa-skill", "src/index.ts", lambda t: re.sub(r'https://pack\.[^/\s]+/Music', 'https://media.example.com/Music', t).replace('from pack.example.com', 'from your configured music server'))
+    edit("alexa-skill", "src/index.ts", lambda t: re.sub(r'https://pack\.[^/\s]+/Music', 'https://media.example.com/Music', t).replace('from pack.example.com', 'from your configured music server').replace('from pack.aibaile.uk', 'from your configured music server'))
 
     # Public schemas start empty. Source identity/birthday seed rows are private data.
     def empty_hearth(text):

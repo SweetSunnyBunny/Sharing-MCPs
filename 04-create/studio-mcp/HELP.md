@@ -26,6 +26,26 @@ song: `Paper Boats.md` or `Paper Boats.txt` beside `Paper Boats.mp3`, or `Paper 
 file with "lyrics" in its name works too. An empty file doesn't count, and a beat map or story
 notes file is never taken as lyrics. Or pass `lyrics=` or `lyrics_path=` yourself.
 
+**`song_folder` says "missing: references", but there is a picture right there in the song's folder.**
+*Why:* older versions only looked inside `references/`. Now a picture straight in the folder
+counts too, so this means the picture is left out on purpose: it is named like a key frame
+(`03_0-09_boat.png`, which belongs in `key_frames/`), it carries a name the studio gives its own
+output (`..._cover_1a2b3c4d.png`, `..._depth.png`, `..._palette.png`), or it is a shot still
+(`shot2.png` or `chorus1.png` beside `shot1.mp4`; counted in `references.shot_pictures`).
+*What to do:* nothing, if it is a shot or a key frame. If it really is a picture to draw from,
+give it a describing name (`keeper_character_sheet.png`) or move it into `references/`.
+
+**A beat in the beat map stops halfway through its sentence, and the rest is in `unread`.**
+*Why:* Enter was pressed in the middle of a long Scene (easy on a phone), so the rest landed on
+the next line with no time in front. The reader joins such a line back onto its beat by itself
+(listed in `joined`, and `says` reads "1 broken line joined onto beat 4") when it is sure: the
+line closes a quotation left open above, or the row above has no closing `|` and this line
+carries the rest of the bars, or it starts in lower case under a beat that stops on "and", "the",
+a comma. Anything less sure (a short line that could be a heading like `CHORUS`, a capitalised
+line under a beat that could have ended) is left in `unread` rather than guessed. *What to do:*
+nothing, if it is in `joined`. If it is still in `unread`, delete the line break in the file so
+the row is one line again; nothing in the studio ever edits the file for you.
+
 **"'paper boats' matches 2 songs. Pass the path of the one you mean".**
 *Why:* two files have a title with those words (a song and its remix, say). *What to do:* pass
 the path from `song_find` as `song=`.

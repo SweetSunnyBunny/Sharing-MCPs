@@ -367,7 +367,7 @@ def krita_open(wait_seconds: int = 60) -> str:
     if _krita_up():
         return "Krita is already open and the plugin is answering. Go paint."
     if not Path(KRITA_EXE).exists():
-        return "Can't open Krita: %s isn't there. Tell Bunny the install moved." % KRITA_EXE
+        return "Can't open Krita: %s isn't there. Check KRITA_EXE if the install moved." % KRITA_EXE
     flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
     try:
         subprocess.Popen([KRITA_EXE], creationflags=flags, close_fds=True,

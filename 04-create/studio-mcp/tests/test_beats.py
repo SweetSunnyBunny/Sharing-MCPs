@@ -123,6 +123,73 @@ class ParseTests(unittest.TestCase):
         self.assertIn(2, read["without_key_frame"])
 
 
+BROKEN_TABLE = """| Start | End | Scene | Notes |
+|---|---|---|---|
+| 0:30 | 1:00 | The keeper reads the logbook aloud: "Every boat we ever folded came home and
+tonight the last one finally reached the lighthouse."" |  |
+| 1:00 | 1:10 | The beam goes dark |  |
+"""
+
+BROKEN_LINES = """0:00 - 0:10 the child calls out "Sail on,
+little boat." across the water
+0:10 - 0:20 she sets the next boat down beside the
+reeds where the current is slow
+0:20 - 0:30 Fog rolls in
+"""
+
+
+class BrokenLineTests(unittest.TestCase):
+    """A row or a line broken by an Enter pressed mid-sentence (on a phone, usually)."""
+
+    def test_a_table_row_cut_by_an_enter_is_joined_onto_its_beat(self):
+        read = beats.read_beats(BROKEN_TABLE)
+        self.assertEqual(len(read["beats"]), 2)
+        self.assertEqual(read["unread"], [])
+        self.assertEqual(read["beats"][0]["words"],
+                         'The keeper reads the logbook aloud: "Every boat we ever folded came home and '
+                         'tonight the last one finally reached the lighthouse.""')
+        self.assertEqual(read["beats"][0]["joined_lines"], [4])
+        self.assertEqual([(j["line_no"], j["onto_beat"], j["onto_line"]) for j in read["joined"]], [(4, 1, 3)])
+        cut = "| 0:00 | 0:10 | the fleet drifts past the harbour wall while gulls\ncircle over the masts and call to each other |  |\n"
+        self.assertTrue(beats.read_beats(cut)["beats"][0]["words"].endswith("gulls circle over the masts and call to each other"))
+        noted = "| 0:00 | 0:10 | the keeper lights the lamp and the\nroom goes warm and gold | slow fade |\n"
+        got = beats.read_beats(noted)["beats"][0]
+        self.assertEqual(got["words"], "the keeper lights the lamp and the room goes warm and gold")
+        self.assertEqual(got["notes"], {"notes": "slow fade"})
+        short = "| 0:00 | 0:10 | the keeper lights the lamp and the room\ngoes warm and gold | slow fade |\n"
+        self.assertEqual(beats.read_beats(short)["joined"], [])           # could have ended: a guess, unread
+
+    def test_a_wrapped_line_in_the_line_form_is_joined_too(self):
+        read = beats.read_beats(BROKEN_LINES)
+        self.assertEqual([b["words"] for b in read["beats"]], [
+            'the child calls out "Sail on, little boat." across the water',
+            "she sets the next boat down beside the reeds where the current is slow",
+            "Fog rolls in"])
+        self.assertEqual([(j["line_no"], j["onto_beat"]) for j in read["joined"]], [(2, 1), (4, 2)])
+        self.assertEqual(read["unread"], [])
+
+    def test_headings_stay_headings_and_a_guess_stays_unread(self):
+        table = ("| Start | End | Scene | Notes |\n|---|---|---|---|\n| 0:00 | 0:10 | the lamp comes on |  |\n"
+                 "|  |  | CHORUS |  |\n| 0:10 | 0:20 | boats on the water |  |\n|  |  | Chorus again! |  |\n"
+                 "| 0:20 | 0:30 | rain |  |\n")
+        read = beats.read_beats(table)
+        self.assertEqual([b.get("heading", "") for b in read["beats"]], ["", "CHORUS", "Chorus again!"])
+        self.assertEqual(read["joined"], [])
+        lines = "0:00 - 0:10 the lamp comes on\nChorus\n0:10 - 0:20 boats\nchorus again\n0:20 - 0:30 rain\n"
+        read = beats.read_beats(lines)
+        self.assertEqual([b.get("heading", "") for b in read["beats"]], ["", "Chorus", "chorus again"])
+        self.assertEqual(read["joined"], [])
+        cut_heading = "| 0:00 | 0:10 | boats on the water\nCHORUS again! | |\n| 0:10 | 0:20 | rain |  |\n"
+        read = beats.read_beats(cut_heading)
+        self.assertEqual(read["joined"], [])
+        self.assertEqual(read["unread"][0]["why"], "the Start 'CHORUS again!' isn't a time")
+        capital = "0:00 - 0:10 the keeper runs to the door\nThe whole harbour comes out to watch the storm\n"
+        self.assertEqual(beats.read_beats(capital)["joined"], [])
+        apart = '0:00 - 0:10 the child calls out "Sail on,\n\nlittle boat and all the boats behind you" softly\n'
+        self.assertEqual(beats.read_beats(apart)["joined"], [])           # a blank line between
+        self.assertEqual(beats.read_beats(LINES_FORM)["joined"], [])       # "alone" can end a sentence
+
+
 class FolderTests(TempHome):
     def _song_folder(self) -> Path:
         folder = self.settings.song_folders_dirs[0] / "Paper_Boats"
@@ -150,6 +217,16 @@ class FolderTests(TempHome):
         self.assertEqual(read["beats"][0]["key_frames"], ["01_0-02_harbour.png"])
         self.assertFalse(read["timed_song"])
         self.assertIn("in_song_note", read)
+        self.assertEqual(self._snapshot(folder), before)
+
+    def test_a_broken_row_is_joined_said_so_and_nothing_is_written(self):
+        folder = self._song_folder()
+        (folder / "beat_map.md").write_text(BROKEN_TABLE, encoding="utf-8")
+        before = self._snapshot(folder)
+        read = beats.read_beat_map("Paper Boats")
+        self.assertEqual(read["count"], 2)
+        self.assertIn("1 broken line joined onto beat 1", read["says"])
+        self.assertNotIn("could not read", read["says"])
         self.assertEqual(self._snapshot(folder), before)
 
     def test_without_a_named_map_it_reads_the_note_made_of_times_never_lyrics_or_story(self):

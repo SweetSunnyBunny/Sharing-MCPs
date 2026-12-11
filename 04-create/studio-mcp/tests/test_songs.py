@@ -144,6 +144,33 @@ class FolderTest(SongsCase):
         self.assertIn("both stamped 0:12", shots["skipped"][0]["reason"])
         self.assertIn("the timing: song_prepare(song) will do it now", out["missing"])
 
+    def test_a_picture_straight_in_the_folder_is_a_reference(self):
+        audio = self.make_song()
+        d = audio.parent
+        (d / "Paper_Boats.md").write_text(SHEET, encoding="utf-8")
+        sheet = d / "keeper_character_sheet.png"
+        for name in (sheet.name, "04_0-30_lamp.png", "paper_boats_cover_1a2b3c4d.png", "dock_depth.png",
+                     "shot2.png", "B-roll.png"):
+            (d / name).write_bytes(b"\x89PNG")
+        tone_wav(d / "shot1.mp4", seconds=0.2)           # a clip beside its shot still
+        before = {str(p): p.stat().st_mtime_ns for p in d.rglob("*")}
+        out = songs.song_folder("", "Paper Boats")
+        self.assertEqual({str(p): p.stat().st_mtime_ns for p in d.rglob("*")}, before)
+        self.assertEqual(out["references"]["count"], 1)
+        self.assertEqual(out["references"]["in_folder_itself"], [str(sheet)])
+        self.assertEqual(out["references"]["shot_pictures"], 2)
+        self.assertIn("1 reference (in the folder itself)", out["has"])
+        self.assertIn("1 reference (in the folder itself)", out["says"])
+        self.assertNotIn("references", out["missing"])
+        self.assertEqual(out["lyrics_in_folder"], str(d / "Paper_Boats.md"))
+        self.assertEqual([Path(f["path"]).name for f in songs.key_frame_times(d)], ["04_0-30_lamp.png"])
+        (d / "cover.png").write_bytes(b"\x89PNG")           # the palette's cover, and still a reference
+        (d / "references").mkdir()
+        (d / "references" / "harbour.png").write_bytes(b"\x89PNG")
+        out = songs.song_folder("", "Paper Boats")
+        self.assertEqual(out["references"]["may_be_cover"], [str(d / "cover.png")])
+        self.assertIn("3 references (2 in the folder itself, the rest in references)", out["has"])
+
     def test_subset_never_claims(self):
         self.song_folder("Paper_Boats")
         out = songs.song_folder("", "Boats")

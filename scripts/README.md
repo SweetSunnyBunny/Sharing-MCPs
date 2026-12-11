@@ -49,11 +49,11 @@ staging directory separate from this repository.
 
 ## UI
 
-The UI exporter is in `../ui/scripts/export_shareable_ui.py`. It requires explicit
+The UI exporter is in `../01-home/ui/scripts/export_shareable_ui.py`. It requires explicit
 `--src`, `--dst`, and `--profile` arguments and supports `--dry-run`.
 The private JSON profile holds reviewed regex replacements, forbidden patterns,
 exclusions, a binary allowlist, and an external directory of reviewed generic
-replacement files. See its module documentation and `../ui/SHARING-NOTES.md`.
+replacement files. See its module documentation and `../01-home/ui/SHARING-NOTES.md`.
 
 ## Cloud setups
 

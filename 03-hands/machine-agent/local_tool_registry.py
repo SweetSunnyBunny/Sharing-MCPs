@@ -11,7 +11,6 @@ import importlib.util
 import inspect
 import json
 import os
-import os
 import subprocess
 import sys
 import threading
@@ -27,7 +26,7 @@ class ToolBinding:
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
-UI_ROOT = Path(os.environ.get("ANAM_ROOT", str(PACKAGE_ROOT.parent / "ui")))
+UI_ROOT = Path(os.environ.get("ANAM_ROOT", str(PACKAGE_ROOT.parents[1] / "01-home" / "ui")))
 
 OBSIDIAN_ADAPTER = Path(__file__).resolve().parent / "obsidian_adapter.mjs"
 

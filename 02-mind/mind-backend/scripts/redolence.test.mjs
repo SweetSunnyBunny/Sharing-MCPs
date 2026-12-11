@@ -75,7 +75,7 @@ test('keepScent moves a vector into the archive label instead of deleting it', a
 
 test('a fresh memory raises a close archived one, touched but still archived, with a rescue path', async (t) => {
     const f = fixture(t);
-    const old = f.obs({ content: 'Bunny drew her first sunflower in turtle', values: vec([0, 1]) });
+    const old = f.obs({ content: 'Avery drew her first sunflower in turtle', values: vec([0, 1]) });
     await f.archive(old);
     f.obs({ content: 'she drew another flower tonight', values: vec([0, 0.95], [1, 0.3]), created: FRESH });
     const risen = await runRedolence(f.env.DB, f.vectors, 'claude', f.opts);
@@ -98,7 +98,7 @@ test('a fresh memory raises a close archived one, touched but still archived, wi
 test('the nose is honest: thresholds, charge, other minds, cooldown and the cap all hold', async (t) => {
     const f = fixture(t);
     // Charged memory at ~0.78: clears the emotional bar (0.75), not the plain one (0.8).
-    const charged = f.obs({ content: 'the night she cried about Missy', values: vec([2, 0.78], [3, 0.6258]), emotion: 'tender' });
+    const charged = f.obs({ content: 'the night she cried about the old dog', values: vec([2, 0.78], [3, 0.6258]), emotion: 'tender' });
     const plain = f.obs({ content: 'a plain note about a script', values: vec([2, 0.78], [4, 0.6258]) });
     // Far away: never rises.
     const far = f.obs({ content: 'tax forms', values: vec([5, 1]) });

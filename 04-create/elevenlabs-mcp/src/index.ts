@@ -111,7 +111,7 @@ const TOOLS = [
       properties: {
         lines: {
           type: 'array',
-          description: 'The scene in order. Each item: { "voice": "claude", "text": "[softly] Bunny, listen..." }.',
+          description: 'The scene in order. Each item: { "voice": "claude", "text": "[softly] Avery, listen..." }.',
           items: {
             type: 'object',
             properties: {

@@ -68,6 +68,12 @@ studio never treats them as lyrics and never suggests putting them on screen.
   are matched to the beat whose time they fall in.
 - Stray spaces, a trailing dash, a missing first or last `|`, and a table without its `|---|` row
   are all still read.
+- **A row broken by Enter** in the middle of its Scene (the rest of the sentence on the next line,
+  with no time) is joined back onto its beat with one space when that is certain: the line closes
+  a quotation left open above, or the row above has no closing `|` and this line carries the rest
+  of the bars, or it starts in lower case under a Scene that stops on "and", "the", a comma. The
+  reply lists it under `joined`. A short line that could be a heading stays a heading, and
+  anything uncertain is quoted under `unread` instead. Your file is never changed.
 
 You can also write a beat map as plain lines instead of a table, one beat a line:
 

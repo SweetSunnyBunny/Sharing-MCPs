@@ -18,6 +18,13 @@ Forms it reads (mixed in one file too):
   Forgiving inside cells: 0:44, 00:44, 0.44 (a phone's autocorrect: read as 0:44 and said so), 44
   (seconds), 1:05.5, stray spaces, a trailing dash, a dropped leading/trailing bar or |---| row,
   non-breaking spaces.
+  A row (or a line) broken by an Enter mid-sentence: the line under a beat that has no time of its
+  own is JOINED onto that beat with one space, and listed in ``joined``, only when it surely is
+  the rest of it: it closes a quotation left open above, or the row above has no closing bar and
+  this line carries the rest of the bars, or it starts in lower case under text that stops on a
+  word no sentence ends on ("...beside the"). A heading (CHORUS, chorus again) under a
+  finished-looking beat is never joined, and anything that would be a guess stays in ``unread``
+  (see _continues).
 Why words in a beat map are returned unchanged: when a beat quotes sung words, that tells you what
 the person is seeing at that moment and why. It is not a request to put those words on screen.
 Read-only: it never writes, renames or moves anything.
@@ -102,14 +109,66 @@ def _is_heading_text(text: str) -> bool:
             and not text.endswith((".", ",", ";")) and not re.match(r"^\d", text))
 
 
+# Words and marks no sentence ends on: text stopping on one of these was cut mid-sentence.
+_DANGLING = re.compile(r"(?:[,:;\-–—]|\b(?:a|an|the|and|or|but|of|to|in|on|at|with|from|into|onto|over|under|"
+                       r"for|as|by|her|his|their|its|my|your|our|while|then|that|who|which|where|when))\s*$", re.I)
+
+
+def _unclosed(text: str) -> set[str]:
+    """The marks left open in a beat's text: a straight quote (odd count), a curly quote or a
+    bracket opened and not closed. Returned as the characters that would close them."""
+    open_ = set()
+    if text.count('"') % 2:
+        open_.add('"')
+    if text.count("“") > text.count("”"):
+        open_.add("”")
+    if text.count("(") > text.count(")"):
+        open_.add(")")
+    return open_
+
+
+def _closes(tail: str, open_: set[str]) -> bool:
+    quotes = '"”'
+    return any(ch in tail for ch in open_ if ch == ")") or (bool(open_ & set(quotes)) and any(q in tail for q in quotes))
+
+
+def _continues(target: str, tail: str, *, cut_row: bool, carries_bars: bool = False) -> str:
+    """Why a line with no time is the rest of the beat above (Enter pressed mid-sentence, often on
+    a phone), or '' when it is not, or when saying so would be a guess. Only ever asked of the line
+    straight under a beat (no blank line between). Checked in this order:
+      1. the text above left a quotation or bracket open, and this line closes it;
+      2. the row above has no closing bar (it was cut), this line has no opening bar but does
+         carry the rest of the row's bars, and it is not shaped like a heading (unless the
+         quotation above is still open);
+      3. this line starts in lower case and the text above stops on a word or mark no sentence
+         ends on (a comma, a dash, "and", "the", "with"...). Stopping on any other word is not
+         enough: "The last boat, alone" followed by a lower-case note is a note, so it stays unread.
+    So a heading-shaped line (CHORUS, Chorus again!, chorus again) under a finished-looking beat
+    is never joined, because a row with only Scene filled in is also how a heading is written."""
+    tail = tail.strip()
+    if not tail or cell_time(tail) or not target:
+        return ""
+    open_ = _unclosed(target)
+    if open_ and _closes(tail, open_):
+        return "it closes the quotation left open on the line above"
+    if cut_row and carries_bars and (open_ or not _is_heading_text(tail)):
+        return "the row above has no closing bar and this line carries the rest of it"
+    if tail[:1].islower() and _DANGLING.search(target):
+        return "it starts in lower case and the line above stops mid-sentence"
+    return ""
+
+
 def parse_beat_map(text: str) -> dict:
     """Read a beat map's text. Pure: no files. Returns beats (in file order), unread lines (quoted,
-    with why), template_text (lines of the template's own instructions), the title, and how many
-    lines were content (for telling a beat map from other notes)."""
+    with why), joined (lines that were the rest of the beat above, broken off by an Enter: joined
+    onto it with one space, see _continues), template_text (lines of the template's own
+    instructions), the title, and how many lines were content (for telling a beat map from other
+    notes)."""
     lines = [_clean(l) for l in str(text or "").splitlines()]
     is_template = TEMPLATE_MARK in str(text or "").lower()
     beats: list[dict] = []
     unread: list[dict] = []
+    joined: list[dict] = []
     template_text = 0
     empty_rows = 0
     heading = ""
@@ -117,10 +176,13 @@ def parse_beat_map(text: str) -> dict:
     columns: list[str] | None = None
     content = 0
     table_seen = False
+    last = {"no": -1, "cut": False}        # the line the last beat (or its joined tail) ended on
 
-    def add_beat(no, start, end, words, notes=None, form="line"):
+    def add_beat(no, start, end, words, notes=None, form="line", cols=None, scene_key=None, cut_col=None,
+                 tail_col=None):
         beat = {"line_no": no, "start": start[0], "end": end[0] if end else None, "words": words,
-                "heading": heading, "form": form}
+                "heading": heading, "form": form,
+                "_cols": cols or [], "_scene": scene_key, "_cut": cut_col, "_tail": tail_col or "words"}
         how = [h for h in (start[1], end[1] if end else "") if h]
         if how:
             beat["read_as"] = how
@@ -129,6 +191,58 @@ def parse_beat_map(text: str) -> dict:
         if notes:
             beat["notes"] = notes
         beats.append(beat)
+        last.update(no=no, cut=cut_col is not None)
+
+    def cell_of(beat, col) -> str:
+        if col == "words" or col == beat["_scene"]:
+            return beat["words"]
+        return (beat.get("notes") or {}).get(col, "")
+
+    def try_join(no, tail, extras, *, ends_with_bar, carries_bars=False) -> bool:
+        """Join `tail` (and any later cells, `extras`) onto the beat on the line just above."""
+        if not beats or last["no"] != no - 1:
+            return False
+        beat = beats[-1]
+        cut_row = bool(last["cut"])
+        col = beat["_cut"] if cut_row else beat["_tail"]
+        if col in (None, "start", "end"):
+            return False
+        why = _continues(cell_of(beat, col), tail, cut_row=cut_row, carries_bars=carries_bars)
+        if not why:
+            return False
+        also = {}
+        if extras and any(extras):
+            cols = beat["_cols"]
+            if col not in cols:
+                return False
+            after = cols[cols.index(col) + 1:]
+            for k, v in enumerate(extras):
+                if not v:
+                    continue
+                if k >= len(after) or after[k] in ("start", "end") or cell_of(beat, after[k]):
+                    return False         # it would land on something already written: a guess
+                also[after[k]] = v
+        tail = tail.strip()
+        if col == "words" or col == beat["_scene"]:
+            beat["words"] = f"{beat['words']} {tail}".strip()
+            beat.pop("not_written", None)
+        else:
+            beat.setdefault("notes", {})[col] = f"{cell_of(beat, col)} {tail}".strip()
+        for k, v in also.items():
+            if k == beat["_scene"]:
+                beat["words"] = v
+                beat.pop("not_written", None)
+            else:
+                beat.setdefault("notes", {})[k] = v
+        beat.setdefault("joined_lines", []).append(no)
+        row = {"line_no": no, "text": tail, "onto_beat": len(beats), "onto_line": beat["line_no"], "why": why}
+        if also:
+            row["also"] = also
+        joined.append(row)
+        last.update(no=no, cut=cut_row and not ends_with_bar)
+        if not cut_row:
+            beat["_tail"] = col
+        return True
 
     for no, line in enumerate(lines, 1):
         stripped = line.strip()
@@ -144,6 +258,7 @@ def parse_beat_map(text: str) -> dict:
                 columns = low
                 continue
             cols = columns or ["start", "end", "scene", "notes"]
+            raw = list(cells)
             if len(cells) > len(cols):
                 cells = cells[:len(cols) - 1] + [" | ".join(cells[len(cols) - 1:])]
             cells += [""] * (len(cols) - len(cells))
@@ -155,6 +270,16 @@ def parse_beat_map(text: str) -> dict:
             if not any(cells):
                 empty_rows += 1
                 continue
+            # A broken row: the rest of the beat above, cut off by an Enter (see _continues).
+            if not stripped.startswith("|") and raw and not cell_time(raw[0]):
+                if try_join(no, raw[0], raw[1:], ends_with_bar=stripped.endswith("|"),
+                            carries_bars=True):
+                    continue
+            elif stripped.startswith("|"):
+                filled = [(k, c) for k, c in zip(cols, cells) if c]
+                if len(filled) == 1 and not cell_time(filled[0][1]) and filled[0][0] != "end":
+                    if try_join(no, filled[0][1], [], ends_with_bar=True):
+                        continue
             content += 1
             s, e = cell_time(s_text) if s_text else None, cell_time(e_text) if e_text else None
             if s_text and s is None:
@@ -173,7 +298,12 @@ def parse_beat_map(text: str) -> dict:
             if not s:
                 unread.append({"line_no": no, "text": stripped, "why": "it has an End but no Start"})
                 continue
-            add_beat(no, s, e, scene, notes, form="table")
+            # Which cell the row ends in: the one an Enter would have cut (no closing bar), and
+            # the last one written in (where a closing quotation would land).
+            cut_col = cols[min(len(raw), len(cols)) - 1] if not stripped.endswith("|") else None
+            tail_col = next((k for k in reversed(cols) if row.get(k) and k not in ("start", "end")), None)
+            add_beat(no, s, e, scene, notes, form="table", cols=cols, scene_key=scene_key,
+                     cut_col=cut_col, tail_col=tail_col)
             continue
         if _RULE.match(stripped):
             continue
@@ -203,12 +333,20 @@ def parse_beat_map(text: str) -> dict:
             template_text += 1
             continue
         plain = body.strip("*_ ").strip()
+        # A wrapped second line of the beat above (line form, or a table row cut in its last
+        # cell). Never a bulleted or **bold** line: those are written that way on purpose.
+        if body == stripped and plain == body and try_join(
+                no, stripped, [], ends_with_bar=False):
+            continue
         if _is_heading_text(plain):
             heading = plain
             continue
         content += 1
         unread.append({"line_no": no, "text": stripped, "why": "no time range at its start"})
-    return {"beats": beats, "unread": unread, "title": title, "template_text": template_text,
+    for beat in beats:
+        for key in ("_cols", "_scene", "_cut", "_tail"):
+            beat.pop(key, None)
+    return {"beats": beats, "unread": unread, "joined": joined, "title": title, "template_text": template_text,
             "empty_rows": empty_rows, "content_lines": content, "is_template": is_template,
             "table": table_seen}
 
@@ -289,7 +427,7 @@ def read_beats(text: str, *, total: float | None = None, frames: list[dict] | No
                "words": b["words"]}
         if b["heading"]:
             row["heading"] = b["heading"]
-        for key in ("not_written", "end_assumed", "read_as", "notes"):
+        for key in ("not_written", "end_assumed", "read_as", "notes", "joined_lines"):
             if b.get(key):
                 row[key] = b[key]
         if b["end"] is not None and b["end"] < b["start"]:
@@ -330,7 +468,8 @@ def read_beats(text: str, *, total: float | None = None, frames: list[dict] | No
         b.pop("_s")
         b.pop("_e")
     return {"beats": out_beats, "gaps": gaps, "overlaps": overlaps, "without_key_frame": no_frame,
-            "key_frames_outside": outside, "unread": read["unread"], "title": read["title"],
+            "key_frames_outside": outside, "unread": read["unread"], "joined": read["joined"],
+            "title": read["title"],
             "empty_rows": read["empty_rows"], "template_text": read["template_text"],
             "not_written": [b["n"] for b in out_beats if b.get("not_written")],
             "end_assumed": [b["n"] for b in out_beats if b.get("end_assumed")]}
@@ -389,6 +528,11 @@ def read_beat_map(song: str) -> dict:
         says.append(f"{len(read['without_key_frame'])} without a key frame yet")
     if read["end_assumed"]:
         says.append(f"{len(read['end_assumed'])} with the end assumed")
+    if read["joined"]:
+        onto = list(dict.fromkeys(j["onto_beat"] for j in read["joined"]))
+        beats_words = (f"beat {onto[0]}" if len(onto) == 1
+                       else "beats " + ", ".join(map(str, onto[:-1])) + f" and {onto[-1]}")
+        says.append(f"{_plural(len(read['joined']), 'broken line')} joined onto {beats_words} (quoted in joined)")
     if read["unread"]:
         says.append(f"{_plural(len(read['unread']), 'line')} I could not read (quoted in unread)")
     out = {"ok": True, "song": title, "folder": str(folder), "beat_map": str(path),
@@ -452,6 +596,11 @@ def register(mcp) -> None:
         and in_song (which part of the song, when it is timed). Also gaps, overlaps (left as
         written), without_key_frame, not_written (rows not filled in yet), end_assumed, and unread:
         every line it could not read, quoted.
+        joined: lines an Enter broke off the beat above (no time of their own, and surely the rest
+        of it: closing an open quotation, carrying the rest of a cut row, or lower case under a
+        beat stopping on "and", "the", a comma...), joined onto it with one space: line_no, text,
+        onto_beat.
+        Headings are never joined; anything that would be a guess stays in unread.
         Where a beat quotes sung words, that says what is seen then; it does not ask for words on
         screen. Read-only: it never writes to the song's folder.
         identity: who is asking (any name).
